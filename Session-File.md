@@ -24,4 +24,4 @@ inputs:
 ```
 
 - All the main keys are optional apart from **patches**.
-- Names specified in **patches** need to match up with the name (not the title) defined in **'Patches.yml'**. See [Patch & Extension Guide](Pat_Extn_Guide) for details.
+- Names specified in **patches** need to match up with the name (not the title) defined in **'Patches.yml'**. See [Patch & Extension Guide](Pat-Extn-Guide) for details.

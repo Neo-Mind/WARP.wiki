@@ -8,7 +8,7 @@ Both are implemented by means of functions written inside JS scripts (ECMA-262).
 
 Due to all these additions, we refer to the language as **QJS** everywhere in this Wiki (a nod to how Qt refers to the underlying engine).
 
-Almost all the inputs required for the tools are read from **YAML** files. An API has also been provided to load them from Scripts as well. Refer [Warp Object](Warp_Object) for further details on using **YAML** from Scripts.
+Almost all the inputs required for the tools are read from **YAML** files. An API has also been provided to load them from Scripts as well. Refer [Warp Object](Warp-Object) for further details on using **YAML** from Scripts.
 
 ## Overview
 
@@ -45,7 +45,7 @@ Refer [Patch & Extension Guide] for further details.
 ### Sessions
 
 A Session refers to a set of patch selections & user inputs. They are saved as YAML files.<br>
-Optionally it could also include Source & Target apps. Refer [Session File](session_file) for further details.
+Optionally it could also include Source & Target apps. Refer [Session File](Session-File) for further details.
 
 ## Shortcuts
 
@@ -63,20 +63,20 @@ Optionally it could also include Source & Target apps. Refer [Session File](sess
 | **Ctrl+Shift+Tab** | Only for [Tester GUI]<br> Switch to the next tab on the left cyclically |
 
 ## Further reading
-- [Usage_Guide](Usage_Guide)
-- [Writing Scripts](Script_Writing)
-- [Writing Language Files](Language_File)
-- [Writing Style Files](Style_File)
-- [Session File](Session_File)
-- [Settings File](Settings_File)
-- [API Reference](API_Reference)
+- [Usage Guide](Usage-Guide)
+- [Writing Scripts](Script-Writing)
+- [Writing Language Files](Language-File)
+- [Writing Style Files](Style-File)
+- [Session File](Session-File)
+- [Settings File](Settings-File)
+- [API Reference](API-Reference)
 
 [Patches]: #patches
 [Extensions]: #extensions
 
-[Main GUI]: Main_GUI
+[Main GUI]: Main-GUI
 [Console]: Console
-[Tester GUI]: Tester_Gui
-[Script Window]: Script_Window
-[Patch & Extension Guide]: Pat_Extn_Guide
-[Session file]: Session_File
+[Tester GUI]: Tester-Gui
+[Script Window]: Script-Window
+[Patch & Extension Guide]: Pat-Extn-Guide
+[Session file]: Session-File

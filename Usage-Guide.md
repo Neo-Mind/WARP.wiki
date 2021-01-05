@@ -36,12 +36,12 @@ In case you are interested in Extensions instead:
 5. Similar to Patches, sometimes Extensions also expect specific inputs from the user so you need to provide those.
 6. Once completed either a message pops up or it can open a generated file instead.
 
-Refer [Main GUI](Main_GUI) for further details about the interface.
+Refer [Main GUI](Main-GUI) for further details about the interface.
 
 ## Using Console
 
 Console is essentially a minimalist version of Main GUI and can solely be used for patching (as of now).<br>
-You need a [Session File](Session_File) ready with you. For Windows, the tool is available as **WARP_console.exe** under the **'win32'** folder.<br>
+You need a [Session File](Session-File) ready with you. For Windows, the tool is available as **WARP_console.exe** under the **'win32'** folder.<br>
 
 It is invoked as :
 ```text
@@ -64,4 +64,4 @@ A typical workflow with the Tester GUI is as follows:
 In case you wish to perform any script evaluations you can do so in the **Script Editor** section underneath **Output**.<br>
 It's results also get sent to the **Output** section.
 
-Refer [Tester GUI](Tester_GUI) for further details.
+Refer [Tester GUI](Tester-GUI) for further details.
