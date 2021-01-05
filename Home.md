@@ -1,8 +1,72 @@
+# Welcome to WARP
 
-## Welcome to WARP
+The WARP project provides a means to access & modify a 32 bit Windows Application.
 
-***
+To make it as flexible as possible, the tools only provide a framework and requires the user to specify the actions they need by means of [Patches](#patches) or [Extensions](#extensions). (For e.g. The **rock*** branches provide the **Patches & Extensions** for RO).
 
-WARP provides a set of tools for Querying and Revamping a 32 bit Windows Application. To this effect, the tool provides the APIs to write your own Scripts using an extended version of Javascript.
+Both are implemented by means of functions written inside JS scripts (ECMA-262). In addition to the standard JS, the tools also provide additional APIs extending it. Also, there are various supporting functions and constants provided as well by means of JS itself. 
 
-_To be continued..._
+Due to all these additions, we refer to the language as **QJS** everywhere in this Wiki.
+
+Almost all the inputs required for the tools are read from **YAML** files. An API has also been provided to load them from Scripts as well.Refer [Warp](warp_object) for further details.
+
+## Overview
+
+- [Tools](#tools)
+- [Overview](#overview)
+	- [Patches](#patches)
+	- [Extensions](#extensions)
+	- [Session](#session)
+- [Shortcuts](#shortcuts)
+
+## Further reading
+- [API Reference](api_reference)
+- [Session file](session_file)
+- [Settings file](settings_file)
+- [Writing Language files](language_file)
+- [Writing Style Files](style_file)
+
+
+### Tools
+There are 3 tools provided in the Package. Click each one for more details
+
+- [Main GUI](main_gui) - For an end-user, this is the primary tool you would be using most of the time. It provides the interface for selecting & applying patches or running a specific extension using a loaded app.
+- [Console](console)  - This is a stripped down version of the above intended for quickly patching an application. It requires an existing [Session](#session) file.
+- [Tester GUI](tester_gui) - This one is of interest to a person developing [Patches](#patches) and/or [Extensions](#extensions). It provides a means of testing your code across multiple applications in one go.
+
+### Overview
+
+#### Patches
+
+In the context of WARP, a Patch refers to an entity which sets up changes to be performed on the loaded app when that patch is ***'applied'***.<br>
+Since the changes would not be same for every app, this process is automated by means of an associated function implemented in QJS scripts.<br>
+Patches are represented by means of its **title, author name, recommendation status & description**.<br>
+Refer [Patch & Extension Guide](#patches_extensions) for further details.
+
+#### Extensions
+
+Extensions are additional features to the tool implemented by means of QJS functions.<br>
+Most often their purpose is to extract some part of the loaded app. They are not available in [Console](console) as of now.<br>
+For [Main GUI](main_gui) they get added to the right side drawer. For [Tester GUI](tester_gui) they are added into a list to be tested.<br>
+Refer [Patch & Extension Guide](#patches_extensions) for further details.
+
+#### Session
+Session refers to set of patch selections & user inputs. They are saved as YAML files.<br>
+Optionally it could also include Source & Target apps. Refer [Session file](session_file) for further details.
+
+### Shortcuts
+
+| Sequence           | Purpose                         |
+| :----------------- | :------------------------------ |
+| **Alt+W**          | Hide & Show [Script Window]     |
+| **Alt+C**          | Load all changed/modified scripts          |
+| **Alt+S**          | Load all scripts from 'Support'            |
+| **Alt+P**          | Load all scripts from 'Patches'            |
+| **Alt+E**          | Load all scripts from 'Extensions'         |
+| **Alt+A**          | Load all of the 3 above         |
+| **Ctrl+R**         | Only for [Script Window] & [Tester GUI](tester_gui)<br> Evaluate text written in Script Editor<br> Tester automatically switches tab to **'Results'** when invoked |
+| **Ctrl+T**         | Only for [Tester GUI](tester_gui)<br> Run test using selected patches/extensions & tester apps |
+| **Ctrl+Tab**       | Only for [Tester GUI](tester_gui)<br> Switch to the next tab on the right cyclically |
+| **Ctrl+Shift+Tab** | Only for [Tester GUI](tester_gui)<br> Switch to the next tab on the left cyclically |
+
+[Script Window]: Script_Window.md
