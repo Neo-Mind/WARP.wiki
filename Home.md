@@ -24,7 +24,7 @@ There are 3 tools provided in the Package. Click each one for more details
 
 - [Main GUI] - For an end-user, this is the primary tool you would be using most of the time. It provides the interface for selecting & applying patches or running a specific extension using a loaded app.
 - [Console] - This is a stripped down version of the above intended for quickly patching an application. It works from the command line/terminal and requires an existing [Session File].
-- [Tester GUI] - This one is of interest to a person developing [Patches] and/or [Extensions]. It provides a means of testing your code across multiple applications in one go.
+- [Test Bench] - This one is of interest to a person developing [Patches] and/or [Extensions]. It provides a means of testing your code across multiple applications in one go.
 
 ## Terminology
 
@@ -39,7 +39,7 @@ Refer [Patch & Extension Guide] for further details.
 
 Extensions are additional features to the tool implemented by means of QJS functions.<br>
 Most often their purpose is to extract some part of the loaded app. They are not available in [Console] as of now.<br>
-For [Main GUI] they get added to the right side drawer. For [Tester GUI] they are added into a list to be tested.<br>
+For [Main GUI] they get added to the right side drawer. For [Test Bench] they are added into a list to be tested.<br>
 Refer [Patch & Extension Guide] for further details.
 
 ### Sessions
@@ -57,10 +57,10 @@ Optionally it could also include Source & Target apps. Refer [Session File](Sess
 | **Alt+P**          | Load all scripts from 'Patches'            |
 | **Alt+E**          | Load all scripts from 'Extensions'         |
 | **Alt+A**          | Load all of the 3 above         |
-| **Ctrl+R**         | Only for [Script Window] & [Tester GUI]<br> Evaluate text written in Script Editor<br> Tester automatically switches tab to **'Results'** when invoked |
-| **Ctrl+T**         | Only for [Tester GUI]<br> Run test using selected patches/extensions & tester apps |
-| **Ctrl+Tab**       | Only for [Tester GUI]<br> Switch to the next tab on the right cyclically |
-| **Ctrl+Shift+Tab** | Only for [Tester GUI]<br> Switch to the next tab on the left cyclically |
+| **Ctrl+R**         | Only for [Script Window] & [Test Bench]<br> Evaluate text written in Script Editor<br> Tester automatically switches tab to **'Results'** when invoked |
+| **Ctrl+T**         | Only for [Test Bench]<br> Run test using selected patches/extensions & tester apps |
+| **Ctrl+Tab**       | Only for [Test Bench]<br> Switch to the next tab on the right cyclically |
+| **Ctrl+Shift+Tab** | Only for [Test Bench]<br> Switch to the next tab on the left cyclically |
 
 ## Further reading
 - [Usage Guide](Usage-Guide)
@@ -76,7 +76,7 @@ Optionally it could also include Source & Target apps. Refer [Session File](Sess
 
 [Main GUI]: Main-GUI
 [Console]: Console
-[Tester GUI]: Tester-Gui
+[Test Bench]: Test-Bench
 [Script Window]: Script-Window
 [Patch & Extension Guide]: Pat-Extn-Guide
 [Session file]: Session-File

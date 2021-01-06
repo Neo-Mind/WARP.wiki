@@ -5,7 +5,7 @@ This Guide helps you familiarize yourself with the 3 tools being provided in thi
 - [Initial Steps](#initial-steps)
 - [Using Main GUI](#using-main-gui)
 - [Using Console](#using-console)
-- [Using Tester GUI](#using-tester-gui)
+- [Using Test Bench](#using-test-bench)
 
 ## Initial Steps
 
@@ -51,7 +51,7 @@ It is invoked as :
 Refer [Console](Console) for further details.
 
 ## Using Tester GUI
-For Windows, it is available as **WARP_tester.exe** under the **'win32'** folder.<br>
+For Windows, it is available as **WARP_bench.exe** under the **'win32'** folder.<br>
 
 A typical workflow with the Tester GUI is as follows:
 - In **Patches** tab, Click **``Get Patches``** and select those which you wish to test.
@@ -64,4 +64,4 @@ A typical workflow with the Tester GUI is as follows:
 In case you wish to perform any script evaluations you can do so in the **Script Editor** section underneath **Output**.<br>
 It's results also get sent to the **Output** section.
 
-Refer [Tester GUI](Tester-GUI) for further details.
+Refer [Test Bench](Test-Bench) for further details.
