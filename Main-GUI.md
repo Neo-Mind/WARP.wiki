@@ -4,77 +4,81 @@
 
 The interface contains the following parts:
 
-- Header
+## Header
 
-	- **Loaded Date**<br>
-	  Shows the build date for the currently loaded application. If nothing is loaded then ***None*** is displayed
+- **Loaded Date**<br>
+  Shows the build date for the currently loaded application. If nothing is loaded then ***None*** is displayed
 
-	- **Selected Patches**<br>
-      Shows the count of currently selected patches.
+- **Selected Patches**<br>
+  Shows the count of currently selected patches.
 
-- Input/Output
+## Input/Output
 
-	- **Source**<br>
-	  Enter the application which needs to be loaded & queried. You can use the folder button to browse and select an existing file.
+- **Source**<br>
+  Enter the application which needs to be loaded & queried. You can use the folder button to browse and select an existing file.
+  
+- **Target**<br>
+  Enter the file name to use for the revamped source. WARP tries to use the source name suffixed with **_patched** by default. You can use the same path as the source if you want, **but at your own risk**. You can use the folder button to browse and select a new file name.
 	  
-	- **Target**<br>
-	  Enter the file name to use for the revamped source. WARP tries to use the source name suffixed with **_patched** by default. You can use the same path as the source if you want, **but at your own risk**. You can use the folder button to browse and select a new file name.
-	  
-- Filter/Sort
+## Filter/Sort
 
-	- **Filter Expression**<br>
-	  You can put a Regular expression here for filtering the list of patches below to a smaller set. The expression is Case Insensitive.
-	  
-	- **Sort by**<br>
-	  You can sort the list of patches in ascending/descending order by the specified category.
+- **Filter Expression**<br>
+  You can put a Regular expression here for filtering the list of patches below to a smaller set. The expression is Case Insensitive.
+  
+- **Sort by**<br>
+  You can sort the list of patches in ascending/descending order by the specified category.
 
-- Patch List
+## Patch List
 
 Once the application is loaded, this list gets populated with all defined patches that are valid for the loaded app.<br>
 Patches are defined in **'Patches.yml'** file . See [Patch & Extension Guide] for more details.
 
-- Quick Actions
+## Quick Actions
 
-	- **``Load Source``**<br>
-	  Loads the application specified as Source & populates the Patch List. Also loads the scripts if not done already.
-	  
-	- **``Select Recommended``**<br>
-	  Select Patches marked as **'Recommended'**.
-	  
-	- **``Select Previous``**<br>
-	  Select Patches used in a previous session (available in **'LastSession.yml'**).
-	  
-	- **``Apply Patches``**<br>
-	  Apply all selected patches on the loaded app and save the output to 'Target' path.
-	  
-	- **``Load Scripts``**<br>
-	  Load all changed/modified QJS scripts (since last time they were loaded) provided under **'Scripts'** folder hierarchy (except for **'Init'**).
+- **``Load Source``**<br>
+  Loads the application specified as Source & populates the Patch List. Also loads the scripts if not done already.
+  
+- **``Select Recommended``**<br>
+  Select Patches marked as **'Recommended'**.
+  
+- **``Select Previous``**<br>
+  Select Patches used in a previous session (available in **'LastSession.yml'**).
+  
+- **``Apply Patches``**<br>
+  Apply all selected patches on the loaded app and save the output to 'Target' path.
+  
+- **``Load Scripts``**<br>
+  Load all changed/modified QJS scripts (since last time they were loaded) provided under **'Scripts'** folder hierarchy (except for **'Init'**).
 
-- Footer
+## Footer
 
-	- **``Style``**<br>
-	  Set the style i.e. Colors & Fonts (specified via YAML file) for the tools. A Default style is provided in-built as well as the style file for Dark Mode.<br>
-	  See [Writing Style Files](Style-File) for more details. Any changes are common to both GUIs and gets saved in **'Settings.yml'**.
-	  
-	- **``Discord button``**<br>
-	  Opens the invite link for the WARP discord server.
-	  
-	- **Github button``**<br>
-	  Opens the Github page for WARP.
-	  
-	- **``Info button``**<br>
-	  Opens an about dialog with some info about the tool.
-	  
-	- **``Language``**<br>
-	  Set the language (specified via YAML file) for the tools. English is provided in-built as a Default.<br>
-	  See [Language File](Language-File) for more details. Any changes are common to both GUIs and gets saved in **'Settings.yml'**.
+- **``Style``**<br>
+  Set the style i.e. Colors & Fonts (specified via YAML file) for the tools. A Default style is provided in-built as well as the style file for Dark Mode.<br>
+  See [Writing Style Files](Style-File) for more details. Any changes are common to both GUIs and gets saved in **'Settings.yml'**.
+  
+- **``Discord button``**<br>
+  Opens the invite link for the WARP discord server.
+  
+- **Github button``**<br>
+  Opens the Github page for WARP.
+  
+- **``Info button``**<br>
+  Opens an about dialog with some info about the tool.
+  
+- **``Language``**<br>
+  Set the language (specified via YAML file) for the tools. English is provided in-built as a Default.<br>
+  See [Language File](Language-File) for more details. Any changes are common to both GUIs and gets saved in **'Settings.yml'**.
 
-In addition to the above, there are two side drawers provided which you can open either by swiping or using the buttons at the top.<br>
+## Drawers
+
+In addition to the above, there are two side drawers provided which you can open either by swiping or using the buttons at the top.
+
 On the left, you have the Actions ![actns](../raw/base/Images/actns_a.png) Drawer.
-	
+
 <img src = "../raw/base/Images/Wiki/Actn_Drawer.png">
 
 - Scripts
+
 	- **``Load from 'Patches'``**<br>
 	  Load all QJS files provided in the **'Scripts/Patches'** folder.
 	  
@@ -108,7 +112,6 @@ On the left, you have the Actions ![actns](../raw/base/Images/actns_a.png) Drawe
 	  
 	- **``Save Session file``**<br>
 	  Save the current session to a YAML file. See [Session File] for more details.
-
 
 On the right, you have the Extensions ![extns](../raw/base/Images/extns_a.png) Drawer.
 
