@@ -21,6 +21,7 @@ This Guide helps you familiarize yourself with the 3 tools being provided in thi
 
 ## Using Main GUI
 For Windows, it is available as **WARP.exe** under the **'win32'** folder.<br>
+<img src = "../../raw/base/Images/Wiki/Main.png">
 
 A typical workflow with the Main GUI is as follows:
 1. Load the **``Source``** app.
@@ -30,7 +31,7 @@ A typical workflow with the Main GUI is as follows:
 
 In case you are interested in Extensions instead:
 1. Open the Extensions drawer either by clicking the top right button or swiping left from the right edge.
-2. Click **``Load Extensions``** if your extension is not present. The drawer would need to opened again in this case.
+2. Click **``Load Extensions``** if your extension is not present. The drawer would need to be opened again in this case.
 3. Load the **``Source``** app if you need something from it, which is usually the case.
 4. Click the Extension you want and it will run.
 5. Similar to Patches, sometimes Extensions also expect specific inputs from the user so you need to provide those.
@@ -39,7 +40,6 @@ In case you are interested in Extensions instead:
 Refer [Main GUI](Main-GUI) for further details about the interface.
 
 ## Using Console
-
 Console is essentially a minimalist version of Main GUI and can solely be used for patching (as of now).<br>
 You need a [Session File](Session-File) ready with you. For Windows, the tool is available as **WARP_console.exe** under the **'win32'** folder.<br>
 
@@ -50,15 +50,16 @@ It is invoked as :
 
 Refer [Console](Console) for further details.
 
-## Using Tester GUI
+## Using Test Bench
 For Windows, it is available as **WARP_bench.exe** under the **'win32'** folder.<br>
+<img src="../../raw/base/Images/Wiki/TestBench_Patches.png">
 
 A typical workflow with the Tester GUI is as follows:
-- In **Patches** tab, Click **``Get Patches``** and select those which you wish to test.
-- In **Extensions** tab, Click **``Get Extensions``** and select those which you wish to test.
-- In **Testers** tab, Specify **``Test Dir``** containing the test applications.
+- In the **Patches** tab, Click **``Get Patches``** and select those which you wish to test.
+- In the **Extensions** tab, Click **``Get Extensions``** and select those which you wish to test.
+- In the **Testers** tab, Specify **``Test Dir``** containing the test applications.
 - Click **``Get Exes``** and select the applications you wish to use for testing.
-- Finally click **``Run Test``** or press ***Ctrl+T*** to perform the tests.
+- Finally, click **``Run Test``** or press ***Ctrl+T*** to perform the tests.
 - The UI will automatically switch to the **Results** tab and you can view the **Output** section to see the test results.
 
 In case you wish to perform any script evaluations you can do so in the **Script Editor** section underneath **Output**.<br>
