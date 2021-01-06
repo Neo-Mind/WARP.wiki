@@ -59,7 +59,7 @@ Patches are defined in **'Patches.yml'** file . See [Patch & Extension Guide] fo
 - **``Discord button``**<br>
   Opens the invite link for the WARP discord server.
   
-- **Github button``**<br>
+- **``Github button``**<br>
   Opens the Github page for WARP.
   
 - **``Info button``**<br>

@@ -79,14 +79,15 @@ This tab contains 2 vertically resizable sections divided by a splitter similar 
 <img src = "../raw/base/Images/Wiki/TestBench_Results.png">
 
 - **Output**<br>
-  All the test run results get reported here. Similarly the results of Script Editor's **Evaluate** as well as any **console.\*** function outputs also get reported here.<br>
-  The results are reported with proper coloring to distinguish between regular messages, Infos, Errors & Warnings (all of the colors are configurable in the **Style**).<br>
-  To quickly access a line you can make use of the **'Find'** bar below.
+	- All the test run results get reported here. 
+	- Similarly the results of Script Editor's **Evaluate** as well as any **console.\*** function outputs also get reported here.
+	- The results are reported with proper coloring to distinguish between regular messages, Infos, Errors & Warnings (all of the colors are configurable in the **Style**).
+	- To quickly access a line you can make use of the **'Find'** bar below.
   
 - **Script Editor**<br>
-  Identical to the Editor in [Script Window]. Useful to interactively **Evaluate** QJS code. <br>
-  You may need to use **Warp.LoadExe** function to load the appropriate tester first. See [Warp Object](Warp-Object) for details.<br>
-  You also have the option of changing the font size of the editor.
+	- Identical to the Editor in [Script Window]. Useful to interactively **Evaluate** QJS code.
+	- You may need to use **Warp.LoadExe** function to load the appropriate tester first. See [Warp Object](Warp-Object) for details.
+	- You also have the option of changing the font size of the editor.
 
 Apart from these, We have the following elements which are more or less similar to their counterparts in [Main GUI](Main-GUI).
 
@@ -166,5 +167,7 @@ Can be opened by either clicking the ![actns](../raw/base/Images/actns_a.png) bu
 	
 	- **``Select Recommended``**<br>
 	  Select Patches marked as **'Recommended'**.
-	
+
+The timestamp on the title reflects the latest update (i.e. last commit time). If you remove or mess up the .git folder the timestamp might not appear.
+
 [Script Window]: Script-Window
