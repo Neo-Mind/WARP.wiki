@@ -8,7 +8,7 @@ Both are implemented by means of functions written inside JS scripts (ECMA-262).
 
 Due to all these additions, we refer to the language as **QJS** everywhere in this Wiki (a nod to how Qt refers to the underlying engine).
 
-Almost all the inputs required for the tools are read from **YAML** files. An API has also been provided to load them from Scripts as well. Refer [Warp Object](Warp-Object) for further details on using **YAML** from Scripts.
+Almost all the inputs required for the tools are read from **YAML** files. There is also a **Warp.LoadYaml** function provided to load YAML files in scripts as well. Refer [Warp Object](Warp-Object) for further details on using **YAML** from Scripts.
 
 ## Overview
 
@@ -78,5 +78,5 @@ Optionally it could also include Source & Target apps. Refer [Session File](Sess
 [Console]: Console
 [Test Bench]: Test-Bench
 [Script Window]: Script-Window
-[Patch & Extension Guide]: Pat-Extn-Guide
+[Patch & Extension Guide]: Patch-Extn-Guide
 [Session file]: Session-File

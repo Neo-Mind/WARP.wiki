@@ -54,7 +54,7 @@ Refer [Console](Console) for further details.
 For Windows, it is available as **WARP_bench.exe** under the **'win32'** folder.<br>
 <img src="../../raw/base/Images/Wiki/TestBench_Patches.png">
 
-A typical workflow with the Tester GUI is as follows:
+A typical workflow with the Test Bench is as follows:
 - In the **Patches** tab, Click **``Get Patches``** and select those which you wish to test.
 - In the **Extensions** tab, Click **``Get Extensions``** and select those which you wish to test.
 - In the **Testers** tab, Specify **``Test Dir``** containing the test applications.
