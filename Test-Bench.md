@@ -1,7 +1,8 @@
 # Test Bench
 
 The Test Bench serves as a helpful tool for batch testing of patches & extensions across several tester apps.<br>
-Since there is a lot of information needed the interface is logically divided into 4 tabs.
+For Windows, it is available as **WARP_bench.exe** under the **'win32'** folder.<br>
+Since there is a lot of information needed, the interface is logically divided into 4 tabs.
 The first 3 are more or less similar and serve to select the inputs for running tests.
 
 ## **Patches**

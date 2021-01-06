@@ -1,5 +1,6 @@
 # Main GUI
 
+For Windows, it is available as **WARP.exe** under the **'win32'** folder.
 <img src = "../raw/base/Images/Wiki/Main.png">
 
 The interface contains the following parts:
