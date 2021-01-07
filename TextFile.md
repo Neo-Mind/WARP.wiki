@@ -12,7 +12,7 @@ Its constructor takes 3 forms.
 
 - **new TextFile(path, [mode])**
 
-  Creates the object and opens the specified **`path`** with the specified **`mode`**. [Encoding] will be **`UTF-8`"".
+  Creates the object and opens the specified **`path`** with the specified **`mode`**. [Encoding] will be **`UTF-8`**.
 
   **`mode`** can be one of 
 	- `r` = read only

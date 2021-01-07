@@ -119,7 +119,7 @@ Once the object is created, the following properties & functions become availabl
 
   Writes an unsigned 8/16/32 bit integer **`to`** the specified position respectively. **`to`** defaults to -1.
 
-  If **to** is negative, bytes are written at current position, and then the position gets incremented.
+  If **`to`** is negative, bytes are written at current position, and then the position gets incremented.
 
   Returns `true` if successful else `false`.
 
