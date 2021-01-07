@@ -2,7 +2,7 @@
 
 For convenience, most of the known CPU instructions have been added as generator functions which create the hex code to use in your Patches & Extensions.
 
-They have been categorized into 3 groups based on the type of registers they deal with - Regular, ST based, XMM based
+They have been categorized into 3 groups based on the type of registers they deal with - Regular, ST based & XMM based.
 
 Following are the ones available as of now
 
@@ -12,15 +12,15 @@ Following are the ones available as of now
 | :-------------   | :---------------------- |
 | **PUSH**         | **`Imm`**<br>**`Reg`**<br> **`[...]`**   |
 | **POP**          | **`Reg`**<br> **`[...]`**  |
-| **CALL & JMP**   | TgtAddr, SrcAddr<br> Distance (number or hex) <br> **`Reg`**<br> **`[...]`** |
+| **CALL & JMP**   | `TgtAddr`, `SrcAddr`<br> `Distance (number or hex)` <br> **`Reg`**<br> **`[...]`** |
 | **RETN**         | 2 byte **`Imm`**<br> None |
-| **ENTER**        | Size (number), NestLevel (number or hex) |
-| **JO/JNO/JB/JC/JNAE/JNB/JNC/JAE/<br>JE/JZ/JNE/JNZ/JBE/JNA/JNBE/JA/<br>JS/JNS/JP/JPE/JNP/JPO/JL/<br>JNGE/JNL/JGE/JLE/JNG/JNLE/JG** | TgtAddr, SrcAddr<br> Distance (number or hex) |
+| **ENTER**        | `Size (number)`, `NestLevel (number or hex)` |
+| **JO/JNO/JB/JC/JNAE/JNB/JNC/JAE/<br>JE/JZ/JNE/JNZ/JBE/JNA/JNBE/JA/<br>JS/JNS/JP/JPE/JNP/JPO/JL/<br>JNGE/JNL/JGE/JLE/JNG/JNLE/JG** | `TgtAddr`, `SrcAddr`<br> `Distance (number or hex)` |
 | **LEA**          | **`Reg`**, **`[...]`** |
 | **MOV**          | **`Reg`**, **`Reg`**<br> **`Reg`**, **`[...]`**<br> **`Reg`**, **`Imm`**<br> **`[...]`**, **`Reg`**<br> **`[...]`**, **`Imm`** | 
 | **MOVSX/MOVZX**  | **`Reg`**, **`Reg`**<br>**`Reg`**, **`[...]`** |
 | **CMOVO/CMOVNO/CMOVB/CMOVC/<br>CMOVNAE/CMOVNB/CMOVNC/CMOVAE/<br>CMOVE/CMOVZ/CMOVNE/CMOVNZ/<br>CMOVBE/CMOVNA/CMOVNBE/CMOVA/<br>CMOVS/CMOVNS/CMOVP/CMOVPE/<br>CMOVNP/CMOVPO/CMOVL/CMOVNGE/<br>CMOVNL/CMOVGE/CMOVLE/CMOVNG/<br>CMOVNLE/CMOVG** | **`Reg`**, **`Reg`**<br> **`Reg`**, **`[...]`** |
-| **SETO/SETNO/SETB/SETC/SETNAE/<br>SETNB/SETNC/SETAE/SETE/SETZ/<br>SETNE/SETNZ/SETBE/SETNA/SETNBE/<br>SETA/SETS/SETNS/SETP/SETPE/<br>SETNP/SETPO/SETL/SETNGE/SETNL/<br>SETGE/SETLE/SETNG/SETNLE/SETG** | 8 bit [Register]<br> **`[...]`** |
+| **SETO/SETNO/SETB/SETC/SETNAE/<br>SETNB/SETNC/SETAE/SETE/SETZ/<br>SETNE/SETNZ/SETBE/SETNA/SETNBE/<br>SETA/SETS/SETNS/SETP/SETPE/<br>SETNP/SETPO/SETL/SETNGE/SETNL/<br>SETGE/SETLE/SETNG/SETNLE/SETG** | 8 bit **`Reg`**<br> **`[...]`** |
 | **INC/DEC**      | **`Reg`**<br> **`[...]`** |
 | **NOT/NEG**      | **`Reg`**<br> **`[...]`** |
 | **MUL/DIV/IDIV** | **`Reg`**<br> **`[...]`** |
@@ -56,8 +56,8 @@ There are also multibyte variants of **`NOP`** available as well as a function c
 | **FCMOVNB/FCMOVNE/FCMOVNBE/FCMOVNU** | **`Reg`**, **`Reg`** |
 | **FADDP/FMULP/FSUBRP/<br>FSUBP/FDIVRP/FDIVP** | **`Reg`**, **`Reg`**<br> None |
 | **FFREEP**              | **`Reg`** |
-| **FSTSW**               | AX<br> **`[...]`** |
-| **FUCOMI/FUCOMIP**      | ST0, ST **`Reg`** |
+| **FSTSW**               | **`AX`**<br> **`[...]`** |
+| **FUCOMI/FUCOMIP**      | **`ST0`**, `ST` **`Reg`** |
 | **FNOP/FCHS/FABS/FTST/FXAM** | None |
 | **FLD1/FLDL2T/FLDL2E/FLDPI/<br>FLDLG2/FLDLN2/FLDZ** | None |
 | **F2XM1/FYL2X/FPTAN/FPATAN/<br>FXTRACT/FPREM1/FDECSTP/FINCSTP** | None |
