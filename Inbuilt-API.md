@@ -43,7 +43,9 @@ In WARP we deal with 2 types of addresses - physical & virtual. Correspondingly 
 - **VIRTUAL**
 
 In addition to these, you might occasionally need to deal with a Relative Virtual Address.
+
 However, you can just convert it to a Virtual Address since it is essentially (**VIRTUAL** address - **Exe.ImageBase**).
+
 So we do not have a separate type for it.
 
 #### DataType

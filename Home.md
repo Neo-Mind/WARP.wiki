@@ -30,21 +30,28 @@ There are 3 tools provided in the Package. Click each one for more details
 
 ### Patches
 
-In the context of WARP, a Patch refers to an entity which sets up changes to be performed on the loaded app when that patch is ***'applied'***.<br>
-Since the changes would not be same for every app, this process is automated by means of an associated function implemented in QJS scripts.<br>
-Patches are represented by means of its **title, author name, recommendation status & description**.<br>
+In the context of WARP, a Patch refers to an entity which sets up changes to be performed on the loaded app when that patch is ***'applied'***.
+
+Since the changes would not be same for every app, this process is automated by means of an associated function implemented in QJS scripts.
+
+Patches are represented by means of its **title, author name, recommendation status & description**.
+
 Refer [Patch & Extension Guide] for further details.
 
 ### Extensions
 
-Extensions are additional features to the tool implemented by means of QJS functions.<br>
-Most often their purpose is to extract some part of the loaded app. They are not available in [Console] as of now.<br>
-For [Main GUI] they get added to the right side drawer. For [Test Bench] they are added into a list to be tested.<br>
+Extensions are additional features to the tool implemented by means of QJS functions.
+
+Most often their purpose is to extract some part of the loaded app. They are not available in [Console] as of now.
+
+For [Main GUI] they get added to the right side drawer. For [Test Bench] they are added into a list to be tested.
+
 Refer [Patch & Extension Guide] for further details.
 
 ### Sessions
 
-A Session refers to a set of patch selections & user inputs. They are saved as YAML files.<br>
+A Session refers to a set of patch selections & user inputs. They are saved as YAML files.
+
 Optionally it could also include Source & Target apps. Refer [Session File](Session-File) for further details.
 
 ## Shortcuts
