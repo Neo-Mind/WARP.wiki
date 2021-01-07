@@ -12,12 +12,12 @@ Even the Source & Target exes can also be picked up from this file if desired.
 
 - **using**<br>
   Mandatory session file to retrieve the patches to be selected & corresponding inputs from.
-  
+
 - **from**<br>
   Optionally specify the source path. If none provided it is also retrieved from the session file.
-  
+
 - **to**<br>
   Optionally specify the target path. If none provided it is also retrieved from the session file or uses the default source suffixed with **_patched** if session also doesnt have a target.
-  
+
 - **language**<br>
   Optionally specify the language to use while displaying messages in the terminal. English is used if the **'\<name\>.yml'** is not present in **'Languages'** folder.

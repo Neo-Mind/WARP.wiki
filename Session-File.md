@@ -15,11 +15,11 @@ inputs:
     varname1:
         data: <hex sequence>
         display: <its representative string which varies based on 'DataType'>
-    
+
     varname2:
         data: <hex sequence>
         display: <rep string>
-    
+
 #   etc.
 ```
 

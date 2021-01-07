@@ -36,7 +36,7 @@ Valid values are
 | **MIXED**  | Only valid for unpacked clients. Essentially a merger of CODE & DATA    |
 
 #### AddrType
- 
+
 In WARP we deal with 2 types of addresses - physical & virtual. Correspondingly we have 2 type values to represent them i.e.
 
 - **PHYSICAL**

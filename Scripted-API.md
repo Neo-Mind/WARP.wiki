@@ -122,7 +122,7 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 - **Log.start([filename])**
 
   Start logging of messages sent by `$*` functions mentioned below to an external file
-  
+
   If **`filename`** is not provided, Uses `Comment_Log_<timestamp>.txt`
 
 - **Log.stop()**
@@ -144,15 +144,15 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 - **$$$(txt)**
 
   Similar to above, but always sends to **Output** view.
-  
+
 - **$_([tee], msg, [bold], [chr])**
 
   Used for Writing out header **`msg`** to log files and/or **Output** view with underline character **`chr`**.
-  
+
   **`tee`** enables/disables sending to **Output** view
-  
+
   **`bold`** controls whether to display with bold font or not.
-  
+
   **`chr`** defaults to '+' .
 
 - **$__(msg, [bold], [chr])**
@@ -182,13 +182,13 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 - **ShowArr([useInfo], [indent], [name], arr)**
 
   Display the elements in the array hierarchically in **Output** view.
-  
+
   **`useInfo`** controls whether to use **console.info** or **console.log** (the default).
-  
+
   **`indent`** indicates number of tabs to prefix (default is 0).
-  
+
   An explicit **`name`** can be provided to display instead of `'Array'`.
-  
+
 - **ShowVar({variable})**
 
   Display the **`variable`** name and its value in **Output** view. The variable need to be sent wrapped inside **`{ }`**
@@ -196,11 +196,11 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 - **ShowAddr([prompt], address, [type])**
 
   Display the **`PHYSICAL`** & **`VIRTUAL`** counterparts of an **`address`** in **Output** view.
-  
+
   The address **`type`** if not provided is assumed to be **`PHYSICAL`**.
-  
+
   You can specify an explicit **`prompt`** to display instead of `'Addr'`
-  
+
 - **ShowAddrs([prompt], addrs, [type])**
 
   Same as **`ShowAddr`** but used for a list of addresses.
@@ -212,17 +212,17 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 - **ShowC()**
 
   Increment & display the current count along with Version & Build Date.
-  
+
 #### Testers
 
 - **IsNum(v)**
 
   Check whether the value specified is a number.
-  
+
 - **IsStr(v)**
 
   Check whether the value specified is a string.
-  
+
 - **IsBool(v)**
 
   Check whether the value specified is a boolean.
@@ -234,19 +234,19 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 - **IsNumOrStr(v)**
 
   Check whether the value specified is a number or a string.
-  
+
 - **IsWord(v, [signed])**
 
   Check whether the value specified is a number or hex string with 2 bytes.
-  
+
   **`signed`** if `true` (which is the default) makes the function treat this as a signed number.
-  
+
 - **IsByte(v, [signed])**
 
   Check whether the value specified is a number or hex string with 1 byte.
-  
+
   **`signed`** if `true` (which is the default) makes the function treat this as a signed number.
- 
+
 #### Filler Instructions
 
 - **Filler(index, [bytecount])**
@@ -256,11 +256,11 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 - **SwapFiller(str, index, data, [count], [bytecount])**
 
   Swaps out **`count`** of occurrences of the filler hex string generated using the specified **`index`**
-  
+
   and **`bytecount`** with the actual **`data`** in the provided source **`str`** ing and returns the result.
-  
+
   Default values for **`count`** is -1 && for **`bytecount`** is 4. If **`count`** is negative, all occurrences are replaced.
-  
+
   If the **`data`** is an array then each value gets substituted at the `nth` match i.e. `1st` value replaces the `1st` occurrence of the filler and so forth.
 
 - **SwapFillers(str, map, [count], [bytecount])**
@@ -278,7 +278,7 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 - **BitWidth(v)**
 
   Calculate the bit width of the value which can be a number, hex string, or [Register] object.
-  
+
 - **Distance(tgt, src)**
 
   Calculate the distance from **`src`** to **`tgt`**. If either of them isn't a number then **`tgt`** itself gets returned.
@@ -288,11 +288,11 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 - **CaseAddr(num, movzxAddr, retnType, jmpDpAddr)**
 
   Extract the switch jump address for the specified switch case.
-  
+
   **`movzxAddr`** and **`jmpDpAddr`** are optional, but not together. i.e. atleast one needs to be a valid address.
-  
+
   If only **`movzxAddr`** is specified, **`jmpDpAddr`** is assumed to be the address of the instruction after it.
-  
+
   **`retnType`** specifies the [AddrType](Inbuilt-API#addrtype) required and **`num`** refers to either the case number if **`movzxAddr`** is provided or the index in the table otherwise.
 
 ### Utilities
@@ -304,15 +304,15 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 - **FindInstr(testFn, from, [to])**
 
   Search for a particular instruction using the **`testFn`** function within the specified address range. **`to`** address is optional and defaults to the end of **`CODE`** section.
-  
+
   **`testFn`** should accept an [Instr] object as argument and return true if it matches the expectation.
-  
+
   The function returns the [Instr] object that satisfied the **`testFn`** otherwise it returns false. Invalid arguments can also result in false.
 
 - **Cancel(arg, [defVal])**
 
   Throws a cancellation warning with specified **`arg`**.
-  
+
   If **`defVal`** is specified then a `<name> reverted to <value>` message is thrown.
 
 ### Syntax Identifiers 
@@ -330,7 +330,7 @@ All the following functions identify items to the **Script Editor** (inside [Scr
 - **IdentifyObj(name)**
 
   Identifies the object specified by its **`name`** along with its properties & its methods.
-  
+
 - **IdentifyMany(...)**
 
   Runs **`IdentifyObj`** for all object names provided as arguments.
@@ -370,37 +370,37 @@ The type to which each function belongs is shown within **`< >`**
 - **\<string\>.isHex()**
 
   Check if the string only has valid characters for hex (including the wild card characters).
-  
+
 ### Converters
 
 - **\<number\>.toBits([count])**
 
   Convert the integer to bit string and return the result.
-  
+
   **`count`** is optional and can go upto 32. Default is also 32.
 
 - **\<number\>.toHex([bytecount], [bigEndian])**<br>
   **\<number\>.toHex([bigEndian])**
 
   Convert the integer to hex string and return the result.
-  
+
   The **`bytecount`** is optional and goes upto 4 (default is also 4).
-  
+
   **`bigEndian`** if true makes the function return the result in Big Endian form (bytes don't get reversed and spaces are removed). Default is Little endian form.
-  
+
 - **\<number\>.toIEEE([bigEndian])**
 
   Convert the floating point number to IEEE format hex string and return the result.
-  
+
   **bigEndian** works the same way as above.
 
 - **\<string\>.toInt([bytecount], [signed])**<br>
   **\<string\>.toInt([signed])**
 
   Convert the little endian hex string to equivalent integer and return the result.
-  
+
   **signed** indicates whether to consider this as a signed number (default is `true`).
-  
+
 - **\<string\>.toHex()**
 
   Convert the ascii string to equivalent hex string and return the result.
@@ -414,11 +414,11 @@ The type to which each function belongs is shown within **`< >`**
 - **\<string\>.remove(str)**
 
   Remove the sub **`str`** ing provided and return the result.
-  
+
 - **\<string\>.replaceAt(index, str, [len])**
 
   Replace **`len`** characters at specified **`index`** with **`str`** and return the result.
-  
+
   **`len`** is -1 by default. If **len** is negative then the length of **`str`** is used instead.
 
 - **\<string\>.insertAt(index, str)**
@@ -440,11 +440,11 @@ The type to which each function belongs is shown within **`< >`**
 - **\<array\>.last()**
 
   Retrieve the last value of the array.
-  
+
 - **\<array\>.take_if(typename, defVal)**
 
   Pull out the first value of the array if the type matches **`typename`** provided.
-  
+
   If it doesn't match or the array is empty, then **`defVal`** is returned.
 
 [Instr]: Instr

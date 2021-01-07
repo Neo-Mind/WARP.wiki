@@ -46,34 +46,34 @@ groups:
         title : <Brief title for the group which gets displayed along with the patch title. All Caps are suggested.>
         mutex : true/false #Indicates whether patches in this group are mutually exclusive or not
         color : <Color to use for the title expressed as a keyword or #hexcode or [r,g,b,a]>
-        
+
         patches:
             - PatchName11:
                 title : <Brief title for the patch>
                 recommend : yes/no #Whether to mark it as recommended or not
                 author : <Name of the author(s)>
                 desc : <Proper description of the patch. Can be as long as you need.>
-            
+
             - PatchName12:
                 title: <Brief title>
                 recommend : yes/no
                 author : <Author name(s)>
                 desc : <Proper description of the patch>
-            
+
 #           etc.
-    
+
     - GroupName2:
         title : <Brief title>
         mutex : true/false
         color : <Valid color>
-        
+
         patches:
             - PatchName21:
                 title: <Brief title>
                 recommend : yes/no
                 author : <Author name(s)>
                 desc : <Proper description of the patch>
-    
+
 #   etc.
 ```
 
@@ -147,10 +147,10 @@ As shown, a Patch Function has optional sub-functions for various purposes as de
 
 - **validate**<br>
   Function to test whether this patch can be used with the loaded [Exe].<br> If it is defined & does not return true then the patch is not shown.
-  
+
 - **cleanup**<br>
   Function for performing additional cleanup when a patch is deselected, aside from what the tool already does. One use case is to shift some data to other related patches.
-  
+
 - **onSelected**<br>
   Gets invoked after a Patch is selected. Can be useful for some post-processing like creating logs.
 
