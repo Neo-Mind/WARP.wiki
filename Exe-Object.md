@@ -20,16 +20,16 @@ It provides a bunch of properties and a generous set of functions for accessing 
 
 ## Properties
 
-| Name              | Description                                                               |
-| :---------------- | :------------------------------------------------------------------------ |
-| **Exe.PEoffset**  | The **PHYSICAL** address of the PE header                                 |
-| **Exe.ImageBase** | Base Address where the exe is loaded in memory                            |
-| **Exe.BuildDate** | The application's build date in the form "yyyymmdd"                       |
-| **Exe.Version**   | The linker version used for building this app in the form "major.minor"   |
-| **Exe.Unpacked**  | Self explanatory                                                          |
-| **Exe.FileSize**  | Self explanatory                                                          |
-| **Exe.FilePath**  | Self explanatory                                                          |
-| **Exe.TestMode**  | Set to true when you are loading the app in the [Test Bench](#Test-Bench) |
+| Name              | Description                                                              |
+| :---------------- | :----------------------------------------------------------------------- |
+| **Exe.PEoffset**  | The **PHYSICAL** address of the PE header                                |
+| **Exe.ImageBase** | Base Address where the exe is loaded in memory                           |
+| **Exe.BuildDate** | The application's build date in the form `yyyymmdd`                      |
+| **Exe.Version**   | The linker version used for building this app in the form `major.minor`  |
+| **Exe.Unpacked**  | Self explanatory                                                         |
+| **Exe.FileSize**  | Self explanatory                                                         |
+| **Exe.FilePath**  | Self explanatory                                                         |
+| **Exe.TestMode**  | Set to true when you are loading the app in the [Test Bench](Test-Bench) |
 
 ## Functions
 
@@ -141,15 +141,15 @@ It provides a bunch of properties and a generous set of functions for accessing 
 
 - **Exe.IsSelected(name)**
 
-  Check whether the Patch by the given name is currently selected.
+  Check whether the Patch by the given **`name`** is currently selected.
 
 - **Exe.SetActivePatch(name)**
 
-  Set the Patch by the given name as the active one. All **Set\*** and **Add\*** functions setup changes into the active patch only.
+  Set the Patch by the given **`name`** as the active one. All **Set\*** and **Add\*** functions setup changes into the active patch only.
 
 - **Exe.ClearPatch(name)**
 
-  Clear any setup done for the Patch by the given name i.e. all changes and reservations are gone.
+  Clear any setup done for the Patch by the given **`name`** i.e. all changes and reservations are gone.
 
 ### Section retrieval
 
@@ -225,13 +225,13 @@ It provides a bunch of properties and a generous set of functions for accessing 
 
 - **Exe.GetInt8(from)<br>Exe.GetInt16(from)<br>Exe.GetInt32(from)**
 
-  Extract the next 8/16/32 bits (1/2/4 bytes) of data **`from`** the specified address as a signed integer respectively.
+  Extract the next `8` / `16` / `32` bits (`1` / `2` / `4` bytes) of data **`from`** the specified address as a signed integer respectively.
 
   In case of failure, the function  returns 0.
 
 - **Exe.GetUint8(from)<br>Exe.GetUint16(from)<br>Exe.GetUint32(from)**
 
-  Extract the next 8/16/32 bits (1/2/4 bytes) of data **`from`** the specified address as an unsigned integer respectively.
+  Extract the next `8` / `16` / `32` bits (`1` / `2` / `4` bytes) of data **`from`** the specified address as an unsigned integer respectively.
 
   In case of failure, the function returns 0.
 
@@ -259,9 +259,7 @@ It provides a bunch of properties and a generous set of functions for accessing 
 
   **`atype`** is the expected [AddrType] of the calculated **target** address. If omitted, **`VIRTUAL`** address is returned.
 
-  Similarly, **`travel`** defaults to `4`, if omitted.
-
-  In case of failure, returns -1.
+  Similarly, **`travel`** defaults to `4`, if omitted. In case of failure, the function returns -1.
 
 ### Content setters
 
@@ -271,15 +269,15 @@ Therefore you cannot use these inside **Extensions**.
 
 - **Exe.SetInt8(addr, value)<br>Exe.SetInt16(addr, value)<br>Exe.SetInt32(addr, value)**
 
-  Adds an entry to overwrite 8/16/32 bits (1/2/4 bytes) of data at the specified **`addr`** ess with the signed integer **`value`**.
+  Adds an entry to overwrite `8` / `16` / `32` bits (`1` / `2` / `4` bytes) of data at the specified **`addr`** ess with the signed integer **`value`**.
 
-  Returns true if successful.
+  Returns `true` if successful.
 
 - **Exe.SetUint8(addr, value)<br>Exe.SetUint16(addr, value)<br>Exe.SetUint32(addr, value)**
 
-  Adds an entry to overwrite 8/16/32 bits (1/2/4 bytes) of data at the specified **`addr`** ess with the unsigned integer **`value`**.
+  Adds an entry to overwrite `8` / `16` / `32` bits (`1` / `2` / `4` bytes) of data at the specified **`addr`** ess with the unsigned integer **`value`**.
 
-  Returns true if successful.
+  Returns `true` if successful.
 
 - **Exe.SetHex(addr, hexstring)**
 
@@ -313,13 +311,13 @@ Therefore you cannot use these inside **Extensions**.
 
   If the **`count`** is omitted then only 1 `NOP` is added. Similarly if **`count`** > 6, then we add a `JMP` instruction internally to avoid CPU cycle wastage.
 
-  Returns true if successful.
+  Returns `true` if successful.
 
 - **Exe.SetJMP(addr)**
 
   Adds an entry to change the conditional jump at the specified **`addr`** ess to a **JMP**.
 
-  Returns true if successful.
+  Returns `true` if successful.
 
 - **Exe.SetJMP(source, target)<br>Exe.SetJMP(source, target, tgtType)<br>Exe.SetJMP(source, target, extraNOPs)<br>Exe.SetJMP(source, target, tgtType, extraNOPs)**
 
@@ -329,21 +327,21 @@ Therefore you cannot use these inside **Extensions**.
 
   You can also request to add some **`extraNOPs`** at the end of the **JMP** instruction. This helps with meeting alignment sometimes.
 
-  Returns true if successful.
+  Returns `true` if successful.
 
 - **Exe.SetCALL(source, target)<br>Exe.SetCALL(source, target, tgtType)<br>Exe.SetCALL(source, target, extraNOPs)<br>Exe.SetCALL(source, target, tgtType, extraNOPs)**
 
   Essentially same as above but a **CALL** instruction is created instead of **JMP**.
 
-  Returns true if successful.
+  Returns `true` if successful.
 
--  **Exe.SetTgtAddr(source, target, [tgtType])**
+- **Exe.SetTgtAddr(source, target, [tgtType])**
 
   Adds an entry to create a delta value at the **`source`** address for **JMP** ing to the **`target`** address.
 
   If the [AddrType] (**`tgtType`**) is omitted, then the specified **target** is expected to be a **`VIRTUAL`** address.
 
-  Returns true if successful.
+  Returns `true` if successful.
 
 - **Exe.SetDirAddr(dtype, addr, [atype])**
 
@@ -351,19 +349,19 @@ Therefore you cannot use these inside **Extensions**.
 
   If the [AddrType] (**`atype`**) is omitted, the **`addr`** is expected to be a **`VIRTUAL`** address.
 
-  Returns true if successful.
+  Returns `true` if successful.
 
 - **Exe.SetDirSize(dtype, size)**
 
   Adds an entry to change the **`size`** of the specified [DirType].
 
-  Returns true if successful.
+  Returns `true` if successful.
 
 ### Content insertion
 
-These functions are meant to add **data** to the **`DIFF`** section. **To do so first we need to allocate the required space using [Exe.FindSpace](#content-query) function**.
+These functions are meant to add **data** to the **`DIFF`** section. 
 
-**Please ensure you do not do any insertions into random addresses in the `DIFF` section**
+**To do so, first we need to allocate the required space using [Exe.FindSpace](#content-query) function. Please ensure you do not do any insertions into random addresses in the `DIFF` section.**
 
 The functions behave similar to the [Content setters](#content-setters) mentioned above but with an additional feature that they reserve the range of addresses being changed (as long as it is inside **`DIFF`** section).
 
@@ -375,7 +373,7 @@ All of them return the range/size of addresses reserved.
 
 - **Exe.AddHex(addr, hexstring)**
 
-  Adds an entry to insert the specified **`hexstring`** string at the specified **`addr`**ess. 
+  Adds an entry to insert the specified **`hexstring`** string at the specified **`addr`** ess. 
 
   If **`addr`** is not in the **`DIFF`** section, then this works identical to **`Exe.SetHex`**.
 
@@ -385,7 +383,7 @@ All of them return the range/size of addresses reserved.
 
   If **`addr`** is not in the **`DIFF`** section, then this works identical to **`Exe.SetText`**.
 
-  If **`enc`** is omitted, then **`text`** is considered to be **`ASCII`** encoded.
+  If the [Encoding] (**`enc`**) is omitted, then the **`text`** is considered to be **`ASCII`** encoded.
 
 - **Exe.AddFromVar(addr, varName)**
 
@@ -397,13 +395,13 @@ All of them return the range/size of addresses reserved.
 
 - **Exe.FindHex(pattern, [from], [to])**
 
-  Searches the **Exe** for the provided hex **`pattern`** within the address range specifed. It can contain wildcard characters such as `?`, `[`, `.` and `]`.
-
-  See [Writing Scripts](Script-Writing) for more details.
+  Searches the **Exe** for the provided hex **`pattern`** within the address range specifed. 
+  
+  The **`pattern`** can contain wildcard characters such as `?`, `[`, `.` and `]`. See [Writing Scripts](Script-Writing) for more details.
 
   If the **`from`** address is omitted or it is negative, then it starts from the beginning of the **`CODE`** section
 
-  Similarly if the **`to`** address is omitted or it is negative then search goes on till the end of **CODE** section.
+  Similarly if the **`to`** address is omitted or if it is negative, then the search goes on till the end of **CODE** section.
 
   Returns -1 if no match is found.
 
@@ -413,7 +411,7 @@ All of them return the range/size of addresses reserved.
 
   If the **`from`** address is omitted or it is negative, then it starts from the end of the **`CODE`** section.
 
-  Similarly if the **`to`** address is omitted or it is negative then search goes on till the beginning of the **CODE** section.
+  Similarly if the **`to`** address is omitted or if it is negative, then the search goes on till the beginning of the **CODE** section.
 
   Returns -1 if no match is found.
 
@@ -423,7 +421,7 @@ All of them return the range/size of addresses reserved.
 
   If the **`from`** address is omitted or it is negative, then it starts from the beginning of the **`CODE`** section
 
-  Similarly if the **`to`** address is omitted or it is negative then search goes on till the end of **CODE** section.
+  Similarly if the **`to`** address is omitted or if it is negative, then the search goes on till the end of **CODE** section.
 
   If the **`count`** is omitted, then all matching addresses are retrieved.
 
@@ -435,7 +433,7 @@ All of them return the range/size of addresses reserved.
 
   If the **`from`** address is omitted or it is negative, then it starts from the end of the **`CODE`** section.
 
-  Similarly if the **`to`** address is omitted or it is negative then search goes on till the beginning of the **CODE** section.
+  Similarly if the **`to`** address is omitted or if it is negative, then the search goes on till the beginning of the **CODE** section.
 
   If the **`count`** is omitted, then all matching addresses are retrieved.
 

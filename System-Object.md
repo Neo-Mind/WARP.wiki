@@ -131,23 +131,23 @@ All of the following functions return `true` or `false` to indicate success or f
 
   Check whether the specified **`path`** is an existing file or a symbolic link to one.
 
-- **System.IsDir(const QString& path)**
+- **System.IsDir(path)**
 
   Check whether the specified **`path`** is an existing directory or a symbolic link to one.
 
-- **System.IsReadable(const QString& path)**
+- **System.IsReadable(path)**
 
   Check whether the specified **`path`** can be read from.
 
-- **System.IsWritable(const QString& path)**
+- **System.IsWritable(path)**
 
   Check whether the specified **`path`** can be modified.
 
-- **System.IsExecutable(const QString& path)**
+- **System.IsExecutable(path)**
 
   Check whether the specified **`path`** has execution permission.
 
-- **System.IsHidden(const QString& path)**
+- **System.IsHidden(path)**
 
   Check whether the specified **`path`** is treated as hidden in the filesystem.
 
