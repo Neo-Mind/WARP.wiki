@@ -10,7 +10,7 @@ Its constructor takes 2 forms.
 
   Creates the object with empty values.
 
-- **new BinFile(path, [mode])**<br>
+- **new BinFile(path, [mode])**
 
   Creates the object and opens the specified **`path`** with the specified **`mode`**
 
@@ -26,7 +26,7 @@ Once the object is created, the following functions become available.
 
 - **\<obj\>.Open(path, mode)**
 
-  Opens a new file **`path`** in the specified **mode**. If any file is already open using this object, it is automatically closed first.
+  Opens the file **`path`** in the specified **mode**. If any file is already open using this object, it is automatically closed first.
 
   Returns `true` if successfully opened.
 
@@ -82,7 +82,9 @@ Once the object is created, the following functions become available.
 
 - **\<obj\>.WriteText(str, [to], [enc])**
 
-  Write the text string of specified [Encoding] **to** the specified position. Both **to & enc** are optional. **to** defaults to -1 and **enc** defaults to ASCII.
+  Write the text string of specified [Encoding] **to** the specified position. 
+
+  Both **to & enc** are optional. **to** defaults to -1 and **enc** defaults to **`ASCII`**.
 
   If **to** is negative, bytes are written at current position, and then the position gets incremented.
 
