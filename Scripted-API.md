@@ -294,18 +294,19 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 
 ### Syntax Identifiers 
 
-All the following functions identify items to the **Script Editor** (part of 
+All the following functions identify items to the **Script Editor** (inside [Script Window] or [Results Tab])
+
 - **Identify(v)**
 
-  Identifies the string provided to the **Script Editor** (inside [Script Window] or [Results Tab])).
+  Identifies the string provided.
 
 - **IdentifyClass(type)**
 
-  Identifies the class, its properties & its methods to the **Script Editor**.
+  Identifies the class, its properties & its methods.
 
 - **IdentifyObj(name)**
 
-  Identifies the object specified by it's **`name`** along with it's properties & it's methods to the **Script Editor**.
+  Identifies the object specified by its **`name`** along with its properties & its methods.
   
 - **IdentifyMany(...)**
 
