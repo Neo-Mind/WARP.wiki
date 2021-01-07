@@ -4,7 +4,7 @@
 
 ## Constructor
 
-It's constructor takes 2 forms.
+Its constructor takes 2 forms.
 
 - **new BinFile()**
 
@@ -56,27 +56,27 @@ Once the object is created, the following functions become available.
 
   If **`size`** is negative then all remaining bytes are read.
 
-  If **`from`** is negative, bytes are read from current position and then the position gets incremented.
+  If **`from`** is negative, bytes are read from the current position, and then the position gets incremented.
 
 - **\<obj\>.ReadHex([size], [from])**
 
-  Read **`size`** bytes **`from`** the specified position as a hex string.Both arguments are optional and defaults to -1.
+  Read **`size`** bytes **`from`** the specified position as a hex string. Both arguments are optional and defaults to -1.
 
   If **`size`** is negative then all remaining bytes are read.
 
-  If **`from`** is negative, bytes are read from current position and then the position gets incremented.
+  If **`from`** is negative, bytes are read from the current position, and then the position gets incremented.
 
 - **\<obj\>.ReadInt8([from])<br>\<obj\>.ReadInt16([from])<br>\<obj\>.ReadInt32([from])**
 
   Read 1/2/4 bytes **`from`** the specified position as a signed integer respectively. **`from`** defaults to -1.
 
-  If **`from`** is negative, bytes are retrieved from current position and then the position gets incremented.
+  If **`from`** is negative, bytes are retrieved from the current position, and then the position gets incremented.
 
 - **\<obj\>.ReadUint8([from])<br>\<obj\>.ReadUint16([from])<br>\<obj\>.ReadUint32([from])**
 
   Read 1/2/4 bytes **`from`** the specified position as an unsigned integer respectively. **`from`** defaults to -1.
 
-  If **from** is negative, bytes are retrieved from current position and then the position gets incremented.
+  If **from** is negative, bytes are retrieved from the current position, and then the position gets incremented.
 
 ## Writers
 
@@ -84,7 +84,7 @@ Once the object is created, the following functions become available.
 
   Write the text string of specified [Encoding] **to** the specified position. Both **to & enc** are optional. **to** defaults to -1 and **enc** defaults to ASCII.
 
-  If **to** is negative, bytes are written at current position and then the position gets incremented.
+  If **to** is negative, bytes are written at current position, and then the position gets incremented.
 
   Returns `true` if successful else `false`.
 
@@ -92,7 +92,7 @@ Once the object is created, the following functions become available.
 
   Write the hex string **to** the specified position. **to** defaults to -1.
 
-  If **to** is negative, bytes are written at current position and then the position gets incremented.
+  If **to** is negative, bytes are written at current position, and then the position gets incremented.
 
   Returns `true` if successful else `false`.
 
@@ -100,7 +100,7 @@ Once the object is created, the following functions become available.
 
   Writes a signed 8/16/32 bit integer **`to`** the specified position respectively. **`to`** defaults to -1.
 
-  If **`to`** is negative, bytes are written at current position and then the position gets incremented.
+  If **`to`** is negative, bytes are written at current position, and then the position gets incremented.
 
   Returns `true` if successful else `false`.
 
@@ -108,7 +108,7 @@ Once the object is created, the following functions become available.
 
   Writes an unsigned 8/16/32 bit integer **`to`** the specified position respectively. **`to`** defaults to -1.
 
-  If **to** is negative, bytes are written at current position and then the position gets incremented.
+  If **to** is negative, bytes are written at current position, and then the position gets incremented.
 
   Returns `true` if successful else `false`.
 
