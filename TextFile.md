@@ -2,6 +2,17 @@
 
 **TextFile** class is used for accessing & modifying an existing text file or creating a new one in the file system from QJS scripts.
 
+## Table of Contents
+
+- [Constructor](#constructor)
+- [Properties](#properties)
+- [Functions](#functions)
+	- [Open & Close](#open-close)
+	- [Position related](#position-related)
+	- [Readers](#readers)
+	- [Writers](#writers)
+	- [Codec settings](#codec-settings)
+
 ## Constructor
 
 Its constructor takes 3 forms.
@@ -35,7 +46,9 @@ Once the object is created, the following properties & functions become availabl
 | **Pos**   | Current file position offset                            |
 | **Valid** | Boolean indicating there is a valid file currently open |
 
-## Open & Close
+## Functions
+
+### Open & Close
 
 - **\<obj\>.Open(path, enc, mode)**
 
@@ -51,7 +64,19 @@ Once the object is created, the following properties & functions become availabl
 
   Closes currently open file if any.
 
-## Readers
+### Position related
+
+- **\<obj\>.AtEnd()**
+
+  Check whether End of File has reached.
+
+- **\<obj\>.Seek(pos)**
+
+  Seeks to specified position i.e. Change the file position offset to **`pos`**.
+
+  Returns `true` if successful.
+
+### Readers
 
 - **\<obj\>.Read([size], [from])**
 
@@ -67,7 +92,7 @@ Once the object is created, the following properties & functions become availabl
 
   If **`from`** is negative, then line is retrieved from current position and then the position gets incremented.
 
-## Writers
+### Writers
 
 - **\<obj\>.Write(text, [to])**
 
@@ -83,7 +108,7 @@ Once the object is created, the following properties & functions become availabl
 
   Returns `true` if successfully written else `false`.
 
-## Codec settings
+### Codec settings
 
 - **\<obj\>.SetEncoding(enc)**
 

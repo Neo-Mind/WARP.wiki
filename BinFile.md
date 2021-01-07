@@ -2,6 +2,16 @@
 
 **BinFile** class is used for accessing & modifying an existing binary file or creating a new one in the file system from QJS scripts.
 
+## Table of Contents
+
+- [Constructor](#constructor)
+- [Properties](#properties)
+- [Functions](#functions)
+	- [Open & Close](#open-close)
+	- [Position related](#position-related)
+	- [Readers](#readers)
+	- [Writers](#writers)
+
 ## Constructor
 
 Its constructor takes 2 forms.
@@ -43,7 +53,7 @@ Once the object is created, the following properties & functions become availabl
 
   Closes currently open file if any.
 
-## Position related
+### Position related
 
 - **\<obj\>.AtEnd()**
 
@@ -55,7 +65,7 @@ Once the object is created, the following properties & functions become availabl
 
   Returns `true` if successful.
 
-## Readers
+### Readers
 
 - **\<obj\>.ReadText([size], [from], [enc])**
 
@@ -87,7 +97,7 @@ Once the object is created, the following properties & functions become availabl
 
   If **from** is negative, bytes are retrieved from the current position, and then the position gets incremented.
 
-## Writers
+### Writers
 
 - **\<obj\>.WriteText(str, [to], [enc])**
 
