@@ -24,3 +24,5 @@ Name is self explanatory. It also provides Syntax highlighting for all comments,
 The highlighting can be extended to your own values, objects, classes & functions by making use of one of the [Syntax Identifiers](Scripted-API#syntax-identifiers)
 
 **Nobody is perfect, so if you encounter some highlight issues please report them.**
+
+You can also adjust the font size of the **Script Editor** with the provided Controls.
