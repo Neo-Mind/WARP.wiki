@@ -24,9 +24,9 @@
 - **Warp.LoadYaml(path)**
 
   Loads the specified **YAML** file **`path`**, converts the **Node hierarchy** into equivalent **JS hierarchy** and returns it.
-  
+
   If any error occurs during the loading process, a message pops up and it returns `false` instead.
- 
+
 - **Warp.LoadQJS(path)**
 
   Loads the specified **QJS** file **`path`** and returns the result of the last evaluated expression.
@@ -38,9 +38,9 @@
 - **Warp.LoadExe(path)**
 
   Only available in [Test Bench]. Loads the specified file **`path`** into the [Exe Object](Exe-Object).
-  
+
   If any error occurs during the loading process, a message pops up and it returns `false` instead.
-  
+
   Alternatively, you can also use **Exe.Load(path)** as well. **Be careful not to use this within a Patch**.
 
 [Test Bench]: Test-Bench

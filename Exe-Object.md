@@ -182,15 +182,15 @@ It provides a bunch of properties and a generous set of functions for accessing 
 - **Exe.GetDirAddr(dtype, [atype])**
 
   Extract the Starting [AddrType] (**`atype`**) address of the data directory of the specified [DirType] (**`dtype`**).
-  
+
   If **`atype`** is omitted, then the **`VIRTUAL`** address is returned.
-  
+
   In case of failure, the function returns -1.
-	  
+
 - **Exe.GetDirSize(dtype)**
 
   Extract the Size of the data directory of the specified [DirType] (**`dtype`**).
-  
+
   In case of failure, it returns 0
 
 ### Address Conversion
@@ -272,47 +272,47 @@ Therefore you cannot use these inside **Extensions**.
 - **Exe.SetInt8(addr, value)<br>Exe.SetInt16(addr, value)<br>Exe.SetInt32(addr, value)**
 
   Adds an entry to overwrite 8/16/32 bits (1/2/4 bytes) of data at the specified **`addr`** ess with the signed integer **`value`**.
-  
+
   Returns true if successful.
 
 - **Exe.SetUint8(addr, value)<br>Exe.SetUint16(addr, value)<br>Exe.SetUint32(addr, value)**
 
   Adds an entry to overwrite 8/16/32 bits (1/2/4 bytes) of data at the specified **`addr`** ess with the unsigned integer **`value`**.
-  
+
   Returns true if successful.
 
 - **Exe.SetHex(addr, hexstring)**
 
   Adds an entry to overwrite data at the specified **`addr`** ess with a new **`hexstring`**.
-  
+
   No of bytes to alter is determined from the byte count of the **`hexstring`** specified.
-  
+
   Returns the number of bytes affected.
 
 - **Exe.SetText(addr, text, [enc])**
 
   Adds an entry to overwrite data at the specified **`addr`** ess with a new **`text`** string having the specified [Encoding] (**`enc`**).
-  
+
   If **`enc`** is omitted, **`text`** is considered to be **`ASCII`** encoded.
-  
+
   No of bytes to alter is determined from the length of the **`text`** and the [Encoding] utilized.
-  
+
   Returns the number of bytes affected.
 
 - **Exe.SetFromVar(addr, varName)**
 
   Adds an entry to overwrite data at the specified **`addr`** ess with the user input value previously saved under the **`varName`**.
-  
+
   The value is already saved as a byte array internally and the no of bytes to alter is basically the size of that array.
-  
+
   Returns the number of bytes affected.
 
 - **Exe.SetNOPs(addr, [count])**
 
   Adds an entry to overwrite data at the specified **`addr`** ess with **NOP instructions**.
-  
+
   If the **`count`** is omitted then only 1 `NOP` is added. Similarly if **`count`** > 6, then we add a `JMP` instruction internally to avoid CPU cycle wastage.
-	
+
   Returns true if successful.
 
 - **Exe.SetJMP(addr)**
@@ -320,15 +320,15 @@ Therefore you cannot use these inside **Extensions**.
   Adds an entry to change the conditional jump at the specified **`addr`** ess to a **JMP**.
 
   Returns true if successful.
-	   
+
 - **Exe.SetJMP(source, target)<br>Exe.SetJMP(source, target, tgtType)<br>Exe.SetJMP(source, target, extraNOPs)<br>Exe.SetJMP(source, target, tgtType, extraNOPs)**
 
   Adds an entry to create a **JMP** instruction at the **source** address to the **target** address. Short & Long Jumps are taken care of automatically.
-  
+
   If the [AddrType] (**`tgtType`**) is omitted, then the specified **target** is expected to be a **`VIRTUAL`** address.
-  
+
   You can also request to add some **`extraNOPs`** at the end of the **JMP** instruction. This helps with meeting alignment sometimes.
-  
+
   Returns true if successful.
 
 - **Exe.SetCALL(source, target)<br>Exe.SetCALL(source, target, tgtType)<br>Exe.SetCALL(source, target, extraNOPs)<br>Exe.SetCALL(source, target, tgtType, extraNOPs)**
@@ -336,25 +336,25 @@ Therefore you cannot use these inside **Extensions**.
   Essentially same as above but a **CALL** instruction is created instead of **JMP**.
 
   Returns true if successful.
-  
+
 -  **Exe.SetTgtAddr(source, target, [tgtType])**
 
   Adds an entry to create a delta value at the **`source`** address for **JMP** ing to the **`target`** address.
-  
+
   If the [AddrType] (**`tgtType`**) is omitted, then the specified **target** is expected to be a **`VIRTUAL`** address.
-  
+
   Returns true if successful.
-	
+
 - **Exe.SetDirAddr(dtype, addr, [atype])**
-	  
+
   Adds an entry to change the starting offset of the specified [DirType] to the specified **`addr`** ess.
-  
+
   If the [AddrType] (**`atype`**) is omitted, the **`addr`** is expected to be a **`VIRTUAL`** address.
 
   Returns true if successful.
-	  
+
 - **Exe.SetDirSize(dtype, size)**
-  
+
   Adds an entry to change the **`size`** of the specified [DirType].
 
   Returns true if successful.
@@ -376,21 +376,21 @@ All of them return the range/size of addresses reserved.
 - **Exe.AddHex(addr, hexstring)**
 
   Adds an entry to insert the specified **`hexstring`** string at the specified **`addr`**ess. 
-  
+
   If **`addr`** is not in the **`DIFF`** section, then this works identical to **`Exe.SetHex`**.
-  
+
 - **Exe.AddText(addr, text, [enc])**
 
   Adds an entry to insert the **`text`** string at the specified **`addr`** ess.
-  
+
   If **`addr`** is not in the **`DIFF`** section, then this works identical to **`Exe.SetText`**.
 
   If **`enc`** is omitted, then **`text`** is considered to be **`ASCII`** encoded.
- 
+
 - **Exe.AddFromVar(addr, varName)**
 
   Adds an entry to insert the the user input value (previously saved under **`varName`**) at the specified **`addr`** ess.
-  
+
   If **`addr`** is not in the **`DIFF`** section, then this works identical to **`Exe.SetFromVar`**.
 
 ### Content query
@@ -398,11 +398,11 @@ All of them return the range/size of addresses reserved.
 - **Exe.FindHex(pattern, [from], [to])**
 
   Searches the **Exe** for the provided hex **`pattern`** within the address range specifed. It can contain wildcard characters such as `?`, `[`, `.` and `]`.
-  
+
   See [Writing Scripts](Script-Writing) for more details.
-  
+
   If the **`from`** address is omitted or it is negative, then it starts from the beginning of the **`CODE`** section
-  
+
   Similarly if the **`to`** address is omitted or it is negative then search goes on till the end of **CODE** section.
 
   Returns -1 if no match is found.
@@ -410,11 +410,11 @@ All of them return the range/size of addresses reserved.
 - **Exe.FindLastHex(pattern, [from], [to])**
 
   Similar to **Exe.FindHex**, but the search is done in reverse i.e. the last match is picked up first.
-  
+
   If the **`from`** address is omitted or it is negative, then it starts from the end of the **`CODE`** section.
-  
+
   Similarly if the **`to`** address is omitted or it is negative then search goes on till the beginning of the **CODE** section.
-  
+
   Returns -1 if no match is found.
 
 - **Exe.FindHexN(pattern, [from], [to])<br>Exe.FindHexN(pattern, count, [from], [to])**
@@ -422,23 +422,23 @@ All of them return the range/size of addresses reserved.
   Similar to **Exe.FindHex**, but looks for multiple matches to get a list of matching addresses.
 
   If the **`from`** address is omitted or it is negative, then it starts from the beginning of the **`CODE`** section
-  
+
   Similarly if the **`to`** address is omitted or it is negative then search goes on till the end of **CODE** section.
 
   If the **`count`** is omitted, then all matching addresses are retrieved.
-    
+
   Returns an empty list if no match is found.
-  
+
 - **Exe.FindLastHexN(pattern, [from], [to])<br>Exe.FindLastHexN(pattern, count, [from], [to])**
-  
+
   Similar to **Exe.FindLastHex**, but looks for multiple matches to get a list of matching addresses. The list will be in descending order.
 
   If the **`from`** address is omitted or it is negative, then it starts from the end of the **`CODE`** section.
-  
+
   Similarly if the **`to`** address is omitted or it is negative then search goes on till the beginning of the **CODE** section.
-  
+
   If the **`count`** is omitted, then all matching addresses are retrieved.
-    
+
   Returns an empty list if no match is found.
 
 - **Exe.FindText(text, [from], [to])<br>
@@ -457,13 +457,13 @@ Exe.FindText(text, enc, atype, prefixNull, suffixNull, [from], [to])**
   Searches the **Exe** for the provided **`text`** string of the specified [Encoding] (**`enc`**) between the address range specifed.
 
   If the **`from`** address is omitted, then the search occurs within both **`DATA`** & **`DATA2`** sections.
-  
+
   Similarly if the **`to`** address is omitted, then the search occurs till the end of the file.
-  
+
   If the [AddrType] (**`atype`**) is omitted then the **`VIRTUAL`** address is returned.
-  
+
   If **`enc`** is omitted, then the **`text`** string is considered to be **`ASCII`** encoded.
-  
+
   You can also enforce NULL byte boundary checks during the search by specifying **`prefixNull`** and **`suffixNull`** boolean arguments.
 
 - **Exe.FindLastText(text, [from], [to])<br>
@@ -482,13 +482,13 @@ Exe.FindLastText(text, enc, atype, prefixNull, suffixNull, [from], [to])**
   Similar to **Exe.FindText** but the search is done in reverse.
 
   If the **`from`** address is omitted, then the search occurs within both **`DATA`** & **`DATA2`** sections.
-  
+
   Similarly if the **`to`** address is omitted, then the search occurs till the beginning of the file.
-  
+
   If the [AddrType] (**`atype`**) is omitted then the **`VIRTUAL`** address is returned.
-  
+
   If **`enc`** is omitted, then the **`text`** string is considered to be **`ASCII`** encoded.
-  
+
   You can also enforce NULL byte boundary checks during the search by specifying **`prefixNull`** and **`suffixNull`** boolean arguments.
 
 - **Exe.FindTextN(text, [from], [to])<br>
@@ -517,19 +517,19 @@ Exe.FindTextN(count, text, enc, prefixNull, suffixNull, [from], [to])<br>
 Exe.FindTextN(count, text, enc, atype, prefixNull, suffixNull, [from], [to])**
 
   Similar to **Exe.FindText**, but looks for multiple matches to get a list of matching addresses.
-  
+
   If the **`from`** address is omitted, then the search occurs within both **`DATA`** & **`DATA2`** sections.
-  
+
   Similarly if the **`to`** address is omitted, then the search occurs till the end of the file.
-  
+
   If the [AddrType] (**`atype`**) is omitted then the **`VIRTUAL`** address is returned.
-  
+
   If **`enc`** is omitted, then the **`text`** string is considered to be **`ASCII`** encoded.
-  
+
   You can also enforce NULL byte boundary checks during the search by specifying **`prefixNull`** and **`suffixNull`** boolean arguments.
 
   If the **`count`** is omitted, then all matching addresses are retrieved.
-  
+
   Returns an empty list if no match is found.
 
 - **Exe.FindLastTextN(text, [from], [to])<br>
@@ -558,33 +558,33 @@ Exe.FindLastTextN(count, text, enc, prefixNull, suffixNull, [from], [to])<br>
 Exe.FindLastTextN(count, text, enc, atype, prefixNull, suffixNull, [from], [to])**
 
   Similar to **Exe.FindLastText**, but looks for multiple matches to get a list of matching addresses. The list will be in descending order.
-  
+
   If the **`from`** address is omitted, then the search occurs within both **`DATA`** & **`DATA2`** sections.
-  
+
   Similarly if the **`to`** address is omitted, then the search occurs till the beginning of the file.
-  
+
   If the [AddrType] (**`atype`**) is omitted then the **`VIRTUAL`** address is returned.
-  
+
   If **`enc`** is omitted, then the **`text`** string is considered to be **`ASCII`** encoded.
-  
+
   You can also enforce NULL byte boundary checks during the search by specifying **`prefixNull`** and **`suffixNull`** boolean arguments.
 
   If the **`count`** is omitted, then all matching addresses are retrieved.
-  
+
   Returns an empty list if no match is found.
 
 - **Exe.FindFunc(name)<br>Exe.FindFunc(name, dllName)<br>Exe.FindFunc(ordinal, dllName)<br>Exe.FindFunc(name, ordinal, dllName)**
 
   Finds the **`VIRTUAL`** address of the imported function specified by it's **`name`** or **`ordinal`** or both.
-  
+
   You can also specify the **`dllName`** it got imported from to further restrict the search.
 
 - **Exe.FindSpace(size, [snap])**
 
   Allocate the first unreserved **`size`** no of bytes in the **`DIFF`** section and return the starting **`PHYSICAL`** address.
-  
+
   If the **`snap`** is provided, then the starting address needs to be a multiple of it.
-  
+
 - **Exe.FindSpace(varName)**
 
   Allocate the first unreserved set of addresses in the **`DIFF`** section required to add the user input value (saved under the **`varName`**) and return the starting **`PHYSICAL`** address.

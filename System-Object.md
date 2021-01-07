@@ -26,9 +26,9 @@
 - **System.Copy(source, target, [force])**
 
   Copies the **`source`** to the **`target`**. **`force`** argument enforces the copy process.
-  
+
   Returns true if successfully copied. All the following combinations are valid for **`source` & `target`**.
-	  
+
   | Source | Target | What happens |
   |---|---|---|
   | file | file | If the **`target`** already exists then it will return `false` unless you are setting **`force`** as `true` |
@@ -38,17 +38,17 @@
 - **System.Delete(path, [force]**
 
   Delete the specified **`path`**. It can be either a file or directory. 
-  
+
   As before the **force** setting enforces the deletion. For directories, this means everything inside it will get deleted before the directory itself is deleted.
-  
-  Returns `true` if successfully deleted. Trying to delete a non-empty dir without **`force`** will make the function return false.
+
+  Returns `true` if successfully deleted. Trying to delete a non-empty dir without **`force`** will make the function return `false`.
 
 - **System.Move(source, target)**
 
   Moves the specified **`source`** to the **`target`** path, essentially renaming it in the process.
-  
+
   Returns `true` if successfully moved/renamed. All the following combinations are valid for **`source` & `target`**.
-	  
+
   | Source | Target | What happens |
   |---|---|---|
   | file | file | If the **`target`** already exists then it returns `false` |
@@ -58,15 +58,15 @@
 - **System.MkDir(path)**
 
   Create the directory specified by the **`path`**. Any missing parent directories are also created.
-  
+
   Returns `true` if successfully done or if it already exists.
-	
+
 ### Name retrieval
 
 - **System.FileName(path)**
 
   Retrieve the file name part of the specified file **`path`**.
-  
+
 - **System.BaseName(path)**
 
   Retrieve the base name of the specified file **`path`** (file name without suffix).
@@ -104,21 +104,21 @@
 - **System.TouchedDate(path)**
 
   Retrieve the last date when the specified file/directory **`path`** was touched (which also includes permission changes).
-	  
+
 ### Directory Content retrieval
 
 - **System.GetFiles(path, [filters])**
 
   Get the list of files in the specified directory **`path`**.
-  
+
   The **`filters`** are optional global patterns to restrict the list to matching filenames (like in `ls` command). For e.g. "\*.yaml" .
 
 - **System.GetDirs(path, [filters])**
 
   Get the list of sub directories in the specified directory **`path`**.
-  
+
   The **`filters`** work the same way as above.
-	
+
 ### Testers
 
 All of the following functions return `true` or `false` to indicate success or failure.
@@ -126,7 +126,7 @@ All of the following functions return `true` or `false` to indicate success or f
 - **System.Exists(path)**
 
   Check for existence of the specified **`path`** in the filesystem.
-  
+
 - **System.IsFile(path)**
 
   Check whether the specified **`path`** is an existing file or a symbolic link to one.
@@ -149,8 +149,8 @@ All of the following functions return `true` or `false` to indicate success or f
 
 - **System.IsHidden(const QString& path)**
 
-  Check whether the specified **`path`** is treated as hidden in the filesystem
-	  
+  Check whether the specified **`path`** is treated as hidden in the filesystem.
+
 ### Miscellaneous
 
 - **System.SizeOf(path)**
