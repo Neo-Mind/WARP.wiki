@@ -1,17 +1,25 @@
 # IExe
 
-**IExe** is the class used to create [Exe Object](Exe-Object) internally. Therefore any instances of **IExe** will have the same functions as **Exe**.
+**IExe** is the class used to create the [Exe Object] internally. Therefore any instances of **IExe** will have the same functions & properties as **Exe**.
 
 ## Constructor
 
 Its constructor takes the form.
 
-- **new IExe([path])**
+- **new IExe([path])**  
+  *Creates a new instance and loads the '.exe' file specified if any.*
 
-  Creates a new instance and loads the '.exe' file if any specified.
+Along with all the Properties & Functions mentioned for [Exe Object], there are 2 more which is of more use for IExe.
 
 ## Load/Unload
 
-You can also load the '.exe' file later (or perhaps use the same object to load a different file), using the **`<obj>.Load(path)`** function.
+- **\<obj\>.Load(path)**
+  *Loads the specified exe file. Any previously loaded files are unloaded automatically.*
+  
+  ***Returns**: `true` if successfully loaded else `false`  
+  <br>
+  
+- **\<obj\>.Unload()**
+  *Unloads file, if any present currently in the object.*
 
-You can also unload a file using the **`<obj>.Unload()`** function.
+[Exe Object](Exe-Object)

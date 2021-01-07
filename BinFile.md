@@ -16,19 +16,17 @@
 
 Its constructor takes 2 forms.
 
-- **new BinFile()**
+- **new BinFile()**  
+  *Creates the object with empty values.*
+  <br>
 
-  Creates the object with empty values.
+- **new BinFile(path, [mode])**  
+  *Creates the object and opens a file with specified mode.*
 
-- **new BinFile(path, [mode])**
-
-  Creates the object and opens the specified **`path`** with the specified **`mode`**
-
-  **`mode`** can be one of 
-	- `r` = read only
-	- `w` = write only
-	- `rw` = read/write
-	- `a` = append
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`path`** | The file to be opened. Any relative paths will be relative to the **WARP** folder. |
+  | **`mode`** | The mode in which file should be opened. Valid values are:<br> `r` = read only<br> `w` = write only<br> `rw` = read/write<br> `a` = append |
 
 Once the object is created, the following properties & functions become available.
 
@@ -41,96 +39,128 @@ Once the object is created, the following properties & functions become availabl
 | **Pos**   | Current file position offset                            |
 | **Valid** | Boolean indicating there is a valid file currently open |
 
-## Open & Close
+### Open & Close
 
-- **\<obj\>.Open(path, mode)**
+- **\<obj\>.Open(path, mode)**  
+  *Opens a file with specified mode. If any file is already open using this object, it is automatically closed first.*
 
-  Opens the file **`path`** in the specified **mode**. If any file is already open using this object, it is automatically closed first.
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`path`** | The file to be opened. Any relative paths will be relative to the **WARP** folder. |
+  | **`mode`** | The mode in which file should be opened. Valid values are:<br> `r` = read only<br> `w` = write only<br> `rw` = read/write<br> `a` = append |
 
-  Returns `true` if successfully opened.
+  ***Returns:** `true` if successful.*  
+  <br>
 
-- **\<obj\>.Close()**
-
-  Closes currently open file if any.
+- **\<obj\>.Close()**  
+  *Closes currently open file if any.*
 
 ### Position related
 
-- **\<obj\>.AtEnd()**
+- **\<obj\>.AtEnd()**  
+  *Check whether End of File has reached.*  
 
-  Check whether End of File has reached.
+  ***Returns:** `true` if **\<obj\>.Pos** is at the end.*  
+  <br>
 
-- **\<obj\>.Seek(pos)**
+- **\<obj\>.Seek(pos)**  
+  *Change the file position to specified value.*
 
-  Seeks to specified position i.e. Change the file position offset to **`pos`**.
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`pos`**  | The new position requested. Only works if the value is within the file limits. |
 
-  Returns `true` if successful.
+  ***Returns:** `true` if successful.*
 
 ### Readers
 
-- **\<obj\>.ReadText([size], [from], [enc])**
+- **\<obj\>.ReadText([size], [from], [enc])**  
+  *Reads a specific number of bytes from the file as a text string of specified [Encoding]. All the arguments are optional.*
 
-  Read **`size`** bytes **`from`** the specified position as a text string with the specified [Encoding]. All arguments are optional.
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`size`** | No of bytes to be read. The default value is -1.<br> If **`size`** is negative all the remaining bytes are utilized to construct the text. |
+  | **`from`** | Address from where the bytes need to be read. The default value is -1.<br> If the **`from`** address is negative, then the bytes are read from **<obj>.Pos**, which is then incremented. |
+  | **`enc`**  | [Encoding] of the text. Default is **`ASCII`**. |
 
-  **`size`** and **`from`** defaults to -1 and **`enc`** defaults to **`ASCII`**.
+  ***Returns:** the retrieved text string if successful otherwise an empty string.*  
+  <br>
 
-  If **`size`** is negative then all remaining bytes are read.
+- **\<obj\>.ReadHex([size], [from])**  
+  *Reads a specific number of bytes from the file as a hex string. All arguments are optional.*
 
-  If **`from`** is negative, bytes are read from the current position, and then the position gets incremented.
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`size`** | No of bytes to be read. The default value is -1.<br> If **`size`** is negative all the remaining bytes are returned as hex. |
+  | **`from`** | Address from where the bytes need to be read. The default value is -1.<br> If the **`from`** address is negative, then the bytes are read from **<obj>.Pos**, which is then incremented. |
 
-- **\<obj\>.ReadHex([size], [from])**
+  ***Returns:** the retrieved hex string if successful otherwise an empty string.*  
+  <br>
 
-  Read **`size`** bytes **`from`** the specified position as a hex string. Both arguments are optional and defaults to -1.
+- **\<obj\>.ReadInt8([from])<br>\<obj\>.ReadInt16([from])<br>\<obj\>.ReadInt32([from])**  
+  *Reads `8` / `16` / `32` bits (`1` / `2` / `4` bytes) from the file as a signed integer.*
 
-  If **`size`** is negative then all remaining bytes are read.
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`from`** | Address from where the byte needs to be read. The default value is -1.<br> If the **`from`** address is negative, then the bytes are read from **<obj>.Pos**, which is then incremented. |
 
-  If **`from`** is negative, bytes are read from the current position, and then the position gets incremented.
+  ***Returns:** the retrieved integer if successful otherwise 0.*  
+  <br>
 
-- **\<obj\>.ReadInt8([from])<br>\<obj\>.ReadInt16([from])<br>\<obj\>.ReadInt32([from])**
+- **\<obj\>.ReadUint8([from])<br>\<obj\>.ReadUint16([from])<br>\<obj\>.ReadUint32([from])**  
+  *Reads `8` / `16` / `32` bits (`1` / `2` / `4` bytes) from the file as an unsigned integer.*
 
-  Read 1/2/4 bytes **`from`** the specified position as a signed integer respectively. **`from`** defaults to -1.
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`from`** | Address from where the byte needs to be read. The default value is -1.<br> If the **`from`** address is negative, then the bytes are read from **<obj>.Pos**, which is then incremented. |
 
-  If **`from`** is negative, bytes are retrieved from the current position, and then the position gets incremented.
-
-- **\<obj\>.ReadUint8([from])<br>\<obj\>.ReadUint16([from])<br>\<obj\>.ReadUint32([from])**
-
-  Read 1/2/4 bytes **`from`** the specified position as an unsigned integer respectively. **`from`** defaults to -1.
-
-  If **from** is negative, bytes are retrieved from the current position, and then the position gets incremented.
+  ***Returns:** the retrieved integer if successful otherwise 0.*
 
 ### Writers
 
-- **\<obj\>.WriteText(str, [to], [enc])**
+- **\<obj\>.WriteText(str, [to], [enc])**  
+  *Write a text string of specified [Encoding] to the file.*
 
-  Write the text string of specified [Encoding] **to** the specified position. 
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`str`**  | The text string to be written. |
+  | **`to`**   | The address at which the string should be written. The default value is -1.<br> If the **`to`** address is negative, then the data is written at **<obj>.Pos**, which is then incremented. |
+  | **`enc`**  | [Encoding] of the text. Default is **`ASCII`**. |
 
-  Both **to & enc** are optional. **to** defaults to -1 and **enc** defaults to **`ASCII`**.
+  ***Returns:** `true` if successful else `false`.*  
+  <br>
 
-  If **to** is negative, bytes are written at current position, and then the position gets incremented.
+- **\<obj\>.WriteHex(str, [to])**  
+  *Write a hex string to the file.*
 
-  Returns `true` if successful else `false`.
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`str`**  | The hex string to be written. |
+  | **`to`**   | The address at which the string should be written. The default value is -1.<br> If the **`to`** address is negative, then the data is written at **<obj>.Pos**, which is then incremented. |
 
-- **\<obj\>.WriteHex(str, [to])**
+  ***Returns:** `true` if successful else `false`.*  
+  <br>
 
-  Write the hex string **to** the specified position. **to** defaults to -1.
+- **\<obj\>.WriteInt8(value, [to])<br>\<obj\>.WriteInt16(value, [to])<br>\<obj\>.WriteInt32(value, [to])**  
+  *Write a signed `8` / `16` / `32` bit (`1` / `2` / `4` byte) integer to the file.*
 
-  If **to** is negative, bytes are written at current position, and then the position gets incremented.
+  | Argument     | Description |
+  | --------     | ----------- |
+  | **`value`**  | The integer value to be written. |
+  | **`to`**     | The address at which the integer should be written. The default value is -1.<br> If the **`to`** address is negative, then the data is written at **<obj>.Pos**, which is then incremented. |
 
-  Returns `true` if successful else `false`.
+  ***Returns:** `true` if successful else `false`.*  
+  <br>
 
-- **\<obj\>.WriteInt8(value, [to])<br>\<obj\>.WriteInt16(value, [to])<br>\<obj\>.WriteInt32(value, [to])**
+- **\<obj\>.WriteUint8(value, [to])<br>\<obj\>.WriteUint16(value, [to])<br>\<obj\>.WriteUint32(value, [to])**  
+  *Write an unsigned `8` / `16` / `32` bit (`1` / `2` / `4` byte) integer to the file.*
 
-  Writes a signed 8/16/32 bit integer **`to`** the specified position respectively. **`to`** defaults to -1.
+  | Argument     | Description |
+  | --------     | ----------- |
+  | **`value`**  | The integer value to be written. |
+  | **`to`**     | The address at which the integer should be written. The default value is -1.<br> If the **`to`** address is negative, then the data is written at **<obj>.Pos**, which is then incremented. |
 
-  If **`to`** is negative, bytes are written at current position, and then the position gets incremented.
-
-  Returns `true` if successful else `false`.
-
-- **\<obj\>.WriteUint8(value, [to])<br>\<obj\>.WriteUint16(value, [to])<br>\<obj\>.WriteUint32(value, [to])**
-
-  Writes an unsigned 8/16/32 bit integer **`to`** the specified position respectively. **`to`** defaults to -1.
-
-  If **`to`** is negative, bytes are written at current position, and then the position gets incremented.
-
-  Returns `true` if successful else `false`.
+  ***Returns:** `true` if successful else `false`.*  
+  <br>
 
 [Encoding]: Inbuilt-API#encoding

@@ -17,22 +17,26 @@
 
 Its constructor takes 3 forms.
 
-- **new TextFile([enc])**
+- **new TextFile([enc])**  
+  *Creates the object with specified [Encoding].*
+  
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`enc`**  | [Encoding] to use for the file. The default is **`UTF-8`** |
+  
+  <br>
 
-  Creates the object with specified [Encoding]. **`enc`** defaults to **`UTF-8`**.
+- **new TextFile(path, [mode])**  
+  *Creates the object and opens a file with specified mode*
+  
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`path`** | The file to be opened. Any relative paths will be relative to the **WARP** folder. |
+  | **`mode`** | The mode in which file should be opened. Valid values are:<br> `r` = read only<br> `w` = write only<br> `rw` = read/write<br> `a` = append |
 
-- **new TextFile(path, [mode])**
-
-  Creates the object and opens the specified **`path`** with the specified **`mode`**. [Encoding] will be **`UTF-8`**.
-
-  **`mode`** can be one of 
-	- `r` = read only
-	- `w` = write only
-	- `rw` = read/write
-	- `a` = append
-
-- **new TextFile(path, enc, [mode])**
-
+  <br>
+  
+- **new TextFile(path, enc, [mode])**  
   Combination of the above 2 forms.
 
 Once the object is created, the following properties & functions become available.
@@ -50,68 +54,88 @@ Once the object is created, the following properties & functions become availabl
 
 ### Open & Close
 
-- **\<obj\>.Open(path, enc, mode)**
+- **\<obj\>.Open(path, enc, mode)**  
+  *Opens a file with specified [Encoding] & mode. If any file is already open using this object, it is automatically closed first.*
+  
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`path`** | The file to be opened. Any relative paths will be relative to the **WARP** folder. |
+  | **`enc`**  | [Encoding] to use for the file. The default is **`UTF-8`** |  
+  | **`mode`** | The mode in which file should be opened. Valid values are:<br> `r` = read only<br> `w` = write only<br> `rw` = read/write<br> `a` = append |
 
-  Opens the file **`path`** in the specified **`mode`** and [Encoding]. If any file is already open using this object, it is automatically closed first.
+  ***Returns:** `true` if successfully opened.*  
+  <br>
 
-  Returns `true` if successfully opened.
+- **\<obj\>.Open(path, mode)**  
+  *Same as above, but [Encoding] will be always **`UTF-8`**.*  
+  <br>
 
-- **\<obj\>.Open(path, mode)**
-
-  Same as above, but [Encoding] will be always **`UTF-8`**.
-
-- **\<obj\>.Close()**
-
-  Closes currently open file if any.
+- **\<obj\>.Close()**  
+  *Closes currently open file if any.*
 
 ### Position related
 
-- **\<obj\>.AtEnd()**
+- **\<obj\>.AtEnd()**  
+  *Check whether End of File has reached.*
 
-  Check whether End of File has reached.
+  ***Returns:** `true` if **\<obj\>.Pos** is at the end.*  
+  <br>
 
-- **\<obj\>.Seek(pos)**
+- **\<obj\>.Seek(pos)**  
+  *Change the file position to specified value.*
 
-  Seeks to specified position i.e. Change the file position offset to **`pos`**.
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`pos`**  | The new position requested. Only works if the value is within the file limits. |
 
-  Returns `true` if successful.
+  ***Returns:** `true` if successful.*
 
 ### Readers
 
-- **\<obj\>.Read([size], [from])**
+- **\<obj\>.Read([size], [from])**  
+  *Reads a specific number of characters from the file*
+  
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`size`** | No of characters to be read. The default value is -1.<br> If **`size`** is negative all the remaining characters are read until **NULL termination** |
+  | **`from`** | Address from where the characters need to be read. The default value is -1.<br> If the **`from`** address is negative, then the characters are read from **\<obj\>.Pos**, which is then incremented. |
+  
+  ***Returns:** the retrieved text string if successful otherwise an empty string.*  
+  <br>
 
-  Reads a text string of **`size`** characters **`from`** the specified position, both of which are optional and defaults to -1.
-
-  If **`size`** is negative, all remaining data is retrieved.
-
-  If **`from`** is negative, then data is retrieved from current position and then the position gets incremented.
-
-- **\<obj\>.ReadLine([from])**
-
-  Reads a line of text **`from`** the specified position, which is optional and defaults to -1.
-
-  If **`from`** is negative, then line is retrieved from current position and then the position gets incremented.
-
+- **\<obj\>.ReadLine([from])**  
+  *Reads a line of text from the file*
+  
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`from`** | Address from where the line needs to be read. The default value is -1.<br> If the **`from`** address is negative, then the line is read from **\<obj\>.Pos**, which is then incremented. |
+  
+  ***Returns:** the retrieved text string if successful otherwise an empty string.*  
+  
 ### Writers
 
-- **\<obj\>.Write(text, [to])**
+- **\<obj\>.Write(text, [to])**  
+  *Writes a text string to the file*
 
-  Writes a text string **`to`** the specified position, which is optional and defaults to -1.
+  | Argument    | Description |
+  | --------    | ----------- |
+  | **`text`**  | The text string to be written. |
+  | **`to`**    | The address at which the string should be written. The default value is -1.<br> If the **`to`** address is negative, then the data is written at **\<obj\>.Pos**, which is then incremented. |
 
-  If **`to`** is negative, then data is written at current position and then the position gets incremented.
+  ***Returns:** `true` if successful else `false`.*  
+  <br>
 
-  Returns `true` if successfully written else `false`.
-
-- **\<obj\>.WriteLine(text, [to])**
-
-  Same as above but adds a new line character after the **`text`**.
-
-  Returns `true` if successfully written else `false`.
+- **\<obj\>.WriteLine(text, [to])**  
+  *Same as above but adds a new line character after the **`text`***
 
 ### Codec settings
 
-- **\<obj\>.SetEncoding(enc)**
+- **\<obj\>.SetEncoding(enc)**  
+  *Unless explicitly changed, all files are treated as **`UTF-8`** encoded by default.  
+  If you need to switch the [Encoding] before or after opening a file, then you can use this function.*
 
-  All files are treated as **`UTF-8`** by default. If you need to change that then use this function to set the [Encoding].
+  | Argument    | Description |
+  | --------    | ----------- |
+  | **`enc`**   | The new [Encoding] to use |
 
 [Encoding]: Inbuilt-API#encoding
