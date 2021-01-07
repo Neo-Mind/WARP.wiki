@@ -91,4 +91,4 @@ There are also multibyte variants of **`NOP`** available as well as a function c
 >Legend
 >- **`Imm`** = Immediate value specified as a Number or Hex.
 >- **`Reg`** = [Register](Register) object
->- [...] = Memory Pointer which takes the generic form [scale\*reg + reg + displacement], all parts of which are optional.
+>- **`[...]`** = Memory Pointer which takes the generic form [scale\*reg + reg + displacement], all parts of which are optional.
