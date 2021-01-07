@@ -27,7 +27,7 @@
 | **TAB**       | 4 blank spaces used in **console** object methods                              |
 | **NO_ALLOC**  | Error message to use when **Exe.FindSpace** returns -1                         |
 | **NO_EXE**    | Error message to use in extensions after testing **Exe.FileSize** == 0         |
-| **NO_OUTPUT** | Error message to use when [TextFile].**Open** & [BinFile].**Open** fails       |
+| **NO_OUTPUT** | Error message to use when [TextFile](TextFile).**Open** & [BinFile](BinFile).**Open** fails |
 
 ### Hex Codes
 
@@ -63,7 +63,7 @@
 
 - **OpCodeList**
 
-  Mapping of various opcodes. Used internally by [Instr].
+  Mapping of various opcodes. Used internally by [Instr] class.
 
 - **OpTypes**
 
@@ -81,21 +81,26 @@
   | **OpTypes.A_D** | Acc, Ptr \[Disp\] \<, Imm\> |
   | **OpTypes.R_P** | Reg, Ptr \[\*\] <, Imm\>    |
 
-  **Imm**ediate values are all optional and depends on the instruction whether they will be present or not.<br>
-  **Acc** can refer to any primary Reg not just Accumulator.
+  **`Reg`** refers to a [Register] object.<br>
+  **`Imm`** ediate values are all optional and depends on the instruction whether they will be present or not.<br>
+  **`Acc`** can refer to any primary [Register] not just Accumulator.
 
 ### Classes
 
-Following classes are available. Only [Instr] is usually used for creation of new objects in code.
+Following classes are available. Only [Instr] is usually used for the creation of new objects in code.<br>
 
-- [Register](Register) - Represents various CPU registers.
+
+- [Register] - Represents various CPU registers.
 - [PtrSize](PtrSize) - Represents data size of Memory Pointers.
 - [IPrefix](IPrefix) - Represents instruction prefixes
 - [ModRM](ModRM) - Represents ModRM byte
 - [SIBase](SIBase) - Represents SIB byte
 - [Instr] - Represents a CPU instruction
 
-There is also an OpData class used for parsing Instruction arguments internally. 
+**Register, PtrSize & IPrefix** classes already have pre-made objects covering all known values, so ideally we would be using those instead of creating new objects from these classes.
+Click the links to know more.
+
+There is also an OpData class used for parsing Instruction arguments internally, but of no use elsewhere.
 
 ### Functions
 
@@ -103,8 +108,11 @@ Following functions have been provided in addition to the classes.
 
 #### Debug Functions
 
-Generally **`console.*`** functions always sends texts to the **Output** view.<br>
-The following functions help with sending specific values or in specific formats to the **Output** and/or to a log file depending on the function.
+**`console.*`** functions always send texts to the **Output** view (inside [Script Window] or [Results Tab]) as well as the terminal/console where the tool was invoked.
+
+The functions listed below help with sending specific types of values or sending texts in specific formats using the **`console.*`** functions and/or to an external log file.
+
+Whenever we mention **Output** view below, it also means the same is sent to the invoking terminal.
 
 - **Log.start([filename])**
 
@@ -171,17 +179,17 @@ The following functions help with sending specific values or in specific formats
   
 - **ShowVar({variable})**
 
-  Display the **`variable`** name and it's value in **Output** view. The variable need to be sent wrapped inside `{ }`
+  Display the **`variable`** name and its value in **Output** view. The variable need to be sent wrapped inside **`{ }`**
 
 - **ShowAddr([prompt], addr, [type])**
 
-  Display the **`PHYSICAL`** & **`VIRTUAL`** counterparts of an address in **Output** view.<br>
+  Display the **`PHYSICAL`** & **`VIRTUAL`** counterparts of an **`addr`**ess in **Output** view.<br>
   The address **`type`** if not provided is assumed to be **`PHYSICAL`**.<br>
   You can specify an explicit **`prompt`** to display instead of 'Addr'
   
 - **ShowAddrs([prompt], addrs, [type])**
 
-  Same as above but used for list of addresses.
+  Same as **`ShowAddr`** but used for a list of addresses.
 
 - **ResetC()**
 
@@ -215,76 +223,85 @@ The following functions help with sending specific values or in specific formats
   
 - **IsWord(v, [signed])**
 
-  Check whether the value specified is a number or hex string with 2 bytes. **`signed`** boolean indicates whether to treat this as a signed number (which is the default) or not.
+  Check whether the value specified is a number or hex string with 2 bytes.<br>
+  **`signed`** if `true` (which is the default) makes the function treat this as a signed number.
   
 - **IsByte(v, [signed])**
 
-  Check whether the value specified is a number or hex string with 1 byte. **`signed`** boolean indicates whether to treat this as a signed number (which is the default) or not.
+  Check whether the value specified is a number or hex string with 1 byte.<br>
+  **`signed`** if `true` (which is the default) makes the function treat this as a signed number.
  
 #### Filler Instructions
 
 - **Filler(index, [bytecount])**
 
-  Create a filler hex string with the provided **`index`** & **`bytecount`** (default is 4). Fillers are generated using `?` character.
+  Create a filler hex string with the provided **`index`** & **`bytecount`** (default is `4`). Fillers are generated using **`?`** character.
 
 - **SwapFiller(str, index, data, [count], [bytecount])**
 
-  Swaps out **`count`** of occurences of the filler hex string generated using the specified **`index`** & **`bytecount`** with the actual **`data`** in the provided source **`str`**ing and returns the result.<br>
-  Default values for **`count`** is -1 && for **`bytecount`** is 4. If **`count`** is negative, all occurences are replaced.<br>
-  If the **`data`** is an array then each value gets substituted at the `nth` match i.e. `1st` value replaces the `1st` occurence of the filler and so forth.
+  Swaps out **`count`** of occurrences of the filler hex string generated using the specified **`index`** <br>
+  and **`bytecount`** with the actual **`data`** in the provided source **`str`**ing and returns the result.
+  
+  Default values for **`count`** is -1 && for **`bytecount`** is 4. If **`count`** is negative, all occurrences are replaced.
+  
+  If the **`data`** is an array then each value gets substituted at the `nth` match i.e. `1st` value replaces the `1st` occurrence of the filler and so forth.
 
 - **SwapFillers(str, map, [count], [bytecount])**
 
-  Similar to above but does multiple swaps for all the key (index) & value (data) pairs in the **`map`**.
+  Similar to **`SwapFiller`** but does multiple swaps for all the key (`index`) & value (`data`) pairs in the **`map`**.
 
 #### Converters
 
 - **Wrap(v)**
 
-  Wrap the value in an array unless its already one and return the result.
+  Wrap the value in an array unless it's already one and return the result.
 
 #### Calculators
 
 - **BitWidth(v)**
 
-  Calculate the bit width of the value which can be a number, hex string or [Register].
+  Calculate the bit width of the value which can be a number, hex string, or [Register] object.
   
 - **Distance(tgt, src)**
 
-  Calculate the distance from **`src`** to **`tgt`**. If either of them isnt a number then **`tgt`** itself gets returned.
+  Calculate the distance from **`src`** to **`tgt`**. If either of them isn't a number then **`tgt`** itself gets returned.
 
 ### Extractors
 
 - **CaseAddr(num, movzxAddr, retnType, jmpDpAddr)**
 
-  Extract the switch jump address for the specified switch case. 
-  **`movzxAddr`** and **`jmpDpAddr`** are optional, but not together. i.e. atleast one need to be a valid address.<br>
-  If only **`movzxAddr`** is specified, **`jmpDpAddr`** is assumed to be address of the instruction after it.<br>
+  Extract the switch jump address for the specified switch case.<br>
+  **`movzxAddr`** and **`jmpDpAddr`** are optional, but not together. i.e. atleast one needs to be a valid address.
+  
+  If only **`movzxAddr`** is specified, **`jmpDpAddr`** is assumed to be the address of the instruction after it.
+  
   **`retnType`** specifies the [AddrType](Inbuilt-API#addrtype) required and **`num`** refers to either the case number if **`movzxAddr`** is provided or the index in the table otherwise.
 
 ### Utilities
 
 - **ParseData(data, scaled)**
 
-  Used by [ModRM](ModRM) & [SIBase](SIBase) classes to parse the data provided into their 3 parts.
+  Used by [ModRM](ModRM) & [SIBase](SIBase) classes to parse the data provided into their 3 parts. Not much of use elsewhere.
 
 - **FindInstr(testFn, from, [to])**
 
-  Search for a particular instruction using the testing function within the specified address range. **`to`** address is optional and defaults to end of **`CODE`** section.
+  Search for a particular instruction using the testing function within the specified address range. **`to`** address is optional and defaults to the end of **`CODE`** section.
 
 - **Cancel(arg, [defVal])**
 
-  Throws a cancellation warning with specified **`arg`**ument. If **`defVal`** is specified then a 'reverted' message is thrown.
+  Throws a cancellation warning with specified **`arg`**.<br>
+  If **`defVal`** is specified then a `<name> reverted to <value>` message is thrown.
 
 ### Syntax Identifiers 
 
+All the following functions identify items to the **Script Editor** (part of 
 - **Identify(v)**
 
-  Identifies the string provided to the **Script Editor**.
+  Identifies the string provided to the **Script Editor** (inside [Script Window] or [Results Tab])).
 
 - **IdentifyClass(type)**
 
-  Identifies the class, it's properties & it's methods to the **Script Editor**.
+  Identifies the class, its properties & its methods to the **Script Editor**.
 
 - **IdentifyObj(name)**
 
@@ -296,10 +313,13 @@ The following functions help with sending specific values or in specific formats
 
 - **Assign(name, code)**
 
-  Evaluates the **`code`** and assigns it's result to the variable **`name`**. Also identifies the variable to the **Script Editor**.
+  Evaluates the **`code`** and assigns the result to the variable **`name`**. Also identifies the variable to the **Script Editor**.
 
 - **AssignStr(name, value)**
 
   Same as above but we provide a string **`value`** instead.
 
 [Instr]: Instr
+[Register]: Register
+[Script Window]: Script-Window
+[Results Tab]: Test-Bench#results

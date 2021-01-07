@@ -2,9 +2,20 @@
 
 ## Table of Contents
 - [Type Values](#type-values)
+	- [SectionType](#sectiontype)
+	- [AddrType](#addrtype)
+	- [DataType](#datatype)
+	- [DirType](#dirtype)
+	- [Encoding](#encoding)
 - [Directories](#directories)
 - [Global Objects](#global-objects)
+	- [Exe](Exe-Object)
+	- [Warp](Warp-Object)
+	- [System](System-Object)
 - [Classes](#classes)
+	- [TextFile](TextFile)
+	- [BinFile](BinFile)
+	- [IExe](IExe)
 
 ### Type Values
 
@@ -31,11 +42,13 @@ In WARP we deal with 2 types of addresses - physical & virtual. Correspondingly 
 - **PHYSICAL**
 - **VIRTUAL**
 
-In addition to these, you might occasionally need to deal with a Relative Virtual Address. However you can just convert it to Virtual address, since it is essentially **VIRTUAL** address - **Exe.ImageBase**. So we do not have a seperate type for it.
+In addition to these, you might occasionally need to deal with a Relative Virtual Address.
+However, you can just convert it to a Virtual Address since it is essentially (**VIRTUAL** address - **Exe.ImageBase**).
+So we do not have a separate type for it.
 
 #### DataType
 
-These are the types used by **Exe.GetUserInput** function, to determine what kind of input is required from user and accordingly show the appropriate UI.
+These are the types used by **Exe.GetUserInput** function, to determine what kind of input is required from the user and accordingly show the appropriate UI.
 
 Valid values are
 
@@ -94,7 +107,7 @@ Whenever you deal with text inside the Exe, by default it is considered to be As
 The following directory paths are available from the tool.
 
 - **TEMPDIR** - Temp directory of the host system.
-- **ROOTDIR** - The root directory of the host system. In Windows this will refer to a drive.
+- **ROOTDIR** - The root directory of the host system. In Windows, this will refer to a drive.
 - **HOMEDIR** - User's home directory.
 - **OUTDIR**  - Output folder which varies based on whether Test Bench or the Main GUI/Console is launched.
 
@@ -107,7 +120,7 @@ Currently, there are 3 Global Objects being provided inbuilt from the tool.
 - [Warp](Warp-Object)
 - [System](System-Object)
 
-Refer the links for details.
+Refer to the respective links for details.
 
 ### Classes 
 
@@ -119,4 +132,4 @@ Currently, there are 3 Classes being provided inbuilt from the tool. 2 of these 
 - [BinFile](BinFile)
 - [IExe](IExe)
 
-Refer the links for details.
+Refer to the respective links for details.
