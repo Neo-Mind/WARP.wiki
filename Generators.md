@@ -47,13 +47,14 @@ There are also multibyte variants of **`NOP`** available as well as a function c
 
 | Instruction            | Accepted argument forms |
 | :--------------------- | :---------------------- |
-| **FADD/FMUL/FCOM/FCOMP/<br>FSUB/FSUBR/FDIV/FDIVR** | **`Reg`**<br> **`[...]`**<br> **`Reg`** & **`Reg`** for some |
+| **FADD/FMUL/<br>FSUB/FSUBR/FDIV/FDIVR** | **`[...]`**<br> **`Reg`**, **`Reg`** |
+| **FCOM/FCOMP** | **`Reg`**<br> **`[...]`** |
 | **FLD/FST/FSTP/FLDENV/<br>FLDCW/FSTENV/FSTCW** | **`Reg`**<br> **`[...]`** |
 | **FIADD/FIMUL/FICOM/FICOMP/<br>FISUB/FISUBR/FIDIV/FIDIVR** | **`[...]`** |
 | **FILD/FISTTP/FIST/FISTP** | **`[...]`** |
-| **FCMOVB/FCMOVE/FCMOVBE/FCMOVU** | **`Reg`** & **`Reg`** |
-| **FCMOVNB/FCMOVNE/FCMOVNBE/FCMOVNU** | **`Reg`** & **`Reg`** |
-| **FADDP/FMULP/FSUBRP/<br>FSUBP/FDIVRP/FDIVP** | **`Reg`** & **`Reg`**<br> None |
+| **FCMOVB/FCMOVE/FCMOVBE/FCMOVU** | **`Reg`**, **`Reg`** |
+| **FCMOVNB/FCMOVNE/FCMOVNBE/FCMOVNU** | **`Reg`**, **`Reg`** |
+| **FADDP/FMULP/FSUBRP/<br>FSUBP/FDIVRP/FDIVP** | **`Reg`**, **`Reg`**<br> None |
 | **FFREEP**              | **`Reg`** |
 | **FSTSW**               | AX<br> **`[...]`** |
 | **FUCOMI/FUCOMIP**      | ST0, ST **`Reg`** |
@@ -67,7 +68,7 @@ There are also multibyte variants of **`NOP`** available as well as a function c
 
 | Instruction                       | Accepted argument forms |
 | :-----------------------------    | :---------------------- |
-| **MOVAPD/MOVAPS/MOVDQA/MOVDQU/<br>MOVD/MOVQ/MOVSS/MOVUPD/MOVUPS** | **`Reg`**, **`[...]`**<br> **`[...]`**, **`Reg`**<br> **`Reg`** & **`Reg`** |
+| **MOVAPD/MOVAPS/MOVDQA/MOVDQU/<br>MOVD/MOVQ/MOVSS/MOVUPD/MOVUPS** | **`Reg`**, **`[...]`**<br> **`[...]`**, **`Reg`**<br> **`Reg`**, **`Reg`** |
 | **MOVLPS/MOVHPS/MOVLPD/MOVHPD**   | **`Reg`**, **`[...]`**<br> **`[...]`**, **`Reg`** |
 | **MOVNTPD/MOVNTPS/MOVNTQ/<br>MOVNTDQ/MOVNTSS** | **`[...]`**, **`Reg`** |
 | **MOVSLDUP/MOVSHDUP**             | **`Reg`**, **`Reg`**<br> **`Reg`**, **`[...]`** |
