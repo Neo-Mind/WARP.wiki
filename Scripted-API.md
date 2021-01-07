@@ -332,75 +332,93 @@ The type to which each function belongs is shown within **`< >`**
 
 ### Testers
 
-- **\<array\>.isEmpty()**<br>
+- **\<array\>.isEmpty()**
+
   Check for empty array.
 
-- **\<array\>.isRegPtr()**<br>
+- **\<array\>.isRegPtr()**
+
   Check if the array is of the form \[[Register]\]
 
-- **\<array\>.isDispPtr()**<br>
+- **\<array\>.isDispPtr()**
+
   Check if the array is of the form \[displacement\]. The displacement can be number or hex string.
 
-- **\<string\>.isEmpty()**<br>
+- **\<string\>.isEmpty()**
+
   Check for empty string.
 
-- **\<string\>.isHex()**<br>
+- **\<string\>.isHex()**
+
   Check if the string only has valid characters for hex (including the wild card characters).
   
 ### Converters
 
-- **\<number\>.toBits([count])**<br>
+- **\<number\>.toBits([count])**
+
   Convert the integer to bit string and return the result.<br>
   **`count`** is optional and can go upto 32. Default is also 32.
 
 - **\<number\>.toHex([bytecount], [bigEndian])**<br>
-  **\<number\>.toHex([bigEndian])**<br>
+  **\<number\>.toHex([bigEndian])**
+
   Convert the integer to hex string and return the result.<br>
   The **`bytecount`** is optional and goes upto 4 (default is also 4).
   
   **`bigEndian`** if true makes the function return the result in Big Endian form (bytes don't get reversed and spaces are removed). Default is Little endian form.
   
-- **\<number\>.toIEEE([bigEndian])**<br>
+- **\<number\>.toIEEE([bigEndian])**
+
   Convert the floating point number to IEEE format hex string and return the result.<br>
   **bigEndian** works the same way as above.
 
 - **\<string\>.toInt([bytecount], [signed])**<br>
-  **\<string\>.toInt([signed])**<br>
+  **\<string\>.toInt([signed])**
+
   Convert the little endian hex string to equivalent integer and return the result.<br>
   **signed** indicates whether to consider this as a signed number (default is `true`).
   
-- **\<string\>.toHex()**<br>
+- **\<string\>.toHex()**
+
   Convert the ascii string to equivalent hex string and return the result.
 
-- **\<string\>.le2be()**<br>
+- **\<string\>.le2be()**
+
   Convert the little endian hex string to it's big endian form and return the result.
 
 ### Transformers
 
-- **\<string\>.remove(str)**<br>
+- **\<string\>.remove(str)**
+
   Remove the sub **`str`** ing provided and return the result.
   
-- **\<string\>.replaceAt(index, str, [len])**<br>
+- **\<string\>.replaceAt(index, str, [len])**
+
   Replace **`len`** characters at specified **`index`** with **`str`** and return the result.<br>
   **`len`** is -1 by default. If **len** is negative then the length of **`str`** is used instead.
 
-- **\<string\>.insertAt(index, str)**<br>
+- **\<string\>.insertAt(index, str)**
+
   Insert **`str`** at specified **`index`** and return the result.
 
-- **\<string\>.appendAsHex(data, [bytecount], [bigEndian])**<br>
+- **\<string\>.appendAsHex(data, [bytecount], [bigEndian])**
+
   Append the provided **`data`** as a hex string and return the result. If **`data`** is a number then **`bytecount`** and **`bigEndian`** are utilized to convert it **`toHex`**.
 
 ### Calculators
 
-- **\<string\>.byteCount()**<br>
+- **\<string\>.byteCount()**
+
   Calculate the hex string's byte count and return it. If not a valid hex string then -1 is returned.
 
 ### Utilities
 
-- **\<array\>.last()**<br>
+- **\<array\>.last()**
+
   Retrieve the last value of the array.
   
-- **\<array\>.take_if(typename, defVal)**<br>
+- **\<array\>.take_if(typename, defVal)**
+
   Pull out the first value of the array if the type matches **`typename`** provided. If it doesn't match or the array is empty, then **`defVal`** is returned.
 
 ## Generators
