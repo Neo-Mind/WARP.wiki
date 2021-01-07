@@ -22,7 +22,7 @@
 	- [Transformers](#transformers)
 	- [Calculators](#calculators-1)
 	- [Utilities](#utilties-1)
-- [Generators](#generators)
+- [Generators](Generators)
 
 ### Strings & Error Messages
 
@@ -38,7 +38,7 @@
 
 | Name       | Description                                                         |
 | :--------- | :------------------------------------------------------------------ |
-| **WC**     | Wild Card byte ('??')                                               |
+| **WC**     | Wild Card byte **`??`**                                             |
 | **WCp**    | Positive Wild Card byte                                             |
 | **WCn**    | Negative Wild Card byte                                             |
 | **ALLWC**  | DWORD with all Wild Cards                                           |
@@ -72,7 +72,7 @@
 
 - **OpTypes**
 
-  Collection of Operand types. It has the following keys.
+  Collection of Operand types. It has the following keys. Used by [Instr] class & [Generators](Generators)
 
   | Key             | Description                 |
   | :-------------- | :-------------------------- |
@@ -446,12 +446,6 @@ The type to which each function belongs is shown within **`< >`**
   Pull out the first value of the array if the type matches **`typename`** provided.
   
   If it doesn't match or the array is empty, then **`defVal`** is returned.
-
-## Generators
-
-For convenience, most of the known CPU instructions have been added as generator functions which create the hex code to use in your Patches & Extensions.
-
-Refer [Generators](Generators) for the full list available as of now.
 
 [Instr]: Instr
 [Register]: Register
