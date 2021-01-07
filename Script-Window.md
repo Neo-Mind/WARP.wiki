@@ -7,7 +7,7 @@ To invoke it you can click on **`Show Script Window`** from Actions drawer or us
 
 To hide the window you can press **`Alt+W`** again or press the **`Escape`** key or just click the close (**`X`**) button of the **Script Window**.
 
-There are 2 sections (similar to the Results tab in Tester) seperated by a splitter which can be dragged to resize the sections vertically.
+There are 2 sections (similar to the [Results Tab](Test-Bench#results) of TestBench) seperated by a splitter which can be dragged to resize the sections vertically.
 
 ## **Output**
 

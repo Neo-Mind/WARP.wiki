@@ -113,7 +113,7 @@ Following functions have been provided in addition to the classes.
 
 #### Debug Functions
 
-**`console.*`** functions always send texts to the **Output** view (inside [Script Window] or [Results Tab]) as well as the terminal/console where the tool was invoked.
+**`console.*`** functions always send texts to the **Output** view (inside [Script Window] or [Results Tab] of TestBench) as well as the terminal/console where the tool was invoked.
 
 The functions listed below help with sending specific types of values or sending texts in specific formats using the **`console.*`** functions and/or to an external log file.
 
@@ -317,7 +317,7 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 
 ### Syntax Identifiers 
 
-All the following functions identify items to the **Script Editor** (inside [Script Window] or [Results Tab])
+All the following functions identify items to the **Script Editor** (inside [Script Window] or [Results Tab] of TestBench)
 
 - **Identify(v)**
 
