@@ -24,7 +24,16 @@ Its constructor takes 3 forms.
 
   Combination of the above 2 forms.
 
-Once the object is created, the following functions become available.
+Once the object is created, the following properties & functions become available.
+
+## Properties
+
+| Name      | Description                                             |
+| :-------- | :------------------------------------------------------ |
+| **Path**  | The opened file's path                                  |
+| **Size**  | Size of currently open file                             |
+| **Pos**   | Current file position offset                            |
+| **Valid** | Boolean indicating there is a valid file currently open |
 
 ## Open & Close
 
