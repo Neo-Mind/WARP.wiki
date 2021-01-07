@@ -187,19 +187,19 @@ Whenever we mention **Output** view below, it also means the same is sent to the
   
   **`indent`** indicates number of tabs to prefix (default is 0).
   
-  An explicit **`name`** can be provided to display instead of **'Array'**.
+  An explicit **`name`** can be provided to display instead of `'Array'`.
   
 - **ShowVar({variable})**
 
   Display the **`variable`** name and its value in **Output** view. The variable need to be sent wrapped inside **`{ }`**
 
-- **ShowAddr([prompt], addr, [type])**
+- **ShowAddr([prompt], address, [type])**
 
-  Display the **`PHYSICAL`** & **`VIRTUAL`** counterparts of an **`addr`**ess in **Output** view.
+  Display the **`PHYSICAL`** & **`VIRTUAL`** counterparts of an **`address`** in **Output** view.
   
   The address **`type`** if not provided is assumed to be **`PHYSICAL`**.
   
-  You can specify an explicit **`prompt`** to display instead of 'Addr'
+  You can specify an explicit **`prompt`** to display instead of `'Addr'`
   
 - **ShowAddrs([prompt], addrs, [type])**
 
