@@ -122,6 +122,7 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 - **Log.start([filename])**
 
   Start logging of messages sent by `$*` functions mentioned below to an external file
+  
   If **`filename`** is not provided, Uses `Comment_Log_<timestamp>.txt`
 
 - **Log.stop()**
@@ -146,10 +147,13 @@ Whenever we mention **Output** view below, it also means the same is sent to the
   
 - **$_([tee], msg, [bold], [chr])**
 
-  Used for Writing out header **`msg`** to log files and/or **Output** view with underline character **`chr`**.<br>
-  **`tee`** enables/disables sending to **Output** view<br>
-  **`bold`** controls whether to display with bold font or not.<br>
-  **`chr`** defaults to '+'
+  Used for Writing out header **`msg`** to log files and/or **Output** view with underline character **`chr`**.
+  
+  **`tee`** enables/disables sending to **Output** view
+  
+  **`bold`** controls whether to display with bold font or not.
+  
+  **`chr`** defaults to '+' .
 
 - **$__(msg, [bold], [chr])**
 
@@ -177,9 +181,12 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 
 - **ShowArr([useInfo], [indent], [name], arr)**
 
-  Display the elements in the array hierarchically in **Output**.<br>
-  **`useInfo`** controls whether to use **console.info** or **console.log** (the default).<br>
-  **`indent`** indicates number of tabs to prefix (default is 0).<br>
+  Display the elements in the array hierarchically in **Output** view.
+  
+  **`useInfo`** controls whether to use **console.info** or **console.log** (the default).
+  
+  **`indent`** indicates number of tabs to prefix (default is 0).
+  
   An explicit **`name`** can be provided to display instead of **'Array'**.
   
 - **ShowVar({variable})**
@@ -188,8 +195,10 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 
 - **ShowAddr([prompt], addr, [type])**
 
-  Display the **`PHYSICAL`** & **`VIRTUAL`** counterparts of an **`addr`**ess in **Output** view.<br>
-  The address **`type`** if not provided is assumed to be **`PHYSICAL`**.<br>
+  Display the **`PHYSICAL`** & **`VIRTUAL`** counterparts of an **`addr`**ess in **Output** view.
+  
+  The address **`type`** if not provided is assumed to be **`PHYSICAL`**.
+  
   You can specify an explicit **`prompt`** to display instead of 'Addr'
   
 - **ShowAddrs([prompt], addrs, [type])**
@@ -228,12 +237,14 @@ Whenever we mention **Output** view below, it also means the same is sent to the
   
 - **IsWord(v, [signed])**
 
-  Check whether the value specified is a number or hex string with 2 bytes.<br>
+  Check whether the value specified is a number or hex string with 2 bytes.
+  
   **`signed`** if `true` (which is the default) makes the function treat this as a signed number.
   
 - **IsByte(v, [signed])**
 
-  Check whether the value specified is a number or hex string with 1 byte.<br>
+  Check whether the value specified is a number or hex string with 1 byte.
+  
   **`signed`** if `true` (which is the default) makes the function treat this as a signed number.
  
 #### Filler Instructions
@@ -244,8 +255,9 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 
 - **SwapFiller(str, index, data, [count], [bytecount])**
 
-  Swaps out **`count`** of occurrences of the filler hex string generated using the specified **`index`** <br>
-  and **`bytecount`** with the actual **`data`** in the provided source **`str`**ing and returns the result.
+  Swaps out **`count`** of occurrences of the filler hex string generated using the specified **`index`**
+  
+  and **`bytecount`** with the actual **`data`** in the provided source **`str`** ing and returns the result.
   
   Default values for **`count`** is -1 && for **`bytecount`** is 4. If **`count`** is negative, all occurrences are replaced.
   
@@ -275,7 +287,8 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 
 - **CaseAddr(num, movzxAddr, retnType, jmpDpAddr)**
 
-  Extract the switch jump address for the specified switch case.<br>
+  Extract the switch jump address for the specified switch case.
+  
   **`movzxAddr`** and **`jmpDpAddr`** are optional, but not together. i.e. atleast one needs to be a valid address.
   
   If only **`movzxAddr`** is specified, **`jmpDpAddr`** is assumed to be the address of the instruction after it.
@@ -290,11 +303,16 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 
 - **FindInstr(testFn, from, [to])**
 
-  Search for a particular instruction using the testing function within the specified address range. **`to`** address is optional and defaults to the end of **`CODE`** section.
+  Search for a particular instruction using the **`testFn`** function within the specified address range. **`to`** address is optional and defaults to the end of **`CODE`** section.
+  
+  **`testFn`** should accept an [Instr] object as argument and return true if it matches the expectation.
+  
+  The function returns the [Instr] object that satisfied the **`testFn`** otherwise it returns false. Invalid arguments can also result in false.
 
 - **Cancel(arg, [defVal])**
 
-  Throws a cancellation warning with specified **`arg`**.<br>
+  Throws a cancellation warning with specified **`arg`**.
+  
   If **`defVal`** is specified then a `<name> reverted to <value>` message is thrown.
 
 ### Syntax Identifiers 
@@ -328,21 +346,22 @@ All the following functions identify items to the **Script Editor** (inside [Scr
 ## Addons
 
 A handful of functions (shown below) have been added to Primitive **`prototype`** s to assist in various ways while writing scripts.
+
 The type to which each function belongs is shown within **`< >`**
 
 ### Testers
 
 - **\<array\>.isEmpty()**
 
-  Check for empty array.
+  Check whether the array is empty.
 
 - **\<array\>.isRegPtr()**
 
-  Check if the array is of the form \[[Register]\]
+  Check if the array is of the form `[Reg]` where **Reg** is a [Register] object.
 
 - **\<array\>.isDispPtr()**
 
-  Check if the array is of the form \[displacement\]. The displacement can be number or hex string.
+  Check if the array is of the form `[displacement]`. The displacement can be number or hex string.
 
 - **\<string\>.isEmpty()**
 
@@ -356,26 +375,30 @@ The type to which each function belongs is shown within **`< >`**
 
 - **\<number\>.toBits([count])**
 
-  Convert the integer to bit string and return the result.<br>
+  Convert the integer to bit string and return the result.
+  
   **`count`** is optional and can go upto 32. Default is also 32.
 
 - **\<number\>.toHex([bytecount], [bigEndian])**<br>
   **\<number\>.toHex([bigEndian])**
 
-  Convert the integer to hex string and return the result.<br>
+  Convert the integer to hex string and return the result.
+  
   The **`bytecount`** is optional and goes upto 4 (default is also 4).
   
   **`bigEndian`** if true makes the function return the result in Big Endian form (bytes don't get reversed and spaces are removed). Default is Little endian form.
   
 - **\<number\>.toIEEE([bigEndian])**
 
-  Convert the floating point number to IEEE format hex string and return the result.<br>
+  Convert the floating point number to IEEE format hex string and return the result.
+  
   **bigEndian** works the same way as above.
 
 - **\<string\>.toInt([bytecount], [signed])**<br>
   **\<string\>.toInt([signed])**
 
-  Convert the little endian hex string to equivalent integer and return the result.<br>
+  Convert the little endian hex string to equivalent integer and return the result.
+  
   **signed** indicates whether to consider this as a signed number (default is `true`).
   
 - **\<string\>.toHex()**
@@ -394,7 +417,8 @@ The type to which each function belongs is shown within **`< >`**
   
 - **\<string\>.replaceAt(index, str, [len])**
 
-  Replace **`len`** characters at specified **`index`** with **`str`** and return the result.<br>
+  Replace **`len`** characters at specified **`index`** with **`str`** and return the result.
+  
   **`len`** is -1 by default. If **len** is negative then the length of **`str`** is used instead.
 
 - **\<string\>.insertAt(index, str)**
@@ -419,11 +443,14 @@ The type to which each function belongs is shown within **`< >`**
   
 - **\<array\>.take_if(typename, defVal)**
 
-  Pull out the first value of the array if the type matches **`typename`** provided. If it doesn't match or the array is empty, then **`defVal`** is returned.
+  Pull out the first value of the array if the type matches **`typename`** provided.
+  
+  If it doesn't match or the array is empty, then **`defVal`** is returned.
 
 ## Generators
 
 For convenience, most of the known CPU instructions have been added as generator functions which create the hex code to use in your Patches & Extensions.
+
 Refer [Generators](Generators) for the full list available as of now.
 
 [Instr]: Instr
