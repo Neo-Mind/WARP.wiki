@@ -1,6 +1,6 @@
 # Exe
 
-**Exe** is an object always pointing to the currently loaded application. 
+**Exe** object always points to the currently loaded application.
 
 It provides a bunch of properties and a generous set of functions for accessing its internals and for setting up changes for a patch.
 
