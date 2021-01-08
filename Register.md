@@ -5,11 +5,11 @@ So you do not usually create new instances of this class.
 
 ## Table of Contents
 
-- [Available Registers](#available-registers)
+- [Available Objects](#available-objects)
 - [Properties](#properties)
 - [Functions](#functions)
 
-## Available Registers
+## Available Objects
 
 | Names                                          | Description          |
 | :--------------------------------------------- | :------------------- |
