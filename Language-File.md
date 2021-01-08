@@ -15,11 +15,11 @@
 ## Overview
 
 A Language file is a **YAML** file containing a known set of keys which specifies the strings to use for various parts of the UI.
-To enable multi-language support, WARP makes use of these files. A template for this file has been provided in the **'Languages'** folder.
+To enable multi-language support, WARP makes use of these files. A template for this file has been provided in the **'Languages'** folder.  
+**The quickest way to start writing the file is to copy the template and editing that**.
 
-All the keys & sections being mentioned below are optional. For any missing keys in the file, will cause the tool to pick up the corresponding value from the inbuilt database.
-
-Currently, a language file has 1 global key and 4 main sections.
+All the keys & sections being mentioned below are optional. For any missing keys in the file, will cause the tool to pick up the corresponding value from the inbuilt database.  
+Currently, a language file has 1 global key and 6 main sections.
 
 ## Global Keys
 
@@ -31,7 +31,7 @@ RTL: yes/no
 
 ## Sections
 
-As stated before, there are 5 main Sections - Tab Names, Dialog Titles, Action Texts, MessageBox Texts, Other Texts & Translations.
+As stated before, there are 6 main Sections - Tab Names, Dialog Titles, Action Texts, MessageBox Texts, Other Texts & Translations.
 
 ### Tab Names
 
