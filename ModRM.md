@@ -5,8 +5,14 @@ Once created all the objects have the following properties & functions.
 
 ## Table of Contents
 
+- [Constructor](#constructor)
 - [Properties](#properties)
 - [Functions](#functions)
+
+## Constructor
+
+If you wish to create a new object, you can use the following function:
+- **ModRM.FromParts(mode, regop, regm)**
 
 ## Properties
 
@@ -24,8 +30,5 @@ Once created all the objects have the following properties & functions.
   
 - **\<obj\>.toString()**  
   *Override for toString for displaying all the details of the object. Useful for debugging.*  
-
-To create a new object, you can use the following function.  
-**ModRM.FromParts(mode, regop, regm)**
 
 [Register]: Register
