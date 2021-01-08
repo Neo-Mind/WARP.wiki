@@ -21,26 +21,43 @@
 
 ## Functions
 
-- **Warp.LoadYaml(path)**
+- **Warp.LoadYaml(path)**  
+  *Loads the specified **YAML** file, converts the **Node hierarchy** into equivalent **JS hierarchy** and returns it.*
+  
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`path`** | The file to be loaded. Any relative paths will be relative to the **WARP** folder. |
+  
+  ***Returns:** `true` if successful else `false`. If any error occurs during the loading process, a message pops up.*  
+  <br>
 
-  Loads the specified **YAML** file **`path`**, converts the **Node hierarchy** into equivalent **JS hierarchy** and returns it.
+- **Warp.LoadQJS(path)**  
+  *Loads the specified **QJS** file and returns its result.*
+  
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`path`** | The file to be loaded. Any relative paths will be relative to the **WARP** folder. |
+  
+  ***Returns:** the result of the last evaluated expression from the file.*  
+  <br>
+  
+- **Warp.Show(path)** (Only available in [Main GUI](Main-GUI) & [Test Bench])  
+  *Displays the specified file/directory using the default application assigned in the OS.*
 
-  If any error occurs during the loading process, a message pops up and it returns `false` instead.
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`path`** | The file/directory to be opened/displayed. Any relative paths will be relative to the **WARP** folder. |
 
-- **Warp.LoadQJS(path)**
-
-  Loads the specified **QJS** file **`path`** and returns the result of the last evaluated expression.
-
-- **Warp.Show(path)**
-
-  Only Available in [Main GUI](Main-GUI) & [Test Bench]. Displays the specified file/directory using the default application assigned in the OS.
-
-- **Warp.LoadExe(path)**
-
-  Only available in [Test Bench]. Loads the specified file **`path`** into the [Exe Object](Exe-Object).
-
-  If any error occurs during the loading process, a message pops up and it returns `false` instead.
-
-  Alternatively, you can also use **Exe.Load(path)** as well. **Be careful not to use this within a Patch**.
+  <br>
+  
+- **Warp.LoadExe(path)** (Only available in [Test Bench]).  
+  *Loads the specified 'exe' file into the [Exe Object](Exe-Object). Works as a safer alternative to **Exe.Load(path)**.*  
+  ***`Never use this within a Patch`***.
+  
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`path`** | The file to be loaded. Any relative paths will be relative to the **WARP** folder. |
+  
+  ***Returns:** `true` if successful else `false`. If any error occurs during the loading process, a message pops up.*
 
 [Test Bench]: Test-Bench

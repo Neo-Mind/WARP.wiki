@@ -17,7 +17,7 @@
 Its constructor takes 2 forms.
 
 - **new BinFile()**  
-  *Creates the object with empty values.*
+  *Creates the object with empty values.*  
   <br>
 
 - **new BinFile(path, [mode])**  
@@ -27,6 +27,8 @@ Its constructor takes 2 forms.
   | --------   | ----------- |
   | **`path`** | The file to be opened. Any relative paths will be relative to the **WARP** folder. |
   | **`mode`** | The mode in which file should be opened. Valid values are:<br> `r` = read only<br> `w` = write only<br> `rw` = read/write<br> `a` = append |
+
+  <br>
 
 Once the object is created, the following properties & functions become available.
 
