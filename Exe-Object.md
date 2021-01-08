@@ -18,7 +18,7 @@ It provides a bunch of properties and a generous set of functions for accessing 
 
 ## Properties
 
-| Name              | Description                                                              |
+| Property name     | Description                                                              |
 | :---------------- | :----------------------------------------------------------------------- |
 | **Exe.PEoffset**  | The **PHYSICAL** address of the PE header                                |
 | **Exe.ImageBase** | Base Address where the exe is loaded in memory                           |

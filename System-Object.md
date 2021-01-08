@@ -14,7 +14,7 @@
 
 ## Properties
 
-| Name                 | Description                                                |
+| Property name        | Description                                                |
 | :------------------- | :--------------------------------------------------------- |
 | **System.LocalTime** | **Date** object pointing to current time in local timezone |
 | **System.UtcTime**   | **Date** object pointing to current time in UTC            |

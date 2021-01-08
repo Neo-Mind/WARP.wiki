@@ -9,7 +9,7 @@
 
 ## Properties
 
-| Name                  | Description                                          |
+| Property name         | Description                                          |
 | :-------------------- | :--------------------------------------------------- |
 | **Warp.Path**         | Current running directory                            |
 | **Warp.SrcExe**       | Path to the source exe                               |

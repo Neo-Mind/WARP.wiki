@@ -34,12 +34,12 @@ Once the object is created, the following properties & functions become availabl
 
 ## Properties
 
-| Name      | Description                                             |
-| :-------- | :------------------------------------------------------ |
-| **Path**  | The opened file's path                                  |
-| **Size**  | Size of currently open file                             |
-| **Pos**   | Current file position offset                            |
-| **Valid** | Boolean indicating there is a valid file currently open |
+| Property name | Description                                             |
+| :------------ | :------------------------------------------------------ |
+| **Path**      | The opened file's path                                  |
+| **Size**      | Size of currently open file                             |
+| **Pos**       | Current file position offset                            |
+| **Valid**     | Boolean indicating there is a valid file currently open |
 
 ### Open & Close
 
