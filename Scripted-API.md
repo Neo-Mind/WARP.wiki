@@ -2,7 +2,7 @@
 
 ## Table of Contents
 
-- [Strings & Error Messages](#strings-error-messages)
+- [Strings & Error Messages](#strings--error-messages)
 - [Hex Codes](#hex-codes)
 - [Common Instructions](#common-instructions)
 - [Misc Items](#misc-items)
@@ -32,7 +32,7 @@
 | **TAB**       | 4 blank spaces used in **console** object methods                              |
 | **NO_ALLOC**  | Error message to use when **Exe.FindSpace** returns -1                         |
 | **NO_EXE**    | Error message to use in extensions after testing **Exe.FileSize** == 0         |
-| **NO_OUTPUT** | Error message to use when [TextFile](TextFile).**Open** & [BinFile](BinFile).**Open** fails |
+| **NO_OUTPUT** | Error message to use when [TextFile.Open](TextFile#open--close) & [BinFile.Open](BinFile#open--close) fails |
 
 ### Hex Codes
 

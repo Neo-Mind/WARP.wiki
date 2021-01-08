@@ -7,7 +7,7 @@
 - [Constructor](#constructor)
 - [Properties](#properties)
 - [Functions](#functions)
-	- [Open & Close](#open-close)
+	- [Open & Close](#open--close)
 	- [Position related](#position-related)
 	- [Readers](#readers)
 	- [Writers](#writers)
