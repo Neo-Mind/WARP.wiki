@@ -66,13 +66,11 @@
 
 ### Misc Items
 
-- **OpCodeList**
-
-  Mapping of various opcodes. Used internally by [Instr] class.
+- **OpCodeList**  
+  *Mapping of various opcodes. Used internally by [Instr] class.*
 
 - **OpTypes**
-
-  Collection of Operand types. It has the following keys. Used by [Instr] class & [Generators](Generators)
+  *Collection of Operand types. It has the following keys. Used by [Instr] class & [Generators](Generators)*
 
   | Key             | Description                 |
   | :-------------- | :-------------------------- |
@@ -82,18 +80,19 @@
   | **OpTypes.I**   | \<Imm\>                     |
   | **OpTypes.R_R** | Reg, Reg \<, Imm\>          |
   | **OpTypes.D_A** | Ptr \[Disp\], Acc \<, Imm\> |
-  | **OpTypes.P_R** | Ptr \[\*\], Reg \<, Imm\>   |
+  | **OpTypes.P_R** | Ptr \[\...\], Reg \<, Imm\> |
   | **OpTypes.A_D** | Acc, Ptr \[Disp\] \<, Imm\> |
-  | **OpTypes.R_P** | Reg, Ptr \[\*\] <, Imm\>    |
+  | **OpTypes.R_P** | Reg, Ptr \[\...\] \<, Imm\> |
 
-  **`Reg`** refers to a [Register] object.<br>
-  **`Imm`** ediate values are all optional and depends on the instruction whether they will be present or not.<br>
-  **`Acc`** can refer to any primary [Register] not just Accumulator.
+  >**`Imm`** = Immediate value (number or hex) which is optional and depends on the instruction whether they will be present or not.  
+  >**`Reg`** = Any [Register] object.  
+  >**`Acc`** = Any primary [Register] object. For general purpose registers this would be the Accumulator (hence the name).  
+  >**`Ptr [...]`** = Memory Pointer which takes the generic form \[scale\*reg + reg + displacement\], all parts of which are optional but atleast 1 should be there.  
+  >**`Ptr [Disp]`** = Memory Pointer with only Displacement.
 
 ### Classes
 
-Following classes are available. Only [Instr] is usually used for the creation of new objects in code.<br>
-
+Following classes are available. Only [Instr] is usually used for the creation of new objects in code.
 
 - [Register] - Represents various CPU registers.
 - [PtrSize](PtrSize) - Represents data size of Memory Pointers.
@@ -105,7 +104,7 @@ Following classes are available. Only [Instr] is usually used for the creation o
 **Register, PtrSize & IPrefix** classes already have pre-made objects covering all known values, so ideally we would be using those instead of creating new objects from these classes.
 Click the links to know more.
 
-There is also an OpData class used for parsing Instruction arguments internally, but of no use elsewhere.
+There is also an OpData class used for parsing Instruction arguments internally, but it is of no use elsewhere.
 
 ### Functions
 
@@ -113,341 +112,472 @@ Following functions have been provided in addition to the classes.
 
 #### Debug Functions
 
-**`console.*`** functions always send texts to the **Output** view (inside [Script Window] or [Results Tab] of TestBench) as well as the terminal/console where the tool was invoked.
-
-The functions listed below help with sending specific types of values or sending texts in specific formats using the **`console.*`** functions and/or to an external log file.
-
+**`console.*`** functions always send texts to the **Output** view (inside [Script Window] or [Results Tab] of TestBench) as well as the terminal/console where the tool was invoked.  
+The functions listed below help with sending specific types of values or sending texts in specific formats using the **`console.*`** functions and/or to an external log file.  
 Whenever we mention **Output** view below, it also means the same is sent to the invoking terminal.
 
-- **Log.start([filename])**
+- **Log.start([filename])**  
+  *Starts logging of messages sent by `$*` functions to external file.*
 
-  Start logging of messages sent by `$*` functions mentioned below to an external file
+  | Argument       | Description |
+  | --------       | ----------- |
+  | **`filename`** | The name of the logging file. If it is omitted, then `Comment_Log_<timestamp>.txt` is used by default. |
 
-  If **`filename`** is not provided, Uses `Comment_Log_<timestamp>.txt`
+- **Log.stop()**  
+  *Stops logging of messages to the file.*    
+  <br>
 
-- **Log.stop()**
+- **Log.show()**  
+  *Opens the file being used for logging messages. Does nothing if no file is open.*  
+  <br>
 
-  Stops logging of messages to the file.
+- **Log.cc([state])**  
+  *Enable/Disable sending of messages to the **Output** view from `$*` functions.*
 
-- **Log.show()**
+  | Argument    | Description |
+  | --------    | ----------- |
+  | **`state`** | The new state. Enables if `true`, Disables if `false`. |
 
-  Opens the file being used for logging messages. Does nothing if no file is open.
+  <br>
 
-- **Log.cc([state])**
+- **$$(txt)** 
+  *Logs text messages to external file and/or **Output** view.*
 
-  Enable/Disable (based on **`state`**) sending of messages to the **Output** view from `$*` functions mentioned below.
+  | Argument  | Description |
+  | --------  | ----------- |
+  | **`txt`** | The text message to be sent. Usually comments in Patch & Extension functions. |
 
-- **$$(txt)**
-
-  Logs **`txt`** messages (ideally comments in Patch & Extension functions) to file and/or **Output** view.
+  <br>
 
 - **$$$(txt)**
+  *Logs text messages to external file and always to **Output** view.*
 
-  Similar to above, but always sends to **Output** view.
+  | Argument  | Description |
+  | --------  | ----------- |
+  | **`txt`** | The text message to be sent. Usually comments in Patch & Extension functions. |
 
-- **$_([tee], msg, [bold], [chr])**
+  <br>
 
-  Used for Writing out header **`msg`** to log files and/or **Output** view with underline character **`chr`**.
+- **$_(txt, [chr])<br>$_(tee, txt, [chr])<br>$_(tee, txt, bold, [chr])**  
+  *Logs text message to external file and/or **Output** view with an underline. Intended for headers.*
 
-  **`tee`** enables/disables sending to **Output** view
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`tee`**  | Boolean override to indicate whether the text will be sent to **Output** view or not.<br> If omitted, Depends on **`Log.Tee`** value instead. |
+  | **`txt`**  | The text message to be sent. Usually header texts in Patch & Extension functions. |
+  | **`bold`** | Boolean to indicate whether the text & the line should be displayed with bold font in **Output** view.<br> The text is displayed in regular font by default. |
+  | **`chr`**  | The character to use for drawing the line. The default is `+`. |
 
-  **`bold`** controls whether to display with bold font or not.
+  <br>  
 
-  **`chr`** defaults to '+' .
+- **$__(msg, [chr])<br>$__(txt, bold, [chr])**  
+  *Logs text message to external file and always to **Output** view with an underline. Intended for headers.*
 
-- **$__(msg, [bold], [chr])**
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`txt`**  | The text message to be sent. Usually header texts in Patch & Extension functions. |
+  | **`bold`** | Boolean to indicate whether the text should be displayed with bold font in **Output** view.<br> The text is displayed in regular font by default. |
+  | **`chr`**  | The character to use for drawing the line. The default is `+`. |
 
-  Same as above with **`tee`** always true.
+  <br>
 
-- **\_$_([tee], msg, [bold], [chr])**
+- **\_$_(txt, [chr])<br>\_$_(tee, txt, [chr])<br>\_$_(tee, txt, bold, [chr])**  
+  *Logs text message to external file and/or **Output** view in between 2 lines. Intended for headers.*
 
-  Same as **`$_`** but the line is added on both top and bottom.
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`tee`**  | Boolean override to indicate whether the text will be sent to **Output** view or not.<br> If omitted, Depends on **`Log.Tee`** value instead. |
+  | **`txt`**  | The text message to be sent. Usually header texts in Patch & Extension functions. |
+  | **`bold`** | Boolean to indicate whether the text & the lines should be displayed with bold font in **Output** view.<br> The text is displayed in regular font by default. |
+  | **`chr`**  | The character to use for drawing the line. The default is `+`. |
 
-- **Debug(...)**
+  <br>  
 
-  Alias of **`console.log`** .
+- **Debug(...)**  
+  *Alias of `console.log`.*  
+  <br>  
 
-- **Info(...)**
+- **Info(...)**  
+  *Alias of `console.info`.*  
+  <br>  
 
-  Alias of **`console.info`** .
+- **NewLine()**  
+  *Adds a new line to **Output** view.*  
+  <br>  
 
-- **NewLine()**
+- **Dump(obj)<br>Dump(name, obj)**  
+  *Dump the properties of an object as key and value pairs to **Output** view.*
 
-  Add a new line to **Output** view.
+  | Argument   | Description |
+  | --------   | ----------- |
+  | **`obj`**  | The object whose info is required. |
+  | **`name`** | An optional name to display instead of the object's **prototype** name. |
 
-- **Dump([name], obj)**
+  <br>  
 
-  Dump the properties of an object as key and value pairs to **Output** view.
+- **ShowArr(arr)<br>
+ShowArr(name, arr)<br>
+ShowArr(indent, arr)<br>
+ShowArr(useInfo, arr)<br>
+ShowArr(indent, name, arr)<br>
+ShowArr(useInfo, name, arr)<br>
+ShowArr(useInfo, indent, arr)<br>
+ShowArr(useInfo, indent, name, arr)<br>**  
+  *Display the elements in the array hierarchically in **Output** view.*
 
-- **ShowArr([useInfo], [indent], [name], arr)**
+  | Argument      | Description |
+  | --------      | ----------- |
+  | **`useInfo`** | Boolean indicating whether to use **console.info** (`true`) or **console.log** (`false`). The latter is the default. |
+  | **`indent`**  | No of tabs to prefix to the messages. The default is 0. |
+  | **`name`**    | An optional name to display instead of `'Array``. |
+  | **`arr`**     | The array to be displayed. |
 
-  Display the elements in the array hierarchically in **Output** view.
+  <br>
 
-  **`useInfo`** controls whether to use **console.info** or **console.log** (the default).
+- **ShowVar({variable})**  
+  *Display the name and value of a variable in **Output** view. **The variable need to be sent wrapped inside `{ }`***
 
-  **`indent`** indicates number of tabs to prefix (default is 0).
+  | Argument       | Description |
+  | --------       | ----------- |
+  | **`variable`** | The variable whose name & value need to be displayed.<br> **Ensure it is within `{ }` while calling the function, otherwise it will not work.** |
 
-  An explicit **`name`** can be provided to display instead of `'Array'`.
+  <br>
 
-- **ShowVar({variable})**
+- **ShowAddr(address, [type])<br>ShowAddr(prompt, addr, [type])**  
+  *Display the [PHYSICAL] & [VIRTUAL] counterparts of an address in **Output** view. Both will be in hexadecimal form.*
 
-  Display the **`variable`** name and its value in **Output** view. The variable need to be sent wrapped inside **`{ }`**
+  | Argument     | Description |
+  | --------     | ----------- |
+  | **`prompt`** | An optional prompt to display instead of `'Addr'`. |
+  | **`addr`**   | The address to be displayed. |
+  | **`type`**   | [AddrType] of the address. If omitted, then **`addr`** is considered to be a **`PHYSICAL`** address. |
 
-- **ShowAddr([prompt], address, [type])**
+  <br>
 
-  Display the **`PHYSICAL`** & **`VIRTUAL`** counterparts of an **`address`** in **Output** view.
+- **ShowAddrs(address, [type])<br>ShowAddrs(prompt, addr, [type])**  
+  *Display the [PHYSICAL] & [VIRTUAL] counterparts of an array of addresses in **Output** view. All will be in hexadecimal form.*
 
-  The address **`type`** if not provided is assumed to be **`PHYSICAL`**.
+  | Argument     | Description |
+  | --------     | ----------- |
+  | **`prompt`** | An optional prompt to display instead of `'Addr'`. |
+  | **`addrs`**  | The list of addresses to be displayed. |
+  | **`type`**   | [AddrType] of the addresses. If omitted, then all of them are considered to be **`PHYSICAL`** addresses. |
 
-  You can specify an explicit **`prompt`** to display instead of `'Addr'`
+  <br>
 
-- **ShowAddrs([prompt], addrs, [type])**
+- **ResetC()**  
+  *Resets the internal counter. Used with **`ShowC`** to identify various stages in code execution.*  
+  <br>
 
-  Same as **`ShowAddr`** but used for a list of addresses.
-
-- **ResetC()**
-
-  Reset the internal counter. Can be used with **`ShowC`** to identify various stages in code execution.
-
-- **ShowC()**
-
-  Increment & display the current count along with Version & Build Date.
+- **ShowC()**  
+  *Increments & displays the current count along with Version & Build Date.*
 
 #### Testers
 
-- **IsNum(v)**
+All the following functions does type checks on the value provided as argument and returns `true` or `false` accordingly.
 
-  Check whether the value specified is a number.
+- **IsNum(v)**  
+  *Checks whether the value is a number.*
+  <br>
 
-- **IsStr(v)**
-
-  Check whether the value specified is a string.
+- **IsStr(v)**  
+  *Checks whether the value is a string.*
+  <br>
 
 - **IsBool(v)**
+  *Check whether the value specified is a boolean.*
+  <br>
 
-  Check whether the value specified is a boolean.
+- **IsArr(v)**  
+  *Checks whether the value is an Array or atleast derived from it.*
+  <br>
 
-- **IsArr(v)**
+- **IsNumOrStr(v)**  
+  *Check whether the value is a number or a string.*  
+  <br>
 
-  Check whether the value specified is an Array or atleast derived from it.
+- **IsWord(v, [signed])**  
+  *Check whether the value is a 2 byte number or 2 byte hex string.*
 
-- **IsNumOrStr(v)**
+  | Argument     | Description |
+  | --------     | ----------- |
+  | **`v`**      | The value being tested. |
+  | **`signed`** | Boolean indicating whether the number is signed (the default) or unsigned. |
 
-  Check whether the value specified is a number or a string.
+  <br>
 
-- **IsWord(v, [signed])**
+- **IsByte(v, [signed])**  
+  *Check whether the value specified is a 1 byte number or 1 byte hex string.*
 
-  Check whether the value specified is a number or hex string with 2 bytes.
-
-  **`signed`** if `true` (which is the default) makes the function treat this as a signed number.
-
-- **IsByte(v, [signed])**
-
-  Check whether the value specified is a number or hex string with 1 byte.
-
-  **`signed`** if `true` (which is the default) makes the function treat this as a signed number.
+  | Argument     | Description |
+  | --------     | ----------- |
+  | **`v`**      | The value being tested. |
+  | **`signed`** | Boolean indicating whether the number is signed (the default) or unsigned. |
 
 #### Filler Instructions
 
-- **Filler(index, [bytecount])**
+- **Filler(index, [bytecount])**  
+  *Creates a filler hex string using **`?`** character.*
 
-  Create a filler hex string with the provided **`index`** & **`bytecount`** (default is `4`). Fillers are generated using **`?`** character.
+  | Argument        | Description |
+  | --------        | ----------- |
+  | **`index`**     | The index of the filler required. This value gets suffixed to the sequence of `'?'` characters. |
+  | **`bytecount`** | No of bytes required in the filler. The default as well as maximum value is 4. |
+
+  ***Returns:** the generated filler string.*  
+  <br>
 
 - **SwapFiller(str, index, data, [count], [bytecount])**
+  *Replaces occurences of a filler hex string with specified data in a source hex string and returns the result.**
 
-  Swaps out **`count`** of occurrences of the filler hex string generated using the specified **`index`**
+  | Argument    | Description |
+  | --------    | ----------- |
+  | **`str`**   | The source string to be modified. |
+  | **`index`** | The index of the filler to be replaced. |
+  | **`data`**  | Either a single replacement value or an array of replacement values. Values can be number or hex string.<br>If **`data`** is an array then each value gets substituted at the `nth` match<br> i.e. `1st` value replaces the `1st` occurrence of the filler and so forth. |
+  | **`count`** | No of occurences to replace. If it is omitted or negative, all occurences are replaced.<br> If **`data`** is an array then the replacement stops once we have pulled out all the elements. |
+  | **`bytecount`** | No of bytes required in the filler. The default as well as maximum value is 4. |
 
-  and **`bytecount`** with the actual **`data`** in the provided source **`str`** ing and returns the result.
-
-  Default values for **`count`** is -1 && for **`bytecount`** is 4. If **`count`** is negative, all occurrences are replaced.
-
-  If the **`data`** is an array then each value gets substituted at the `nth` match i.e. `1st` value replaces the `1st` occurrence of the filler and so forth.
+  ***Returns:** the resulting hex string.*  
+  <br>
 
 - **SwapFillers(str, map, [count], [bytecount])**
+  *Performs SwapFiller using multiple (filler, data) pairs in a source hex string and returns the result.<br> The pairs are provided in a map.*
 
-  Similar to **`SwapFiller`** but does multiple swaps for all the key (`index`) & value (`data`) pairs in the **`map`**.
+  | Argument    | Description |
+  | --------    | ----------- |
+  | **`str`**   | The source string to be modified. |
+  | **`map`**   | A Mapping of Key (**Filler `index`**) to Value (**Replacement `data`**). Same rules apply for the **`data`** as mentioned for **`SwapFiller`**. |
+  | **`count`** | No of occurences to replace. If it is omitted or negative, all occurences are replaced.<br> If **`data`** is an array then the replacement stops once we have pulled out all the elements. |
+  | **`bytecount`** | No of bytes required in the filler. The default as well as maximum value is 4. |
+
+  ***Returns:** the resulting hex string.*  
+  <br>
 
 #### Converters
 
-- **Wrap(v)**
-
-  Wrap the value in an array unless it's already one and return the result.
+- **Wrap(v)**  
+  *Wraps a value in an array unless it's already one and returns the result.*
 
 #### Calculators
 
-- **BitWidth(v)**
+- **BitWidth(v)**  
+  *Calculates the bit width of a value which can be a number, hex string, or a [Register] object.*  
+  <br>
 
-  Calculate the bit width of the value which can be a number, hex string, or [Register] object.
-
-- **Distance(tgt, src)**
-
-  Calculate the distance from **`src`** to **`tgt`**. If either of them isn't a number then **`tgt`** itself gets returned.
+- **Distance(target, source)**  
+  *Calculates the distance from source address to the target address. If either of them isn't a number then **`target`** itself gets returned.
 
 ### Extractors
 
-- **CaseAddr(num, movzxAddr, retnType, jmpDpAddr)**
+- **CaseAddr(num, movzxAddr, retnType, jmpDpAddr)**  
+  *Extracts the switch jump address for the specified switch case.*
 
-  Extract the switch jump address for the specified switch case.
+  | Argument        | Description |
+  | --------        | ----------- |
+  | **`num`**       | Either the case number if **`movzxAddr`** is provided or the index in the table otherwise. |
+  | **`movzxAddr`** | Address of the MOVZX statement. Can be omitted by specifying a negative value, if **jmpDpAddr`** is provided. |
+  | **`jmpDpAddr`** | Address of the JMP DWORD PTR statement. Can be omitted, if **movzxAddr** is provided.<br> In this scenario, **`jmpDpAddr`** is assumed to be the address of the instruction after **`movzxAddr`**. |
+  | **`retnType`**  | [AddrType] of the returned address. If omitted, the [PHYSICAL] address is returned. |
 
-  **`movzxAddr`** and **`jmpDpAddr`** are optional, but not together. i.e. atleast one needs to be a valid address.
-
-  If only **`movzxAddr`** is specified, **`jmpDpAddr`** is assumed to be the address of the instruction after it.
-
-  **`retnType`** specifies the [AddrType](Inbuilt-API#addrtype) required and **`num`** refers to either the case number if **`movzxAddr`** is provided or the index in the table otherwise.
+  ***Returns:** The calculated address or -1 in case of failure.*
 
 ### Utilities
 
-- **ParseData(data, scaled)**
+- **ParseData(data, scaled)**  
+  *Used by [ModRM](ModRM) & [SIBase](SIBase) classes to parse the data provided into their 3 parts. Not much of use elsewhere.*  
+  <br>
 
-  Used by [ModRM](ModRM) & [SIBase](SIBase) classes to parse the data provided into their 3 parts. Not much of use elsewhere.
+- **FindInstr(testFn, from, [to])**  
+  *Search for a particular instruction using a testing function within an address range.  
 
-- **FindInstr(testFn, from, [to])**
+  | Argument     | Description |
+  | --------     | ----------- |
+  | **`testFn`** | The function to use for testing. should accept an [Instr] object as argument and return true if it matches the expectation. |
+  | **`from`**   | The starting address from where the search should start. |
+  | **`to`**     | The ending address for the search. If omitted or negative, search proceeds till the end of **`CODE`** section. |
 
-  Search for a particular instruction using the **`testFn`** function within the specified address range. **`to`** address is optional and defaults to the end of **`CODE`** section.
+  ***Returns:** The [Instr] object that satisfied the test or `false` if none satisfied. Invalid arguments can also result in false.*  
+  <br>
 
-  **`testFn`** should accept an [Instr] object as argument and return true if it matches the expectation.
+- **Cancel(arg, [defVal])**  
+  *Throws a cancellation warning message.*
 
-  The function returns the [Instr] object that satisfied the **`testFn`** otherwise it returns false. Invalid arguments can also result in false.
-
-- **Cancel(arg, [defVal])**
-
-  Throws a cancellation warning with specified **`arg`**.
-
-  If **`defVal`** is specified then a `<name> reverted to <value>` message is thrown.
+  | Argument  | Description |
+  | --------  | ----------- |
+  | **`arg`** | Either a text message or some entity/variable name whose value got reverted |
+  | **`defVal`** | The default value of the entity/variable. If specified then a `<name> reverted to <value>` warning message is thrown. |
 
 ### Syntax Identifiers 
 
 All the following functions identify items to the **Script Editor** (inside [Script Window] or [Results Tab] of TestBench)
 
-- **Identify(v)**
+- **Identify(v)**  
+  *Identifies the string provided.*  
+  <br>
 
-  Identifies the string provided.
+- **IdentifyClass(type)**  
+  *Identifies the class, its properties & its methods.*  
+  <br>
 
-- **IdentifyClass(type)**
-
-  Identifies the class, its properties & its methods.
-
-- **IdentifyObj(name)**
-
-  Identifies the object specified by its **`name`** along with its properties & its methods.
+- **IdentifyObj(name)**  
+  *Identifies an object (specified by its name) along with its properties & its methods.*  
+  <br>
 
 - **IdentifyMany(...)**
-
-  Runs **`IdentifyObj`** for all object names provided as arguments.
+  *Runs **`IdentifyObj`** for all object names provided as arguments.*  
+  <br>
 
 - **Assign(name, code)**
-
-  Evaluates the **`code`** and assigns the result to the variable **`name`**. Also identifies the variable to the **Script Editor**.
+  *Evaluates the **`code`** and assigns the result to the variable **`name`**. Also identifies the variable to the **Script Editor**.*  
+  <br>
 
 - **AssignStr(name, value)**
-
-  Same as above but we provide a string **`value`** instead.
+  *Assigns the provided string **`value`** to the variable **`name`** and identifies the variable to the **Script Editor**.*
 
 ## Addons
 
-A handful of functions (shown below) have been added to Primitive **`prototype`** s to assist in various ways while writing scripts.
-
+A handful of functions (shown below) have been added to Primitive **`prototype`** s to assist in various ways while writing scripts.  
 The type to which each function belongs is shown within **`< >`**
 
 ### Testers
 
-- **\<array\>.isEmpty()**
+- **\<array\>.isEmpty()**  
+  *Checks whether the array is empty.*  
+  <br>
 
-  Check whether the array is empty.
+- **\<array\>.isRegPtr()** 
+  *Checks if the array is of the form `[Reg]` , where **Reg** is a [Register] object.*  
+  <br>
 
-- **\<array\>.isRegPtr()**
-
-  Check if the array is of the form `[Reg]` where **Reg** is a [Register] object.
-
-- **\<array\>.isDispPtr()**
-
-  Check if the array is of the form `[displacement]`. The displacement can be number or hex string.
+- **\<array\>.isDispPtr()**  
+  *Checks if the array is of the form `[displacement]` . The displacement can be number or hex string.*  
+  <br>
 
 - **\<string\>.isEmpty()**
-
-  Check for empty string.
+  *Checks whether the string is empty.*  
+  <br>
 
 - **\<string\>.isHex()**
-
-  Check if the string only has valid characters for hex (including the wild card characters).
+  *Checks if the string only has valid characters for hex (including the wild card characters).*
 
 ### Converters
 
 - **\<number\>.toBits([count])**
+  *Converts the integer to a bit string and returns the result.*
 
-  Convert the integer to bit string and return the result.
+  | Argument    | Description |
+  | --------    | ----------- |
+  | **`count`** | No of bits required in the string. The default and maximum value is 32. |
 
-  **`count`** is optional and can go upto 32. Default is also 32.
+  ***Returns:** the generated bit string  
+  <br>
 
-- **\<number\>.toHex([bytecount], [bigEndian])**<br>
+- **\<number\>.toHex(bytecount, [bigEndian])**<br>
   **\<number\>.toHex([bigEndian])**
+  *Converts the integer to a hex string and returns the result.*
 
-  Convert the integer to hex string and return the result.
+  | Argument        | Description |
+  | --------        | ----------- |
+  | **`bytecount`** | No of bytes required in the string. The default and maximum value is 4. |
+  | **`bigEndian`** | Boolean indicating whether the result should be in Big Endian Form (bytes don't get reversed and spaces are removed).<br>The default is Little Endian Form. |
 
-  The **`bytecount`** is optional and goes upto 4 (default is also 4).
+  ***Returns:** the generated hex string  
+  <br>
 
-  **`bigEndian`** if true makes the function return the result in Big Endian form (bytes don't get reversed and spaces are removed). Default is Little endian form.
+- **\<number\>.toIEEE([bigEndian])**  
+  *Converts the floating point number to IEEE format hex string and return the result.*
 
-- **\<number\>.toIEEE([bigEndian])**
+  | Argument        | Description |
+  | --------        | ----------- |
+  | **`bigEndian`** | Boolean indicating whether the result should be in Big Endian Form (bytes don't get reversed and spaces are removed).<br>The default is Little Endian Form. |
 
-  Convert the floating point number to IEEE format hex string and return the result.
+  ***Returns:** the generated hex string.*  
+  <br>
 
-  **bigEndian** works the same way as above.
+- **\<string\>.toInt(bytecount, [signed])**<br>
+  **\<string\>.toInt([signed])**  
+  *Converts the little endian hex string to an integer and return the result.*
 
-- **\<string\>.toInt([bytecount], [signed])**<br>
-  **\<string\>.toInt([signed])**
+  | Argument     | Description |
+  | --------     | ----------- |
+  | **`bytecount`** | No of bytes present in the hex string. If omitted or negative then 4 bytes are expected. |
+  | **`signed`** | Boolean indicating whether the number should be signed (the default) or unsigned. |
 
-  Convert the little endian hex string to equivalent integer and return the result.
+  ***Returns:** the generated integer.*  
+  <br>
 
-  **signed** indicates whether to consider this as a signed number (default is `true`).
+- **\<string\>.toHex()**  
+  *Converts the ascii string to equivalent hex string and returns the result.*  
+  <br>
 
-- **\<string\>.toHex()**
-
-  Convert the ascii string to equivalent hex string and return the result.
-
-- **\<string\>.le2be()**
-
-  Convert the little endian hex string to it's big endian form and return the result.
+- **\<string\>.le2be()**  
+  *Converts the little endian hex string to it's Big Endian form and returns the result.*
 
 ### Transformers
 
-- **\<string\>.remove(str)**
+- **\<string\>.remove(str)**  
+  *Removes the substring provided and returns the result.*  
+  <br>
 
-  Remove the sub **`str`** ing provided and return the result.
-
-- **\<string\>.replaceAt(index, str, [len])**
-
-  Replace **`len`** characters at specified **`index`** with **`str`** and return the result.
-
-  **`len`** is -1 by default. If **len** is negative then the length of **`str`** is used instead.
+- **\<string\>.replaceAt(index, str, [len])**  
+  *Replace specific number of characters with another string.*
+  
+  | Argument     | Description |
+  | --------     | ----------- |
+  | **`index`**  | The position in the string where we need to do the replacement. |
+  | **`str`**    | The replacement string. |
+  | **`len`**    | The number characters to replace. The default is -1.<br> If it is negative, then the length of **`str`** is used instead. |
+  
+  ***Returns: the modified string.*  
+  <br>
 
 - **\<string\>.insertAt(index, str)**
-
-  Insert **`str`** at specified **`index`** and return the result.
+  *Inserts another string at a specific position.*
+  
+  | Argument     | Description |
+  | --------     | ----------- |
+  | **`index`**  | The position in the string where we need to do the insertion. |
+  | **`str`**    | The string to be inserted. |
+  
+  ***Returns: the modified string.*  
+  <br>
 
 - **\<string\>.appendAsHex(data, [bytecount], [bigEndian])**
-
-  Append the provided **`data`** as a hex string and return the result. If **`data`** is a number then **`bytecount`** and **`bigEndian`** are utilized to convert it **`toHex`**.
+  *Appends data as a hex string.*
+  
+  | Argument        | Description |
+  | --------        | ----------- |
+  | **`data`**      | The data to be appended which can be either a number, a hex string or an object which is convertible to hex string. |
+  | **`bytecount`** | No of bytes to consider for conversion in case **`data`** is a number. |
+  | **`bigEndian`** | Boolean to indicate a number **`data`** should be converted to Big Endian or not. |
+  
+  ***Returns: the modified string.*
 
 ### Calculators
 
-- **\<string\>.byteCount()**
-
-  Calculate the hex string's byte count and return it. If not a valid hex string then -1 is returned.
+- **\<string\>.byteCount()**  
+  *Calculates the hex string's byte count and return it. If not a valid hex string then -1 is returned.*
 
 ### Utilities
 
-- **\<array\>.last()**
+- **\<array\>.last()**  
+  *Retrieves the last value of the array.*
 
-  Retrieve the last value of the array.
-
-- **\<array\>.take_if(typename, defVal)**
-
-  Pull out the first value of the array if the type matches **`typename`** provided.
-
-  If it doesn't match or the array is empty, then **`defVal`** is returned.
+- **\<array\>.take_if(typename, defVal)**  
+  *Pulls out the first value of the array when the type matches.* 
+  
+  | Argument        | Description |
+  | --------        | ----------- |
+  | **`typename`**  | The type name which we need to match up against `typeof(first_element)`. |
+  | **`defVal`**    | The default value to return in case of failure. |
+  
+  ***Returns:** either the first element or `defVal` (if match didnt occur or the array was empty).*
 
 [Instr]: Instr
 [Register]: Register
 [Script Window]: Script-Window
 [Results Tab]: Test-Bench#results
+[AddrType]: Inbuilt-API#addrtype
+[PHYSICAL]: Inbuilt-API#addrtype
+[VIRTUAL]: Inbuilt-API#addrtype

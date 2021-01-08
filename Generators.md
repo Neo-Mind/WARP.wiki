@@ -89,6 +89,6 @@ There are also multibyte variants of **`NOP`** available as well as a function c
 | **UNPCKLPD/UNPCKHPD**             | **`Reg`**, **`[...]`** |
 
 >Legend
->- **`Imm`** = Immediate value specified as a Number or Hex.
->- **`Reg`** = [Register](Register) object
->- **`[...]`** = Memory Pointer which takes the generic form [scale\*reg + reg + displacement], all parts of which are optional.
+>- **`Imm`** = Immediate value (Number or Hex).
+>- **`Reg`** = Any [Register](Register) object
+>- **`[...]`** = Memory Pointer which takes the generic form [scale\*reg + reg + displacement], all parts of which are optional but atleast 1 should be there.
