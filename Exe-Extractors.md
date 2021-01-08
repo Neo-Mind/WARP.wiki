@@ -1,17 +1,13 @@
-# Exe
+# Exe Extractors
 
-Continuation from [Page 1](Exe-Object)
+All the functions in this page are the main content extraction functions used in Patches & Extensions.
 
 ## Table of Contents
-- [Functions Contd.](#functions-contd)
-	- [Content retrieval](#content-retrieval)
-	- [Content query](#content-query)
-	- [Content setters](Exe-Object-Page3#content-setters)
-	- [Content insertion](Exe-Object-Page3#content-insertion)
 
-## Functions Contd.
+- [Content retrieval](#content-retrieval)
+- [Content query](#content-query)
 
-### Content Retrieval
+## Content Retrieval
 
 - **Exe.GetInt8(from)<br>Exe.GetInt16(from)<br>Exe.GetInt32(from)**  
   *Extracts `8` / `16` / `32` bits (`1` / `2` / `4` bytes) of data as a signed integer.*
@@ -67,7 +63,7 @@ Continuation from [Page 1](Exe-Object)
   
   ***Returns:** the calculated target address or -1 in case of failure.
 
-### Content query
+## Content query
 
 - **Exe.FindHex(pattern, [from], [to])**  
   *Searches the **Exe** for a hex pattern in forward direction.*
@@ -285,7 +281,7 @@ Exe.FindLastTextN(count, text, enc, atype, prefixNull, suffixNull, [from], [to])
   
   ***Returns:** the starting [PHYSICAL] address of the allocation or -1 in case of failure.*
 
-Continues in [Page 3](Exe-Object-Page3)
+[Return to Main Page](Exe-Object)
 
 [SectionType]: Inbuilt-API#sectiontype
 [AddrType]: Inbuilt-API#addrtype

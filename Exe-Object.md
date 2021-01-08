@@ -13,10 +13,8 @@ It provides a bunch of properties and a generous set of functions for accessing 
 	- [Section retrieval](#section-retrieval)
 	- [Data Directory retrieval](#data-directory-retrieval)
 	- [Address Conversion](#address-conversion)
-	- [Content retrieval](Exe-Object-Page2#content-retrieval)
-	- [Content query](Exe-Object-Page2#content-query)
-	- [Content setters](Exe-Object-Page3#content-setters)
-	- [Content insertion](Exe-Object-Page3#content-insertion)
+	- [Extractors] (Exe-Extactors)
+	- [Modifiers] (Exe-Modifiers)
 
 ## Properties
 
@@ -200,7 +198,9 @@ It provides a bunch of properties and a generous set of functions for accessing 
  
   ***Returns:** the **`PHYSICAL`** address or -1 in case of failure.
 
-Continues in [Page 2](Exe-Object-Page2)
+## [Extractors](Exe-Extactors)  
+
+## [Modifiers](Exe-Modifiers)  
 
 [SectionType]: Inbuilt-API#sectiontype
 [AddrType]: Inbuilt-API#addrtype

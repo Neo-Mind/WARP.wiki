@@ -1,18 +1,16 @@
-# Exe
+# Exe Modifiers
 
-Continuation from [Page 2](Exe-Object-Page2)
+All the functions in this page are those used by Patches for staging changes to be applied for generating the **Target** exe. All of them require an active **Patch**.  
+Therefore you cannot use these inside **Extensions**.
 
 ## Table of Contents
-- [Functions Contd.](#functions-contd)
-	- [Content setters](#content-setters)
-	- [Content insertion](#content-insertion)
 
-## Functions Contd.
+- [Content overwrite](#content-overwrite)
+- [Content insertion](#content-insertion)
 
-### Content setters
+## Content overwrite
 
-All the functions listed below stage changes to be applied when generating the **Target** exe. All of them require an active **Patch**.  
-Therefore you cannot use these inside **Extensions**.
+All the functions listed below stage changes for overwriting some existing data.
 
 - **Exe.SetInt8(addr, value)<br>Exe.SetInt16(addr, value)<br>Exe.SetInt32(addr, value)**  
   *Adds an entry to overwrite `8` / `16` / `32` bits (`1` / `2` / `4` bytes) of data with a signed integer.*
@@ -151,11 +149,11 @@ Therefore you cannot use these inside **Extensions**.
   
   ***Returns:** `true` if successful else `false`.*
 
-### Content insertion
+## Content insertion
 
 These functions are meant to add **data** to the **`DIFF`** section.  
 **To do so, first we need to allocate the required space using [Exe.FindSpace](Exe-Object-Page2#content-query) function. Please ensure you do not do any insertions into random addresses in the `DIFF` section.**  
-The functions behave similar to the [Content setters](#content-setters) mentioned above but with an additional feature that they reserve the range of addresses being changed (as long as it is inside **`DIFF`** section).  
+The functions behave similar to the [Content overwrite](#content-overwrite) mentioned above but with an additional feature that they reserve the range of addresses being changed (as long as it is inside **`DIFF`** section).  
 These reserved addresses will be kept intact in any future calls to **Exe.FindSpace**. The range of addresses reserved will depend on both the allocated size & the size of data being added.  
 Another interesting fact is that since these functions work with **`DIFF`** section, they can & will make the patched exe grow in size.  
 
@@ -191,6 +189,8 @@ Another interesting fact is that since these functions work with **`DIFF`** sect
   | **`varName`** | Variable name of the previously saved user input. |
   
   ***Returns:** the range/size of addresses reserved.*
+
+[Return to Main Page](Exe-Object)
 
 [SectionType]: Inbuilt-API#sectiontype
 [AddrType]: Inbuilt-API#addrtype
