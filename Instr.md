@@ -12,7 +12,7 @@
 
 There are 2 ways of constructing objects.
 
-- **Instr.FromAddr(addr)**  
+- **Instr.FromAddr(addr)**    
   *Creates object using bytes extracted at address.*  
   <br>
 
