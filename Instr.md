@@ -16,7 +16,7 @@ There are 2 ways of constructing objects.
   *Creates object using bytes extracted at address.*  
   <br>
 
-- **Instr.FromParts(data, code, oper)**
+- **Instr.FromParts(data, code, oper)**  
   *Creates object using **OpData** object, OpCode & operation mode. Internal use mostly.*
 
 ## Properties
