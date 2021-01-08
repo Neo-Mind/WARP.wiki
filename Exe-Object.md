@@ -13,10 +13,10 @@ It provides a bunch of properties and a generous set of functions for accessing 
 	- [Section retrieval](#section-retrieval)
 	- [Data Directory retrieval](#data-directory-retrieval)
 	- [Address Conversion](#address-conversion)
-	- [Content retrieval](#content-retrieval)
-	- [Content setters](Exe-Object-Page2#content-setters)
-	- [Content insertion](Exe-Object-Page2#content-insertion)
+	- [Content retrieval](Exe-Object-Page2#content-retrieval)
 	- [Content query](Exe-Object-Page2#content-query)
+	- [Content setters](Exe-Object-Page3#content-setters)
+	- [Content insertion](Exe-Object-Page3#content-insertion)
 
 ## Properties
 
@@ -199,62 +199,6 @@ It provides a bunch of properties and a generous set of functions for accessing 
   | **`stype`** | Optional [SectionType] to restrict conversion to a specific section<br> i.e. **`addr`** is only converted if it is in the section specified. |
  
   ***Returns:** the **`PHYSICAL`** address or -1 in case of failure.
-
-### Content Retrieval
-
-- **Exe.GetInt8(from)<br>Exe.GetInt16(from)<br>Exe.GetInt32(from)**  
-  *Extracts `8` / `16` / `32` bits (`1` / `2` / `4` bytes) of data as a signed integer.*
-  
-  | Argument   | Description |
-  | --------   | ----------- |
-  | **`from`** | The address in the **Exe** from where we need to extract the integer. |
-  
-  ***Returns:** the extracted integer or 0 in case of failure.  
-  <br>
-
-- **Exe.GetUint8(from)<br>Exe.GetUint16(from)<br>Exe.GetUint32(from)**
-  *Extracts `8` / `16` / `32` bits (`1` / `2` / `4` bytes) of data as an unsigned integer.*
-  
-  | Argument   | Description |
-  | --------   | ----------- |
-  | **`from`** | The address in the **Exe** from where we need to extract the integer. |
-  
-  ***Returns:** the extracted integer or 0 in case of failure.  
-  <br>
-
-- **Exe.GetHex(from, size)**  
-  *Extracts a specific number of bytes as a hex string.*
-  
-  | Argument   | Description |
-  | --------   | ----------- |
-  | **`from`** | The address in the **Exe** from where we need to extract the bytes.<br> If it comes at the end of the file then an empty string is returned. |
-  | **`size`** | No of bytes to be read. |
-  
-  ***Returns:** the extracted hex string or empty string in case of failure.  
-  <br>
-
-- **Exe.GetText(from, enc)<br>Exe.GetText(from, size)<br>Exe.GetText(from, enc, size)**  
-  *Extracts a specific number of bytes as a text string*
-
-  | Argument   | Description |
-  | --------   | ----------- |
-  | **`from`** | The address in the **Exe** from where we need to extract the bytes.<br> If it comes at the end of the file or is at a NULL byte, then an empty string is returned. |
-  | **`size`** | No of bytes to be read. The default is -1.<br> If it is negative then the tool looks for **NULL termination** to determine the size. |
-  | **`enc`**  | Optional [Encoding] of the text string. If omitted, the text will be **`ASCII`** encoded. |
-  
-  ***Returns:** the extracted text string or empty string in case of failure.  
-  <br>
-
-- **Exe.GetTgtAddr(source, atype)<br>Exe.GetTgtAddr(source, travel)<br>Exe.GetTgtAddr(source, atype, travel)**  
-  *Extract specific number of bytes (following either a CALL or JMP) as a distance value and calculate the target address.*
-  
-  | Argument     | Description |
-  | --------     | ----------- |
-  | **`source`** | The source address from where we need to retrieve the distance value. |
-  | **`travel`** | No of bytes to read. Should be either 1, 2 or 4. Default is 4. |
-  | **`atype`**  | Optional [AddrType] of the returned address.<br> If omitted the **`VIRTUAL`** address is returned. |
-  
-  ***Returns:** the calculated target address or -1 in case of failure.
 
 Continues in [Page 2](Exe-Object-Page2)
 
