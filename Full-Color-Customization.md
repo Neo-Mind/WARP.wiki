@@ -14,29 +14,27 @@ Before we list the controls, lets have a look at all the Control Types and what 
 
 ## Control Types
 
-`overlay` = Color used behind a popup for dimming.
-
 | Control Type  | Color Keys Available to customize |
 | ------------- | --------------------------------- |
-| ActionDrawer  | `background`<br> `border`<br> `overlay` |
-| ActionItem    | `inactiveBG`<br> `hoveredBG`<br> `inactiveText`<br> `hoveredText`<br> `disabledText`<br> `tipBG`<br> `tipBorder`<br> `tipText` |
-| ChoiceButton  | `background`<br> `border`<br> `inactiveText`<br> `activeText`<br> `scrollBG`<br> `scrollHandle` |
-| ContextMenu   | `background`<br> `border`<br> `overlay` |
-| SplitArea     | `inactiveHandle`<br> `hoveredHandle`<br> `inactiveHandle` |
+| ActionDrawer  | `background`<br> `border`<br> `overlay` - Used behind the drawer for dimming |
+| ActionItem    | `inactiveBG`<br> `hoveredBG`<br> `inactiveText`<br> `hoveredText`<br> `disabledText`<br> `tipBG` - Background for tooltip<br> `tipBorder` - Border for tooltip<br> `tipText` - Text color for tooltip |
+| ChoiceButton  | `background`<br> `border`<br> `inactiveText`<br> `activeText` - Hovered or pressed<br> `scrollBG` - Background for scrollbar<br> `scrollHandle` - Scrollbar handle color |
+| ContextMenu   | `background`<br> `border`<br> `overlay` - Used behind the menu for dimming |
+| SplitArea     | `inactiveHandle`<br> `hoveredHandle`<br> `pressedHandle` |
 | ScrollArea    | `background`<br> `border`<br> `titleText` |
 | Scroller      | `scrollBG`<br> `scrollHandle` |
-| TextEditor    | `inactiveText`<br> `activeText`<br> `selectedText`<br> `selectedBG` |
-| IntField      | `inactiveBG`<br> `activeBG` (focused)<br> `inactiveBorder`<br> `activeBorder`<br> `inactiveText`<br> `activeText`<br> `selectedBG`<br> `selectedText`<br> `disabledIndicator` - Used for the `+` and `-` on either side<br> `activeIndicator` - Used for the `+` and `-` on either side |
-| StringField   | `background`<br> `inactiveBorder`<br> `activeBorder`<br> `inactiveText`<br> `activeText`<br> `placeholder`<br> `selectedBG`<br> `selectedText`<br> `titleText`<br> `cursor` |
-| TextButton    | `inactiveBG`<br> `hoveredBG`<br> `pressedBG`<br> `inactiveBorder`<br> `hoveredBorder`<br> `pressedBorder`<br> `inactiveText`<br> `hoveredText`<br> `pressedText`<br> `tipBG`<br> `tipBorder`<br> `tipText` |
+| TextEditor    | `inactiveText`<br> `activeText`<br> `selectedText`<br> `selectedBG` - Background for the selected text |
+| IntField      | `inactiveBG`<br> `activeBG` - focused<br> `inactiveBorder`<br> `activeBorder`<br> `inactiveText`<br> `activeText`<br> `selectedBG`<br> `selectedText`<br> `disabledIndicator` - Used for the `+` and `-` on either side<br> `activeIndicator` - Used for the `+` and `-` on either side |
+| StringField   | `background`<br> `inactiveBorder`<br> `activeBorder`<br> `inactiveText`<br> `activeText`<br> `placeholder` - The hint text color<br> `selectedBG`<br> `selectedText`<br> `titleText`<br> `cursor` - Text Cursor color |
+| TextButton    | `inactiveBG`<br> `hoveredBG`<br> `pressedBG`<br> `inactiveBorder`<br> `hoveredBorder`<br> `pressedBorder`<br> `inactiveText`<br> `hoveredText`<br> `pressedText`<br> `tipBG` - Background for tooltip<br> `tipBorder` - Border for tooltip<br> `tipText` - Text color for tooltip |
 | TextLabel     | `color` |
-| TitledFrame   | `background`<br> `border`<br> `text`<br> `scrollBG` - when it contains a list<br> `scrollHandle` - when it contains a list |
-| PatchDelegate | `background`<br> `selectedBG`<br> `text`<br> `selectedText`<br> `groupText` |
+| TitledFrame   | `background`<br> `border`<br> `text`<br> `scrollBG` - Background for scrollbar when the frame wraps a list<br> `scrollHandle` - Scrollbar handle color |
+| PatchDelegate | `background`<br> `selectedBG`<br> `text`<br> `selectedText`<br> `groupText` - Default color for Patch Group |
 | ExtnDelegate  | `background`<br> `selectedBG`<br> `text`<br> `selectedText` |
 | ExeDelegate   | `background`<br> `selectedBG`<br> `text`<br> `selectedText` |
-| BaseDialog    | `background`<br> `border`<br> `overlay`<br> `headerText` |
-| MessageDialog | `background`<br> `border`<br> `overlay`<br> `text` |
-| AboutDialog   | `background`<br> `border`<br> `overlay` <br> `text`<br> `headerText` (Color used for the 'About' part)<br> `titleText` (Color used for the WARP version part)<br> `linkText` (Color for the links) |
+| BaseDialog    | `background`<br> `border`<br> `overlay` - Used behind the dialog for dimming<br> `headerText` |
+| MessageDialog | `background`<br> `border`<br> `overlay` - Used behind the dialog for dimming<br> `text` |
+| AboutDialog   | `background`<br> `border`<br> `overlay` - Used behind the dialog for dimming<br> `text`<br> `headerText` - Used for the 'About' part<br> `titleText` - Used for the WARP version part<br> `linkText` - Used for the links |
 | TabSet        | `background`<br> `line` |
 | Tab           | `inactiveText`<br> `activeText` |
 | BasePage      | `background`<br> `border` |
