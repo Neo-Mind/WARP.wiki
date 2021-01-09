@@ -78,37 +78,37 @@ actions:
 
 Currently the following **actions** are available.
 
-| Action Name  | Type       | Used in | Default Title | Brief Description |
-| -----------  | ---------- | ------- | ------------- | ----------------- |
-| `getPatches` | Button | [Patches Tab] | Get<br>Patches | Fills the **`Patch List`**. |
-| `selVisiblePatches` | Button | [Patches Tab] | Select<br>Visible |Selects all visible patches in **`Patch List`**. |
-| `clearSelPatches` | Button | [Patches Tab] | Clear<br>Selected | Deselects all patches in **`Patch List`**. |
-| `getExtns` | Button | [Extensions Tab] | Get<br>Extensions | Fills the **`Extension List`**. |
-| `selVisibleExtns` | Button | [Extensions Tab] | Select<br>Visible | Selects all visible extensions in **`Extension List`**. |
-| `clearSelExtns` | Button | [Extensions Tab] | Clear<br>Selected | Deselects all extensions in **`Extension List`**. |
-| `getExes` | Button | [Testers Tab] | Get Exes | Fills the **`Exe List`** with all .exe files found in the Test directory. |
-| `selVisibleExes` | Button | [Testers Tab] | Select<br>Visible | Selects all visible exe files listed in **`Exe List`**. |
-| `clearSelExes` | Button | [Testers Tab] | Clear<br>Selected | Deselects all exe files listed in **`Exe List`**. |
-| `runTest` | Button | [Test Bench] (all tabs) | Run Test | Tests the selected patches & extensions on the list of exes selected and sends the output to [Results Tab]. |
-| `clearResults` | Button | [Results Tab] | Clear<br>Results | Clears the **`Output`** view in [Results Tab]. |
-| `showScriptWin` | Menu Item | [Main GUI] (action drawer) | Show Script Window | Displays the [Script Window]. Alternative to `Alt+W`. |
-| `clearOutput` | Button | [Script Window] | Clear | Clear the **`Output`** view in [Script Window]. |
-| `loadSrcExe` | Button | [Main GUI] | Load<br>Source | Loads the source exe file (& scripts if not already done). |
-| `applyPatches` | Button | [Main GUI] | Apply<br>Patches | Applies the selected patches on the loaded exe to create the **`Target`** exe file. |
-| `selectPrev` | Button<br>Menu Item | [Main GUI]<br> [Test Bench] (action drawer) | Select<br>Previous | Selects all patches which were applied last time. |
-| `selectRcmd` | Button<br>Menu Item | [Main GUI]<br> [Test Bench] (action drawer) | Select<br>Recommended | Selects all patches marked as **'recommended'**. |
-| `loadChangedScripts` | Button | [Main GUI]<br> [Test Bench] (all tabs) | Load<br>Scripts | Load/Reload all modified .qjs script files coming under **'Patches', 'Support' & 'Extensions' sub-folders inside 'Scripts'** directory. |
-| `evalScript` | Button | [Script Window]<br> [Results Tab] (Script Editor section) | Evaluate | Evaluates the code in the **Script Editor** & dumps the result to the **Output** view. |
-| `clearEditor` | Button | [Script Window]<br> [Results Tab] (Script Editor section) | Clear | Clears the **Script Editor**. |
-| `loadPatchScripts` | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Load from **'Patches'** | Load/Reload all .qjs script files inside **'Scripts/Patches'**. |
-| `loadExtnScripts` | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Load from **'Extensions'** | Load/Reload all .qjs script files inside **'Scripts/Extensions'**. |
-| `loadSuppScripts` | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Load from **'Support'** | Load/Reload all .qjs script files inside **'Scripts/Support'**. |
-| `loadAllScripts` | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Load **All** Scripts | Load/Reload all .qjs script files coming under **'Patches', 'Support' & 'Extensions' sub-folders inside 'Scripts'** directory. |
-| `loadSession` | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Load Session file | Load patch selections and inputs from specified session file. |
-| `saveSession` | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Save Session file | Save patch selections and inputs to specified session file. |
-| `refreshLanguages` | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Refresh Languages | Load list of languages provided via **YAML** files in **'Languages'** folder. |
-| `refreshStyles` | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Refresh Styles | Load list of styles provided via **YAML** files in **'Styles'** folder. |
-| `loadExtns` | Menu Item | [Main GUI] (both drawers) | Load Extensions | Fills the Extension drawer with all the defined extensions. |
+| Action Name          | Type      | Used in          | Default Title | Brief Description |
+| :----------          | :-------- | :------          | :------------ | :---------------- |
+| `getPatches`         | Button    | [Patches Tab]    | Get<br>Patches | Fills the **`Patch List`**. |
+| `selVisiblePatches`  | Button    | [Patches Tab]    | Select<br>Visible |Selects all visible patches in **`Patch List`**. |
+| `clearSelPatches`    | Button    | [Patches Tab]    | Clear<br>Selected | Deselects all patches in **`Patch List`**. |
+| `getExtns`           | Button    | [Extensions Tab] | Get<br>Extensions | Fills the **`Extension List`**. |
+| `selVisibleExtns`    | Button    | [Extensions Tab] | Select<br>Visible | Selects all visible extensions in **`Extension List`**. |
+| `clearSelExtns`      | Button    | [Extensions Tab] | Clear<br>Selected | Deselects all extensions in **`Extension List`**. |
+| `getExes`            | Button    | [Testers Tab]    | Get Exes | Fills the **`Exe List`** with all .exe files found in the Test directory. |
+| `selVisibleExes`     | Button    | [Testers Tab]    | Select<br>Visible | Selects all visible exe files listed in **`Exe List`**. |
+| `clearSelExes`       | Button    | [Testers Tab]    | Clear<br>Selected | Deselects all exe files listed in **`Exe List`**. |
+| `runTest`            | Button    | [Test Bench] (all tabs) | Run Test | Tests the selected patches & extensions on the list of exes selected and sends the output to [Results Tab]. |
+| `clearResults`       | Button    | [Results Tab]    | Clear<br>Results | Clears the **`Output`** view in [Results Tab]. |
+| `showScriptWin`      | Menu Item | [Main GUI] (action drawer) | Show Script Window | Displays the [Script Window]. Alternative to `Alt+W`. |
+| `clearOutput`        | Button    | [Script Window]  | Clear | Clear the **`Output`** view in [Script Window]. |
+| `loadSrcExe`         | Button    | [Main GUI]       | Load<br>Source | Loads the source exe file (& scripts if not already done). |
+| `applyPatches`       | Button    | [Main GUI]       | Apply<br>Patches | Applies the selected patches on the loaded exe to create the **`Target`** exe file. |
+| `selectPrev`         | <ol><li>Button</li><li>Menu Item</li></ol> | <ol><li>[Main GUI]</li><li>[Test Bench] (action drawer)</li></ol> | Select<br>Previous | Selects all patches which were applied last time. |
+| `selectRcmd`         | <ol><li>Button</li><li>Menu Item</li></ol> | <ol><li>[Main GUI]</li><li>[Test Bench] (action drawer)</li></ol> | Select<br>Recommended | Selects all patches marked as **'recommended'**. |
+| `loadChangedScripts` | Button    | [Main GUI]<br> [Test Bench] (all tabs) | Load<br>Scripts | Load/Reload all modified .qjs script files coming under **'Patches', 'Support' & 'Extensions' sub-folders inside 'Scripts'** directory. |
+| `evalScript`         | Button    | [Script Window]<br> [Results Tab] (Script Editor section) | Evaluate | Evaluates the code in the **Script Editor** & dumps the result to the **Output** view. |
+| `clearEditor`        | Button    | [Script Window]<br> [Results Tab] (Script Editor section) | Clear | Clears the **Script Editor**. |
+| `loadPatchScripts`   | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Load from **'Patches'** | Load/Reload all .qjs script files inside **'Scripts/Patches'**. |
+| `loadExtnScripts`    | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Load from **'Extensions'** | Load/Reload all .qjs script files inside **'Scripts/Extensions'**. |
+| `loadSuppScripts`    | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Load from **'Support'** | Load/Reload all .qjs script files inside **'Scripts/Support'**. |
+| `loadAllScripts`     | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Load **All** Scripts | Load/Reload all .qjs script files coming under **'Patches', 'Support' & 'Extensions' sub-folders inside 'Scripts'** directory. |
+| `loadSession`        | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Load Session file | Load patch selections and inputs from specified session file. |
+| `saveSession`        | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Save Session file | Save patch selections and inputs to specified session file. |
+| `refreshLanguages`   | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Refresh Languages | Load list of languages provided via **YAML** files in **'Languages'** folder. |
+| `refreshStyles`      | Menu Item | [Main GUI] (action drawer)<br> [Test Bench] (action drawer)  | Refresh Styles | Load list of styles provided via **YAML** files in **'Styles'** folder. |
+| `loadExtns`          | Menu Item | [Main GUI] (both drawers) | Load Extensions | Fills the Extension drawer with all the defined extensions. |
 
 As before all the keys are independent of each other. This also means you can just assign **title** without setting **tooltip** or vice-versa.
 
