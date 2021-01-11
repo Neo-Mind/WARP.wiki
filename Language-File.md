@@ -267,8 +267,11 @@ texts:
 
 ## Translations
 
-Finally, any other type of text translations can be done in this section. It is simply a list of pairs of strings to `find` and `replace` with.
-Any Patch or Extension translations can also be done in this list. It is specified using the key `translations` as shown below.
+Finally, any other type of text translations can be done in this section. For e.g. to change the `Scripts` separator name.
+ 
+The translation is not just limited to **UI**, any **Patch or Extension translations** can also be done in this list.
+
+It is simply a list of pairs of strings to `find` and `replace` with specified using the key `translations` as shown below.
 
 ```yaml
 translations:
