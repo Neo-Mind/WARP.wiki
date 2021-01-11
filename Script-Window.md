@@ -15,13 +15,13 @@ When you click **Evaluate**, the result of the final piece of code gets reported
 
 All the **console.\*** functions also use this section for displaying messages which proves helpful to see intermediate results during execution.
 
-You can also use one of the [Debug Functions](Scripted-API#debug-functions) to display messages here.
+You can also use one of the [Debug Functions](Scripted-Functions#debug-functions) to display messages here.
 
 ## **Script Editor**
 
 Name is self explanatory. It also provides Syntax highlighting for all comments, strings, numbers, known classes and known objects.
 
-The highlighting can be extended to your own values, objects, classes & functions by making use of one of the [Syntax Identifiers](Scripted-API#syntax-identifiers)
+The highlighting can be extended to your own values, objects, classes & functions by making use of one of the [Syntax Identifiers](Scripted-Functions#syntax-identifiers)
 
 **Nobody is perfect, so if you encounter some highlight issues please report them.**
 
