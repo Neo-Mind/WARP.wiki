@@ -15,12 +15,13 @@
 	- [Dialogs](#dialogs)
 
 - [Snapshots]
-	- [Main GUI](#main-gui)
-	- [Patches Page](#patches-page)
-	- [Extensions Page](#extensions-page)
-	- [Testers Page](#testers-page)
-	- [Results Page](#results-page)
-	- [Script Window](#script-window)
+	- [Main GUI]
+	- [Patches Page]
+	- [Extensions Page]
+	- [Testers Page]
+	- [Results Page]
+	- [Script Window]
+	- [Action Drawer]
 	- [ColorDialog]
 	- [FontDialog]
 	- [FontSizeDialog]
@@ -34,92 +35,94 @@ All the controls listed below have been denoted in the [Snapshots]. You can refe
 
 ### Header
 
-| No. | Name           | Type       | Description |
-| :-- | :------------- | :--------- | :---------- |
-| 1a  | `actDrawer`    | ImageButton & ActionDrawer | Shared name for the button launching the left drawer & the drawer itself |
-| 1b  | `loadDate`     | TextLabel  | Displays `"Loaded Date"` or its equivalent from `texts` in Language file. Color cannot be customized seperately. |
-| 1c  | `selCount`     | TextLabel  | Displays `"Selected Patches"` or its equivalent from `texts` in Language file. Color cannot be customized seperately. |
-| 1d  | `extnDrawer`   | ImageButton & ActionDrawer | Shared name for the button launching the right drawer & the drawer itself |
-| 1e  | `extnSelCount` | TextLabel  | Displays `"Selected Extensions"` or its equivalent from `texts` in Language file. Color cannot be customized seperately. |
-| 1f  | `exeSelCount`  | TextLabel  | Displays `"Selected Exes"` or its equivalent from `texts` in Language file. Color cannot be customized seperately. |
+| No. | Name           | Type       | Reference     | Description |
+| :-- | :------------- | :--------- | :-----------  | :---------- |
+| 1a  | `actDrawer`    | ImageButton & ActionDrawer | [Main GUI]<br> [Test Bench] | Shared name for the button launching the left drawer & the drawer itself |
+| 1b  | `loadDate`     | TextLabel  | [Main GUI]    | Displays `"Loaded Date"` or its equivalent from `texts` in Language file. Color cannot be customized seperately. |
+| 1c  | `selCount`     | TextLabel  | [Main GUI]<br> [Test Bench] | Displays `"Selected Patches"` or its equivalent from `texts` in Language file. Color cannot be customized seperately. |
+| 1d  | `extnDrawer`   | ImageButton & ActionDrawer | [Main GUI]   | Shared name for the button launching the right drawer & the drawer itself |
+| 1e  | `extnSelCount` | TextLabel  | [Test Bench]  | Displays `"Selected Extensions"` or its equivalent from `texts` in Language file. Color cannot be customized seperately. |
+| 1f  | `exeSelCount`  | TextLabel  | [Test Bench]  | Displays `"Selected Exes"` or its equivalent from `texts` in Language file. Color cannot be customized seperately. |
 
 ### Footer
 
-| No. | Name           | Type         | Description |
-| :-- | :------------- | :----------- | :---------- |
-| 2a  | `stylePrompt`  | TextLabel    | Displays `"Style :"` or its equivalent from `texts` in Language file |
-| 2b  | `styleOptions` | ChoiceButton | Style selector |
-| 2c  | `discordBtn`   | ImageButton  | Invite for WARP's Discord server|
-| 2d  | `githubBtn`    | ImageButton  | Launches WARP's GitHub page |
-| 2e  | `infoBtn`      | ImageButton  | Pops up the **About Dialog** |
-| 2f  | `langPrompt`   | TextLabel    | Displays `"Language :"` or its equivalent from `texts` in Language file |
-| 2g  | `langOptions`  | ChoiceButton | Language selector |
+| No. | Name           | Type         | Reference                   | Description |
+| :-- | :------------- | :----------- | :-------------------------- | :---------- |
+| 2a  | `stylePrompt`  | TextLabel    | [Main GUI]<br> [Test Bench] | Displays `"Style :"` or its equivalent from `texts` in Language file |
+| 2b  | `styleOptions` | ChoiceButton | [Main GUI]<br> [Test Bench] | Style selector |
+| 2c  | `discordBtn`   | ImageButton  | [Main GUI]<br> [Test Bench] | Invite for WARP's Discord server|
+| 2d  | `githubBtn`    | ImageButton  | [Main GUI]<br> [Test Bench] | Launches WARP's GitHub page |
+| 2e  | `infoBtn`      | ImageButton  | [Main GUI]<br> [Test Bench] | Pops up the **About Dialog** |
+| 2f  | `langPrompt`   | TextLabel    | [Main GUI]<br> [Test Bench] | Displays `"Language :"` or its equivalent from `texts` in Language file |
+| 2g  | `langOptions`  | ChoiceButton | [Main GUI]<br> [Test Bench] | Language selector |
 
 ### Sort , Filter & Find
 
-| No. | Name           | Type         | Description |
-| :-- | :------------- | :----------- | :---------- |
-| 3a  | `search`       | Image        | The magnifier image used for **`filterEntry`** |
-| 3b  | `filterEntry`  | StringField  | Input fields used for Filtering for **Patch, Extension and Exe Lists** |
-| 3c  | `sortLabel`    | TextLabel    | Displays `"Sort"` or its translation if available |
-| 3d  | `sort`         | ImageToggler | Toggler for setting the sort order i.e (A->Z) or Z->A) |
-| 3e  | `byLabel`      | TextLabel    | Displays `"By"` or its translation if available |
-| 3f  | `sortCategory` | ChoiceButton | Category selectors for sorting **Patch, Extension and Exe Lists** |
-| 3g  | `finderPrompt` | TextLabel    | Displays `"Find"`  or its equivalent from `texts` in language file |
-| 3h  | `finder`       | StringField  | Input field for finding patterns in **Output** view | 
-| 3i  | `prevBtn`      | ImageButton  | Move cursor to previous match. Also works with `Up arrow` key |
-| 3j  | `nextBtn`      | ImageButton  | Move cursor to next match. Also works with `Down arrow` key |
+| No. | Name           | Type         | Reference      | Description |
+| :-- | :------------- | :----------- | :------------- | :---------- |
+| 3a  | `search`       | Image        | [Main GUI]<br> [Patches Page]<br> [Extensions Page]<br> [Testers Page] | The magnifier image used for **`filterEntry`** |
+| 3b  | `filterEntry`  | StringField  | [Main GUI]<br> [Patches Page]<br> [Extensions Page]<br> [Testers Page] | Input fields used for Filtering for **Patch, Extension and Exe Lists** |
+| 3c  | `sortLabel`    | TextLabel    | [Main GUI]<br> [Patches Page]<br> [Extensions Page]<br> [Testers Page] | Displays `"Sort"` or its translation if available |
+| 3d  | `sort`         | ImageToggler | [Main GUI]<br> [Patches Page]<br> [Extensions Page]<br> [Testers Page] | Toggler for setting the sort order i.e (A->Z) or Z->A) |
+| 3e  | `byLabel`      | TextLabel    | [Main GUI]<br> [Patches Page]<br> [Extensions Page]<br> [Testers Page] | Displays `"By"` or its translation if available |
+| 3f  | `sortCategory` | ChoiceButton | [Main GUI]<br> [Patches Page]<br> [Extensions Page]<br> [Testers Page] | Category selectors for sorting **Patch, Extension and Exe Lists** |
+| 3g  | `finderPrompt` | TextLabel    | [Results Page] | Displays `"Find"`  or its equivalent from `texts` in language file |
+| 3h  | `finder`       | StringField  | [Results Page] | Input field for finding patterns in **Output** view | 
+| 3i  | `prevBtn`      | ImageButton  | [Results Page] | Move cursor to previous match. Also works with `Up arrow` key |
+| 3j  | `nextBtn`      | ImageButton  | [Results Page] | Move cursor to next match. Also works with `Down arrow` key |
 
 ### Inputs
 
-| No. | Name           | Type         | Description |
-| :-- | :------------- | :----------- | :---------- |
-| 4a  | `srcEntry`     | StringField  | **Source** exe input field |
-| 4b  | `tgtEntry`     | StringField  | **Target** exe input field |
-| 4c  | `clearBtn`     | ImageButton  | Cleans up an associated string field |
-| 4d  | `browseBtn`    | ImageButton  | Browse files/folders for **`srcEntry`, `tgtEntry`, `dirEntry` and `strInput`** |
-| 4e  | `dirEntry`     | StringField  | **Test Dir** input field |
+| No. | Name           | Type         | Reference       | Description |
+| :-- | :------------- | :----------- | :-------------- | :---------- |
+| 4a  | `srcEntry`     | StringField  | [Main GUI]      | **Source** exe input field |
+| 4b  | `tgtEntry`     | StringField  | [Main GUI]      | **Target** exe input field |
+| 4c  | `clearBtn`     | ImageButton  | All StringField | Cleans up an associated string field |
+| 4d  | `browseBtn`    | ImageButton  | [Main GUI]<br> [Testers Page] | Browse files/folders for **`srcEntry`, `tgtEntry`, `dirEntry` and `strInput`** |
+| 4e  | `dirEntry`     | StringField  | [Testers Page]  | **Test Dir** input field |
 
 ### Quick Actions
 
-| No. | Name                 | Type        | Description |
-| :-- | :------------------- | :---------- | :---------- |
-| 5   | `actionFrame`        | TitledFrame | Wraps around the **Quick Actions** |
-| 5a  | `loadSrcExe`         | TextButton  | Loads the **Source** exe and filling the **Patch List** with valid patches |
-| 5b  | `selectRcmd`         | <ul><li>TextButton</li><li>ActionItem</li></ul> | Button/Menu item which selects all 'recommended' patches in the **Patch List** |
-| 5c  | `selectPrev`         | <ul><li>TextButton</li><li>ActionItem</li></ul> | Button/Menu item which selects all previously used patches in the **Patch List** |
-| 5d  | `applyPatches`       | TextButton  | Applies all selected patches to generate the **Target** exe |
-| 5e  | `loadChangedScripts` | TextButton  | Loads all modified (since last time it was loaded) scripts |
-| 5f  | `runTest`            | TextButton  | Used for running tests on tester exes using selected patches and/or extensions |
-| 5g  | `getPatches`         | TextButton  | Used for filling up **Patch List** with all defined patches |
-| 5h  | `clearSelPatches`    | TextButton  | Used for deselecting all patches in **Patch List** |
-| 5i  | `selVisiblePatches`  | TextButton  | Used for selecting all visible patches (after filtering) in **Patch List** |
-| 5j  | `getExtns`           | TextButton  | Used for filling up **Extension List** with all defined extensions |
-| 5k  | `clearSelExtns`      | TextButton  | Used for deselecting all extensions in **Extension List** |
-| 5l  | `selVisibleExtns`    | TextButton  | Used for selecting all visible extensions (after filtering) in **Extension List** |
-| 5m  | `getExes`            | TextButton  | Used for filling up **Exe List** with all exe file names from the **Test Dir** |
-| 5n  | `clearSelExes`       | TextButton  | Used for deselecting all exes in **Exe List** |
-| 5p  | `selVisibleExes`     | TextButton  | Used for selecting all visible exes (after filtering) in **Exe List** |
-| 5q  | `clearOutput`        | TextButton  | Cleans up the **Output** view | 
-| 5r  | `evalScript`         | TextButton  | Evaluates the code written in **Script Editor** |
-| 5s  | `clearEditor`        | TextButton  | Cleans up the **Script Editor** |
+| No. | Name                 | Type        | Reference         | Description |
+| :-- | :------------------- | :---------- | :---------------- | :---------- |
+| 5   | `actionFrame`        | TitledFrame | [Main GUI]<br> [Patches Page]<br> [Extensions Page]<br> [Testers Page]<br> [Results Page]<br> [Script Window] | Wraps around the **Quick Actions** |
+| 5a  | `loadSrcExe`         | TextButton  | [Main GUI]        | Loads the **Source** exe and filling the **Patch List** with valid patches |
+| 5b  | `selectRcmd`         | <ul><li>TextButton</li><li>ActionItem</li></ul> | [Main GUI]<br> [Test Bench] | Button/Menu item which selects all 'recommended' patches in the **Patch List** |
+| 5c  | `selectPrev`         | <ul><li>TextButton</li><li>ActionItem</li></ul> | [Main GUI]<br> [Test Bench] | Button/Menu item which selects all previously used patches in the **Patch List** |
+| 5d  | `applyPatches`       | TextButton  | [Main GUI]        | Applies all selected patches to generate the **Target** exe |
+| 5e  | `loadChangedScripts` | TextButton  | [Main GUI]<br> [Patches Page]<br> [Extensions Page]<br> [Testers Page]<br> [Results Page] | Loads all modified (since last time it was loaded) scripts |
+| 5f  | `runTest`            | TextButton  | [Patches Page]<br> [Extensions Page]<br> [Testers Page]<br> [Results Page] | Used for running tests on tester exes using selected patches and/or extensions |
+| 5g  | `getPatches`         | TextButton  | [Patches Page]    | Used for filling up **Patch List** with all defined patches |
+| 5h  | `clearSelPatches`    | TextButton  | [Patches Page]    | Used for deselecting all patches in **Patch List** |
+| 5i  | `selVisiblePatches`  | TextButton  | [Patches Page]    | Used for selecting all visible patches (after filtering) in **Patch List** |
+| 5j  | `getExtns`           | TextButton  | [Extensions Page] | Used for filling up **Extension List** with all defined extensions |
+| 5k  | `clearSelExtns`      | TextButton  | [Extensions Page] | Used for deselecting all extensions in **Extension List** |
+| 5l  | `selVisibleExtns`    | TextButton  | [Extensions Page] | Used for selecting all visible extensions (after filtering) in **Extension List** |
+| 5m  | `getExes`            | TextButton  | [Testers Page]    | Used for filling up **Exe List** with all exe file names from the **Test Dir** |
+| 5n  | `clearSelExes`       | TextButton  | [Testers Page]    | Used for deselecting all exes in **Exe List** |
+| 5p  | `selVisibleExes`     | TextButton  | [Testers Page]    | Used for selecting all visible exes (after filtering) in **Exe List** |
+| 5q  | `clearOutput`        | TextButton  | [Results Page]<br> [Script Window] | Cleans up the **Output** view | 
+| 5r  | `evalScript`         | TextButton  | [Results Page]<br> [Script Window] | Evaluates the code written in **Script Editor** |
+| 5s  | `clearEditor`        | TextButton  | [Results Page]<br> [Script Window] | Cleans up the **Script Editor** |
 
 ### Lists
 
-| No. | Name            | Type          | Description |
-| :-- | :-------------- | :------------ | :---------- |
-| 3a  | `patchFrame`    | TitledFrame   | Wraps the **Patch List** |
-| 3b  | `extnFrame`     | TitledFrame   | Wraps the **Extension List** |
-| 3c  | `exeFrame`      | TitledFrame   | Wraps the **Exe List** |
-| 3d  | `fontFrame`     | TitledFrame   | Wraps the **Font List** in [AssortedDialog] for [D_FontName](Inbuilt#datatype) |
-| 3e  | `fontScroll`    | Scroller      | Vertical scrollbar used for **Font List** |
-| 3f  | `optionFrame`   | TitledFrame   | Wraps the **Options** in [AssortedDialog] for [D_List](Inbuilt#datatype) |
-| 3g  | `optionScroll`  | Scroller      | Vertical scrollbar used for **Options** |
-| 3h  | `patchDelegate` | PatchDelegate | Used for displaying details of a Patch in **Patch List** |
-| 3i  | `extnDelegate`  | ExtnDelegate  | Used for displaying details of an Extension in **Extension List** |
-| 3j  | `exeDelegate`   | ExeDelegate   | Used for displaying exe names in **Exe List** |
+| No. | Name            | Type          | Reference         | Description |
+| :-- | :-------------- | :------------ |:--------------    | :---------- |
+| 3a  | `patchFrame`    | TitledFrame   | [Patches Page]    | Wraps the **Patch List** |
+| 3b  | `extnFrame`     | TitledFrame   | [Extensions Page] | Wraps the **Extension List** |
+| 3c  | `exeFrame`      | TitledFrame   | [Testers Page]    | Wraps the **Exe List** |
+| 3d  | `fontFrame`     | TitledFrame   | [AssortedDialog]  | Wraps the **Font List** in [AssortedDialog] for [D_FontName](Inbuilt-API#datatype) |
+| 3e  | `fontScroll`    | Scroller      | [FontDialog]      | Vertical scrollbar used for **Font List** |
+| 3f  | `optionFrame`   | TitledFrame   | [AssortedDialog]  | Wraps the **Options** in [AssortedDialog] for [D_List](Inbuilt-API#datatype) |
+| 3g  | `optionScroll`  | Scroller      | [AssortedDialog]  | Vertical scrollbar used for **Options** |
+| 3h  | `patchDelegate` | PatchDelegate | [Main GUI]<br> [Patches Page] | Used for displaying details of a Patch in **Patch List** |
+| 3i  | `extnDelegate`  | ExtnDelegate  | [Extensions Page] | Used for displaying details of an Extension in **Extension List** |
+| 3j  | `exeDelegate`   | ExeDelegate   | [Testers Page]    | Used for displaying exe names in **Exe List** |
 
 ### Menu Items
+
+All the following are part of the [Action Drawer].
 
 | No. | Name               | Type       | Description |
 | :-- | :----------------- | :--------- | :---------- |
@@ -136,6 +139,8 @@ All the controls listed below have been denoted in the [Snapshots]. You can refe
 
 ### Tabs & Pages
 
+All the following are part of the [Test Bench].
+
 | No. | Name         | Type     | Description |
 | :-- | :----------- | :------- | :---------- |
 | 8   | `tabs`       | TabSet   | Holds the tabs mentioned below |
@@ -149,6 +154,8 @@ All the controls listed below have been denoted in the [Snapshots]. You can refe
 | 8h  | `resultPage` | BasePage | Wraps the `splitArea` inside |
 
 ### Script & Output
+
+All the following are part of the [Results Page] & [Script Window].
 
 | No. | Name             | Type       | Description |
 | :-- | :-------------   | :--------- | :---------- |
@@ -228,6 +235,9 @@ All the controls listed below have been denoted in the [Snapshots]. You can refe
 ### Script Window
 <img src = "../raw/base/Images/Wiki/Controls_Script_Window.png">
 
+### Action Drawer
+<img src = "../raw/base/Images/Wiki/Controls_Actn_Drawer.png">
+
 ### ColorDialog
 <img src = "../raw/base/Images/Wiki/Controls_ColorDialog.png">
 
@@ -245,12 +255,20 @@ For Integer [DataType]:
 For String [DataType]:
 <img src = "../raw/base/Images/Wiki/Controls_AssortedDialog_Text.png">
 
-For selection from [D_List](Inbuilt#datatype):
+For selection from [D_List](Inbuilt-API#datatype):
 <img src = "../raw/base/Images/Wiki/Controls_AssortedDialog_List.png">
 
 
 [Snapshots]: #snapshots
-[DataType]: Inbuilt#datatype
+[DataType]: Inbuilt-API#datatype
+[Main GUI]: #main-gui
+[Test Bench]: #patches-page
+[Patches Page]: #patches-page
+[Extensions Page]: #extensions-page
+[Testers Page]: #testers-page
+[Results Page]: #results-page
+[Script Window]: #script-window
+[Action Drawer]: #action-drawer
 [ColorDialog]: #colordialog
 [FontDialog]: #fontdialog
 [FontSizeDialog]: #fontsizedialog
