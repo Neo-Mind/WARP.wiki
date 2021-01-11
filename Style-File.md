@@ -8,7 +8,7 @@
 	- [Font Settings](#font-settings)
 	- [Paths](#paths)
 	- [Colors](#colors)
-- [Full Color Customization](Full-Color-Customization)
+- [Full Color Customization](#full-color-customization)
 
 ## Overview
 
@@ -84,11 +84,11 @@ paths:
         inactive: "Images/info_i.png"
         active: "Images/info_a.png"
 
-    actns:
+    actDrawer:
         inactive: "Images/actns_i.png"
         active: "Images/actns_a.png"
 
-    extns:
+    extnDrawer:
         inactive: "Images/extns_i.png"
         active: "Images/extns_a.png"
 
@@ -263,6 +263,9 @@ colors:
 
 ```
 
-Typically all of the above would be enough for a style file, but if you really want to do some extensive customization then you proceed to the link below.
+### Full Color Customization
 
-### [Full Color Customization](Full-Color-Customization)
+Typically all the settings mentioned for [Colors](#colors) should be enough for a style file.  
+In case you want individual customizations, you can pick up the ones you want from [Control Names](Control-Names) and look in [Control Types](Control-Types) for the keys available.
+
+One prime example is already shown above for **`actionFrame`** which overrides the border to make it disappear.
