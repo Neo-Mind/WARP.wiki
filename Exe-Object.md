@@ -13,8 +13,8 @@ It provides a bunch of properties and a generous set of functions for accessing 
 	- [Section retrieval](#section-retrieval)
 	- [Data Directory retrieval](#data-directory-retrieval)
 	- [Address Conversion](#address-conversion)
-	- [Extractors] (Exe-Extactors)
-	- [Modifiers] (Exe-Modifiers)
+	- [Extractors](Exe-Extactors)
+	- [Modifiers](Exe-Modifiers)
 
 ## Properties
 
