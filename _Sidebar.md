@@ -16,6 +16,5 @@
 	* [System Object](System-Object)
 	* [TextFile Class](TextFile)
 	* [BinFile Class](BinFile)
-	* [IExe Class](IExe)
 * [Scripted API](Scripted-API)
 
