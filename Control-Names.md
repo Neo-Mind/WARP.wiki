@@ -240,7 +240,7 @@ All the controls listed below have been denoted in the [Snapshots]. You can refe
 ### AssortedDialog
 
 For Integer [DataType]:
-<img src = "../raw/base/Images/Wiki/Controls_AssortedDialog_Int8.png">
+<img src = "../raw/base/Images/Wiki/Controls_AssortedDialog_Int.png">
 
 For String [DataType]:
 <img src = "../raw/base/Images/Wiki/Controls_AssortedDialog_Text.png">
