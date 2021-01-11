@@ -111,9 +111,9 @@ All the controls listed below have been denoted in the [Snapshots]. You can refe
 | 3a  | `patchFrame`    | TitledFrame   | Wraps the **Patch List** |
 | 3b  | `extnFrame`     | TitledFrame   | Wraps the **Extension List** |
 | 3c  | `exeFrame`      | TitledFrame   | Wraps the **Exe List** |
-| 3d  | `fontFrame`     | TitledFrame   | Wraps the **Font List** in [AssortedDialog] for [D_FontName](Inbuilt#datatype) |
+| 3d  | `fontFrame`     | TitledFrame   | Wraps the **Font List** in [AssortedDialog] for [D_FontName](Inbuilt-API#datatype) |
 | 3e  | `fontScroll`    | Scroller      | Vertical scrollbar used for **Font List** |
-| 3f  | `optionFrame`   | TitledFrame   | Wraps the **Options** in [AssortedDialog] for [D_List](Inbuilt#datatype) |
+| 3f  | `optionFrame`   | TitledFrame   | Wraps the **Options** in [AssortedDialog] for [D_List](Inbuilt-API#datatype) |
 | 3g  | `optionScroll`  | Scroller      | Vertical scrollbar used for **Options** |
 | 3h  | `patchDelegate` | PatchDelegate | Used for displaying details of a Patch in **Patch List** |
 | 3i  | `extnDelegate`  | ExtnDelegate  | Used for displaying details of an Extension in **Extension List** |
@@ -245,12 +245,12 @@ For Integer [DataType]:
 For String [DataType]:
 <img src = "../raw/base/Images/Wiki/Controls_AssortedDialog_Text.png">
 
-For selection from [D_List](Inbuilt#datatype):
+For selection from [D_List](Inbuilt-API#datatype):
 <img src = "../raw/base/Images/Wiki/Controls_AssortedDialog_List.png">
 
 
 [Snapshots]: #snapshots
-[DataType]: Inbuilt#datatype
+[DataType]: Inbuilt-API#datatype
 [ColorDialog]: #colordialog
 [FontDialog]: #fontdialog
 [FontSizeDialog]: #fontsizedialog
