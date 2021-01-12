@@ -89,7 +89,7 @@ When a [Register] is the target, all 3 of the types can serve as the source (dep
 When a **Memory Pointer** is the target, then the source can be either Immediate value or a [Register].
 
 Among the [Register]s, the one with index 0 is special (for e.g. `EAX` is special and so is `ST0`).  
-Some instructions take up different opcodes when these are involved, but only when paired with either an immediate value or a Memory pointer of the form \[displacement\].
+Some instructions take up different opcodes when these are involved, but only when paired with either an immediate value or a Memory pointer of the form `[displacement]`.
 
 Now let's have a look at how we can specify the argument types.
 
