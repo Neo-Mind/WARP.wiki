@@ -10,6 +10,7 @@
 * [Usage Guide](Usage-Guide)
 * [Writing Language Files](Language-File)
 * [Writing Style Files](Style-File)
+* [Writing Script Files](Script-Writing)
 * [Inbuilt API](Inbuilt-API)
 	* [Exe Object](Exe-Object)
 	* [Warp Object](Warp-Object)
@@ -17,4 +18,3 @@
 	* [TextFile Class](TextFile)
 	* [BinFile Class](BinFile)
 * [Scripted API](Scripted-API)
-
