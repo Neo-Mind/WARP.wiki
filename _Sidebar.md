@@ -8,6 +8,7 @@
 
 ## Quick Links
 * [Usage Guide](Usage-Guide)
+* [Patches & Extensions](Patch-Extn-Guide)
 * [Writing Language Files](Language-File)
 * [Writing Style Files](Style-File)
 * [Writing Script Files](Script-Writing)
