@@ -4,14 +4,178 @@ Following functions have been provided in addition to the classes.
 
 ## Table of Contents
 
-- [Debug Functions](#debug-functions)
 - [Testers](#testers)
 - [Filler Functions](#filler-functions)
 - [Converters](#converters)
 - [Calculators](#calculators)
 - [Extractors](#extractors)
 - [Utilities](#utilties)
+- [Debug Functions](#debug-functions)
 - [Syntax Identifiers](#syntax-identifiers)
+
+## Testers
+
+All the following functions do type checks on the value provided as an argument and returns `true` or `false` accordingly.
+
+- **IsNum(v)**  
+  *Checks whether the value is a number.*
+  <br>
+
+- **IsStr(v)**  
+  *Checks whether the value is a string.*
+  <br>
+
+- **IsBool(v)**
+  *Check whether the value specified is a boolean.*
+  <br>
+
+- **IsArr(v)**  
+  *Checks whether the value is an Array or atleast derived from it.*
+  <br>
+
+- **IsNumOrStr(v)**  
+  *Check whether the value is a number or a string.*  
+  <br>
+
+- **IsWord(v, [signed])**  
+  *Check whether the value is a 2 byte number or 2 byte hex string.*
+
+  | Argument     | Description |
+  | --------     | ----------- |
+  | **`v`**      | The value being tested. |
+  | **`signed`** | Boolean indicating whether the number is signed (the default) or unsigned. |
+
+  <br>
+
+- **IsByte(v, [signed])**  
+  *Check whether the value specified is a 1 byte number or 1 byte hex string.*
+
+  | Argument     | Description |
+  | --------     | ----------- |
+  | **`v`**      | The value being tested. |
+  | **`signed`** | Boolean indicating whether the number is signed (the default) or unsigned. |
+
+## Filler Functions
+
+- **Filler(index, [bytecount])**  
+  *Creates a filler hex string using **`?`** character.*
+
+  | Argument        | Description |
+  | --------        | ----------- |
+  | **`index`**     | The index of the filler required. This value gets suffixed to the sequence of `'?'` characters. |
+  | **`bytecount`** | No of bytes required in the filler. The default, as well as the maximum value, is 4. |
+
+  ***Returns:** the generated filler string.*  
+  <br>
+
+- **SwapFiller(str, index, data, [count], [bytecount])**  
+  *Replaces occurrences of a filler hex string with specified data in a source hex string and returns the result.**
+
+  | Argument    | Description |
+  | --------    | ----------- |
+  | **`str`**   | The source string to be modified. |
+  | **`index`** | The index of the filler to be replaced. |
+  | **`data`**  | Either a single replacement value or an array of replacement values. Values can be number or hex string.<br>If **`data`** is an array then each value gets substituted at the `nth` match<br> i.e. `1st` value replaces the `1st` occurrence of the filler and so forth. |
+  | **`count`** | No of occurrences to replace. If it is omitted or negative, all occurrences are replaced.<br> If **`data`** is an array then the replacement stops once we have pulled out all the elements. |
+  | **`bytecount`** | No of bytes required in the filler. The default, as well as the maximum value, is 4. |
+
+  ***Returns:** the resulting hex string.*  
+  <br>
+
+- **SwapFillers(str, map, [count], [bytecount])**  
+  *Performs **`SwapFiller`** using multiple (filler, data) pairs in a source hex string and returns the result.<br> The pairs are provided in a map.*
+
+  | Argument    | Description |
+  | --------    | ----------- |
+  | **`str`**   | The source string to be modified. |
+  | **`map`**   | A Mapping of Key (**Filler `index`**) to Value (**Replacement `data`**). The same rules apply for the **`data`** as mentioned for **`SwapFiller`**. |
+  | **`count`** | No of occurrences to replace. If it is omitted or negative, all occurrences are replaced.<br> If **`data`** is an array then the replacement stops once we have pulled out all the elements. |
+  | **`bytecount`** | No of bytes required in the filler. The default, as well as maximum value, is 4. |
+
+  ***Returns:** the resulting hex string.*  
+  <br>
+- **SetFillTarget(str, index, target, start, [count], [bytecount])**  
+  *Replaces occurrences of a filler hex string with delta value required for a CALL or JMP to the target address and returns the result.  
+  For e.g. you can specify `CALL(Filler(1))` in your code and then use this function to specify the address later.*
+
+  | Argument    | Description |
+  | --------    | ----------- |
+  | **`str`**   | The source string to be modified. |
+  | **`index`** | The index of the filler to be replaced. |
+  | **`target`**| The target [VIRTUAL] address to aim for. |
+  | **`start`** | The [VIRTUAL] address of the first byte in the string. |
+  | **`count`** | No of occurrences to replace. If it is omitted or negative, all occurrences are replaced. |
+  | **`bytecount`** | No of bytes required in the filler. It also influences how the delta value is calculated.<br> The default, as well as the maximum value, is 4. |
+
+  ***Returns:** the resulting hex string.*  
+  <br>
+- **SetFillTargets(str, map, start, [count], [bytecount])**  
+  *Performs **`SetFillTarget`** using multiple (filler, target) pairs in a source hex string and returns the result.<br> The pairs are provided in a map.*
+
+  | Argument    | Description |
+  | --------    | ----------- |
+  | **`str`**   | The source string to be modified. |
+  | **`map`**   | A Mapping of Key (**Filler `index`**) to Value (**`target` [VIRTUAL] Address**). |
+  | **`start`** | The [VIRTUAL] address of the first byte in the string. |
+  | **`count`** | No of occurrences to replace. If it is omitted or negative, all occurrences are replaced. |
+  | **`bytecount`** | No of bytes required in the filler. It also influences how the delta value is calculated.<br> The default, as well as the maximum value, is 4. |
+
+  ***Returns:** the resulting hex string.*  
+  <br>
+
+## Converters
+
+- **Wrap(v)**  
+  *Wraps a value in an array unless it's already one and returns the result.*
+
+## Calculators
+
+- **BitWidth(v)**  
+  *Calculates the bit width of a value which can be a number, hex string, or a [Register] object.*  
+  <br>
+
+- **Distance(target, source)**  
+  *Calculates the distance from the source address to the target address. If either of them isn't a number then **`target`** itself gets returned.
+
+### Extractors
+
+- **CaseAddr(num, movzxAddr, retnType, jmpDpAddr)**  
+  *Extracts the switch jump address for the specified switch case.*
+
+  | Argument        | Description |
+  | --------        | ----------- |
+  | **`num`**       | Either the case number if **`movzxAddr`** is provided or the index in the table otherwise. |
+  | **`movzxAddr`** | Address of the MOVZX statement. Can be omitted by specifying a negative value, if **jmpDpAddr`** is provided. |
+  | **`jmpDpAddr`** | Address of the JMP DWORD PTR statement. Can be omitted, if **movzxAddr** is provided.<br> In this scenario, **`jmpDpAddr`** is assumed to be the address of the instruction after **`movzxAddr`**. |
+  | **`retnType`**  | [AddrType] of the returned address. If omitted, the [PHYSICAL] address is returned. |
+
+  ***Returns:** The calculated address or -1 in case of failure.*
+
+### Utilities
+
+- **ParseData(data, scaled)**  
+  *Used by [ModRM](ModRM) & [SIBase](SIBase) classes to parse the data provided into their 3 parts. Not much of use elsewhere.*  
+  <br>
+
+- **FindInstr(testFn, from, [to])**  
+  *Search for a particular instruction using a testing function within an address range.*
+
+  | Argument     | Description |
+  | --------     | ----------- |
+  | **`testFn`** | The function to use for testing. should accept an [Instr] object as an argument and return true if it matches the expectation. |
+  | **`from`**   | The starting address from where the search should start. |
+  | **`to`**     | The ending address for the search. If omitted or negative, search proceeds till the end of **`CODE`** section. |
+
+  ***Returns:** The [Instr] object that satisfied the test or `false` if none satisfied. Invalid arguments can also result in false.*  
+  <br>
+
+- **Cancel(arg, [defVal])**  
+  *Throws a cancellation warning message.*
+
+  | Argument  | Description |
+  | --------  | ----------- |
+  | **`arg`** | Either a text message or some entity/variable name whose value got reverted |
+  | **`defVal`** | The default value of the entity/variable. If specified then a `<name> reverted to <value>` warning message is thrown. |
 
 ## Debug Functions
 
@@ -67,8 +231,8 @@ Whenever we mention **Output** view below, it also means the same is sent to the
   | Argument   | Description |
   | --------   | ----------- |
   | **`tee`**  | Boolean override to indicate whether the text will be sent to **Output** view or not.<br> If omitted, Depends on **`Log.Tee`** value instead. |
-  | **`txt`**  | The text message to be sent. Usually header texts in Patch & Extension functions. |
-  | **`bold`** | Boolean to indicate whether the text & the line should be displayed with bold font in **Output** view.<br> The text is displayed in regular font by default. |
+  | **`txt`**  | The text message to be sent. Usually, header texts in Patch & Extension functions. |
+  | **`bold`** | Boolean to indicate whether the text & the line should be displayed with bold font in **Output** view.<br> The text is displayed in the regular font by default. |
   | **`chr`**  | The character to use for drawing the line. The default is `+`. |
 
   <br>  
@@ -78,8 +242,8 @@ Whenever we mention **Output** view below, it also means the same is sent to the
 
   | Argument   | Description |
   | --------   | ----------- |
-  | **`txt`**  | The text message to be sent. Usually header texts in Patch & Extension functions. |
-  | **`bold`** | Boolean to indicate whether the text should be displayed with bold font in **Output** view.<br> The text is displayed in regular font by default. |
+  | **`txt`**  | The text message to be sent. Usually, header texts in Patch and Extension functions. |
+  | **`bold`** | Boolean to indicate whether the text should be displayed with bold font in **Output** view.<br> The text is displayed in the regular font by default. |
   | **`chr`**  | The character to use for drawing the line. The default is `+`. |
 
   <br>
@@ -90,8 +254,8 @@ Whenever we mention **Output** view below, it also means the same is sent to the
   | Argument   | Description |
   | --------   | ----------- |
   | **`tee`**  | Boolean override to indicate whether the text will be sent to **Output** view or not.<br> If omitted, Depends on **`Log.Tee`** value instead. |
-  | **`txt`**  | The text message to be sent. Usually header texts in Patch & Extension functions. |
-  | **`bold`** | Boolean to indicate whether the text & the lines should be displayed with bold font in **Output** view.<br> The text is displayed in regular font by default. |
+  | **`txt`**  | The text message to be sent. Usually, header texts in Patch and Extension functions. |
+  | **`bold`** | Boolean to indicate whether the text & the lines should be displayed with bold font in **Output** view.<br> The text is displayed in the regular font by default. |
   | **`chr`**  | The character to use for drawing the line. The default is `+`. |
 
   <br>  
@@ -158,7 +322,7 @@ ShowArr(useInfo, indent, name, arr)<br>**
   <br>
 
 - **ShowAddrs(address, [type])<br>ShowAddrs(prompt, addr, [type])**  
-  *Display the [PHYSICAL] & [VIRTUAL] counterparts of an array of addresses in **Output** view. All will be in hexadecimal form.*
+  *Display the [PHYSICAL] & [VIRTUAL] counterparts of an array of addresses in the **Output** view. All will be in hexadecimal form.*
 
   | Argument     | Description |
   | --------     | ----------- |
@@ -174,142 +338,6 @@ ShowArr(useInfo, indent, name, arr)<br>**
 
 - **ShowC()**  
   *Increments & displays the current count along with Version & Build Date.*
-
-## Testers
-
-All the following functions does type checks on the value provided as argument and returns `true` or `false` accordingly.
-
-- **IsNum(v)**  
-  *Checks whether the value is a number.*
-  <br>
-
-- **IsStr(v)**  
-  *Checks whether the value is a string.*
-  <br>
-
-- **IsBool(v)**
-  *Check whether the value specified is a boolean.*
-  <br>
-
-- **IsArr(v)**  
-  *Checks whether the value is an Array or atleast derived from it.*
-  <br>
-
-- **IsNumOrStr(v)**  
-  *Check whether the value is a number or a string.*  
-  <br>
-
-- **IsWord(v, [signed])**  
-  *Check whether the value is a 2 byte number or 2 byte hex string.*
-
-  | Argument     | Description |
-  | --------     | ----------- |
-  | **`v`**      | The value being tested. |
-  | **`signed`** | Boolean indicating whether the number is signed (the default) or unsigned. |
-
-  <br>
-
-- **IsByte(v, [signed])**  
-  *Check whether the value specified is a 1 byte number or 1 byte hex string.*
-
-  | Argument     | Description |
-  | --------     | ----------- |
-  | **`v`**      | The value being tested. |
-  | **`signed`** | Boolean indicating whether the number is signed (the default) or unsigned. |
-
-## Filler Instructions
-
-- **Filler(index, [bytecount])**  
-  *Creates a filler hex string using **`?`** character.*
-
-  | Argument        | Description |
-  | --------        | ----------- |
-  | **`index`**     | The index of the filler required. This value gets suffixed to the sequence of `'?'` characters. |
-  | **`bytecount`** | No of bytes required in the filler. The default as well as maximum value is 4. |
-
-  ***Returns:** the generated filler string.*  
-  <br>
-
-- **SwapFiller(str, index, data, [count], [bytecount])**
-  *Replaces occurences of a filler hex string with specified data in a source hex string and returns the result.**
-
-  | Argument    | Description |
-  | --------    | ----------- |
-  | **`str`**   | The source string to be modified. |
-  | **`index`** | The index of the filler to be replaced. |
-  | **`data`**  | Either a single replacement value or an array of replacement values. Values can be number or hex string.<br>If **`data`** is an array then each value gets substituted at the `nth` match<br> i.e. `1st` value replaces the `1st` occurrence of the filler and so forth. |
-  | **`count`** | No of occurences to replace. If it is omitted or negative, all occurences are replaced.<br> If **`data`** is an array then the replacement stops once we have pulled out all the elements. |
-  | **`bytecount`** | No of bytes required in the filler. The default as well as maximum value is 4. |
-
-  ***Returns:** the resulting hex string.*  
-  <br>
-
-- **SwapFillers(str, map, [count], [bytecount])**
-  *Performs SwapFiller using multiple (filler, data) pairs in a source hex string and returns the result.<br> The pairs are provided in a map.*
-
-  | Argument    | Description |
-  | --------    | ----------- |
-  | **`str`**   | The source string to be modified. |
-  | **`map`**   | A Mapping of Key (**Filler `index`**) to Value (**Replacement `data`**). Same rules apply for the **`data`** as mentioned for **`SwapFiller`**. |
-  | **`count`** | No of occurences to replace. If it is omitted or negative, all occurences are replaced.<br> If **`data`** is an array then the replacement stops once we have pulled out all the elements. |
-  | **`bytecount`** | No of bytes required in the filler. The default as well as maximum value is 4. |
-
-  ***Returns:** the resulting hex string.*  
-  <br>
-
-## Converters
-
-- **Wrap(v)**  
-  *Wraps a value in an array unless it's already one and returns the result.*
-
-## Calculators
-
-- **BitWidth(v)**  
-  *Calculates the bit width of a value which can be a number, hex string, or a [Register] object.*  
-  <br>
-
-- **Distance(target, source)**  
-  *Calculates the distance from source address to the target address. If either of them isn't a number then **`target`** itself gets returned.
-
-### Extractors
-
-- **CaseAddr(num, movzxAddr, retnType, jmpDpAddr)**  
-  *Extracts the switch jump address for the specified switch case.*
-
-  | Argument        | Description |
-  | --------        | ----------- |
-  | **`num`**       | Either the case number if **`movzxAddr`** is provided or the index in the table otherwise. |
-  | **`movzxAddr`** | Address of the MOVZX statement. Can be omitted by specifying a negative value, if **jmpDpAddr`** is provided. |
-  | **`jmpDpAddr`** | Address of the JMP DWORD PTR statement. Can be omitted, if **movzxAddr** is provided.<br> In this scenario, **`jmpDpAddr`** is assumed to be the address of the instruction after **`movzxAddr`**. |
-  | **`retnType`**  | [AddrType] of the returned address. If omitted, the [PHYSICAL] address is returned. |
-
-  ***Returns:** The calculated address or -1 in case of failure.*
-
-### Utilities
-
-- **ParseData(data, scaled)**  
-  *Used by [ModRM](ModRM) & [SIBase](SIBase) classes to parse the data provided into their 3 parts. Not much of use elsewhere.*  
-  <br>
-
-- **FindInstr(testFn, from, [to])**  
-  *Search for a particular instruction using a testing function within an address range.  
-
-  | Argument     | Description |
-  | --------     | ----------- |
-  | **`testFn`** | The function to use for testing. should accept an [Instr] object as argument and return true if it matches the expectation. |
-  | **`from`**   | The starting address from where the search should start. |
-  | **`to`**     | The ending address for the search. If omitted or negative, search proceeds till the end of **`CODE`** section. |
-
-  ***Returns:** The [Instr] object that satisfied the test or `false` if none satisfied. Invalid arguments can also result in false.*  
-  <br>
-
-- **Cancel(arg, [defVal])**  
-  *Throws a cancellation warning message.*
-
-  | Argument  | Description |
-  | --------  | ----------- |
-  | **`arg`** | Either a text message or some entity/variable name whose value got reverted |
-  | **`defVal`** | The default value of the entity/variable. If specified then a `<name> reverted to <value>` warning message is thrown. |
 
 ### Syntax Identifiers 
 
