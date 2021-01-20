@@ -83,7 +83,7 @@ The type to which each function belongs is shown within **`< >`**
   <br>
 
 - **\<string\>.le2be()**  
-  *Converts the little endian hex string to it's Big Endian form and returns the result.*
+  *Converts the little endian hex string to its Big Endian form and returns the result.*
 
 ## Transformers
 
@@ -98,7 +98,7 @@ The type to which each function belongs is shown within **`< >`**
   | --------     | ----------- |
   | **`index`**  | The position in the string where we need to do the replacement. |
   | **`str`**    | The replacement string. |
-  | **`len`**    | The number characters to replace. The default is -1.<br> If it is negative, then the length of **`str`** is used instead. |
+  | **`len`**    | The number of characters to replace. The default is -1.<br> If it is negative, then the length of **`str`** is used instead. |
   
   ***Returns:** the modified string.*  
   <br>
@@ -119,7 +119,7 @@ The type to which each function belongs is shown within **`< >`**
   
   | Argument        | Description |
   | --------        | ----------- |
-  | **`data`**      | The data to be appended which can be either a number, a hex string or an object which is convertible to hex string. |
+  | **`data`**      | The data to be appended, which can be either a number, a hex string, or an object which returns a hex string using its `toString` function. |
   | **`bytecount`** | No of bytes to consider for conversion in case **`data`** is a number. |
   | **`bigEndian`** | Boolean to indicate a number **`data`** should be converted to Big Endian or not. |
   
