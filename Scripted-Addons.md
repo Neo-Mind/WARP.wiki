@@ -17,7 +17,7 @@ The type to which each function belongs is shown within **`< >`**
   *Checks whether the array is empty.*  
   <br>
 
-- **\<array\>.isRegPtr()** 
+- **\<array\>.isRegPtr()**  
   *Checks if the array is of the form `[Reg]` , where **Reg** is a [Register] object.*  
   <br>
 
@@ -25,27 +25,27 @@ The type to which each function belongs is shown within **`< >`**
   *Checks if the array is of the form `[displacement]` . The displacement can be number or hex string.*  
   <br>
 
-- **\<string\>.isEmpty()**
+- **\<string\>.isEmpty()**  
   *Checks whether the string is empty.*  
   <br>
 
-- **\<string\>.isHex()**
+- **\<string\>.isHex()**  
   *Checks if the string only has valid characters for hex (including the wild card characters).*
 
 ## Converters
 
-- **\<number\>.toBits([count])**
+- **\<number\>.toBits([count])**  
   *Converts the integer to a bit string and returns the result.*
 
   | Argument    | Description |
   | --------    | ----------- |
   | **`count`** | No of bits required in the string. The default and maximum value is 32. |
 
-  ***Returns:** the generated bit string  
+  ***Returns:** the generated bit string*  
   <br>
 
 - **\<number\>.toHex(bytecount, [bigEndian])**<br>
-  **\<number\>.toHex([bigEndian])**
+  **\<number\>.toHex([bigEndian])**  
   *Converts the integer to a hex string and returns the result.*
 
   | Argument        | Description |
@@ -53,7 +53,7 @@ The type to which each function belongs is shown within **`< >`**
   | **`bytecount`** | No of bytes required in the string. The default and maximum value is 4. |
   | **`bigEndian`** | Boolean indicating whether the result should be in Big Endian Form (bytes don't get reversed and spaces are removed).<br>The default is Little Endian Form. |
 
-  ***Returns:** the generated hex string  
+  ***Returns:** the generated hex string*  
   <br>
 
 - **\<number\>.toIEEE([bigEndian])**  
@@ -100,10 +100,10 @@ The type to which each function belongs is shown within **`< >`**
   | **`str`**    | The replacement string. |
   | **`len`**    | The number characters to replace. The default is -1.<br> If it is negative, then the length of **`str`** is used instead. |
   
-  ***Returns: the modified string.*  
+  ***Returns:** the modified string.*  
   <br>
 
-- **\<string\>.insertAt(index, str)**
+- **\<string\>.insertAt(index, str)**  
   *Inserts another string at a specific position.*
   
   | Argument     | Description |
@@ -111,10 +111,10 @@ The type to which each function belongs is shown within **`< >`**
   | **`index`**  | The position in the string where we need to do the insertion. |
   | **`str`**    | The string to be inserted. |
   
-  ***Returns: the modified string.*  
+  ***Returns:** the modified string.*  
   <br>
 
-- **\<string\>.appendAsHex(data, [bytecount], [bigEndian])**
+- **\<string\>.appendAsHex(data, [bytecount], [bigEndian])**  
   *Appends data as a hex string.*
   
   | Argument        | Description |
@@ -123,12 +123,15 @@ The type to which each function belongs is shown within **`< >`**
   | **`bytecount`** | No of bytes to consider for conversion in case **`data`** is a number. |
   | **`bigEndian`** | Boolean to indicate a number **`data`** should be converted to Big Endian or not. |
   
-  ***Returns: the modified string.*
+  ***Returns:** the modified string.*
 
 ## Calculators
 
 - **\<string\>.byteCount()**  
   *Calculates the hex string's byte count and return it. If not a valid hex string then -1 is returned.*
+
+- **\<array\>.byteCount()**  
+  *Calculates the total byte count of all the hex strings inside the array. If no valid hex string is found inside then -1 is returned.*
 
 ## Utilities
 
