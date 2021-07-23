@@ -9,6 +9,8 @@ This Guide helps you familiarize yourself with the 3 tools being provided in thi
 - [Using Console](#using-console)
 - [Using Test Bench](#using-test-bench)
 
+<br>
+
 ## Initial Steps
 
 1. Clone the Repository
@@ -17,61 +19,86 @@ This Guide helps you familiarize yourself with the 3 tools being provided in thi
    ```
    For e.g. you can use the **'rock-win32'** branch for use in Windows Environment containing Scripts for RO client.
 
-2. Go to the OS-specific directory inside the cloned repo `For e.g. 'win32'`
+2. Go to the OS-specific directory inside the cloned repo. For e.g. it will be `win32` for Windows.
 
 3. Launch the tool you want and you are ready.
 
+<br>
+
 ## Using Main GUI
 
-For Windows, it is available as **WARP.exe** under the **'win32'** folder.
+For Windows, it is available as **WARP.exe** inside the `win32` folder.
 
-<img src = "../raw/base/Images/Wiki/Main.png">
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/Main/Interface.png"><br>
 
 A typical workflow with the Main GUI is as follows:
 
-1. Load the **``Source``** app.
+1. Load the **`Source`** app.
+
 2. Select the Patches you want.
-3. Some of the Patches ask for specific inputs from you so provide them as well.
-4. Once you are ready click **``Apply Patches``** to create the **``Target``**.
+
+3. Some of the Patches ask for specific [inputs from you](Input-Dialog), so provide them as well.
+
+4. Once you are ready click **`Apply Patches`** to create the **`Target`**.
+
+<br>
 
 In case you are interested in Extensions instead:
 
-1. Open the Extensions drawer either by clicking the top right button or swiping left from the right edge.
-2. Click **``Load Extensions``** if your extension is not present. The drawer would need to be opened again in this case.
-3. Load the **``Source``** app if you need something from it, which is usually the case.
+1. Open the Extensions drawer either by clicking ![extns](https://raw.githubusercontent.com/Neo-Mind/WARP/base/Images/extns_a.png) OR swiping left from the right edge.
+
+2. Click **`Load Extensions`** if your extension is not present. The drawer would need to be opened again in this case.
+
+3. Load the **`Source`** app if you need something from it, which is usually the case.
+
 4. Click the Extension you want and it will run.
-5. Similar to Patches, sometimes Extensions also expect specific inputs from the user so you need to provide those.
-6. Once completed either a message pops up or it can open a generated file instead.
+
+5. Similar to **Patches**, sometimes Extensions also expect specific [inputs from the user](Input-Dialog), so you need to provide those.
+
+6. Once completed either a message pops up OR it can open a generated file instead.
 
 Refer [Main GUI](Main-GUI) for further details about the interface.
+
+<br>
 
 ## Using Console
 
 Console is essentially a minimalist version of Main GUI and can solely be used for patching (as of now).<br>
-You need a [Session File](Session-File) ready with you. For Windows, the tool is available as **WARP_console.exe** under the **'win32'** folder.<br>
+You need a [Session File](Session-File) ready with you. 
 
-It is invoked as :
+For Windows, the tool is available as **WARP_console.exe** inside the `win32` folder. It is invoked as :
 ```text
 <path to WARP repo>/win32/WARP_console.exe -using <session path> [-from <source path>] [-to <target path>] [-language <language name>]
 ```
+<br>
 
 Refer [Console](Console) for further details.
 
+<br>
+
 ## Using Test Bench
 
-For Windows, it is available as **WARP_bench.exe** under the **'win32'** folder.
+For Windows, it is available as **WARP_bench.exe** inside the `win32` folder.
 
-<img src="../raw/base/Images/Wiki/TestBench_Patches.png">
+<img src="https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/TestBench/Interface.png">
 
 A typical workflow with the Test Bench is as follows:
 
-- In the **Patches** tab, Click **``Get Patches``** and select those which you wish to test.
-- In the **Extensions** tab, Click **``Get Extensions``** and select those which you wish to test.
-- In the **Testers** tab, Specify **``Test Dir``** containing the test applications.
-- Click **``Get Exes``** and select the applications you wish to use for testing.
-- Finally, click **``Run Test``** or press ***Ctrl+T*** to perform the tests.
+- In the **Patches** tab, Click **`Get Patches`** and select those which you wish to test.
+
+- In the **Extensions** tab, Click **`Get Extensions`** and select those which you wish to test.
+
+- In the **Testers** tab, Specify **`Test Dir`** containing the test applications.
+
+- Click **`Get Exes`** and select the applications you wish to use for testing.
+
+- Finally, click **``Run Test``** or press ***Ctrl+T*** to perform the tests.  
+ If you need to interrupt the run press ***Ctrl+Q***.
+
 - The UI will automatically switch to the **Results** tab and you can view the **Output** section to see the test results.
 
-In case you wish to perform any script evaluations you can do so in the **Script Editor** section underneath **Output**. It's results also get sent to the **Output** section.
+In case you wish to perform any script evaluations you can do so in the **`Script Editor`** section underneath **`Output`**.
+
+It's results also get sent to the **`Output`** section.
 
 Refer [Test Bench](Test-Bench) for further details.

@@ -1,133 +1,296 @@
 # Main GUI
 
-For Windows, it is available as **WARP.exe** under the **'win32'** folder.
-<img src = "../raw/base/Images/Wiki/Main.png">
+As the name suggests, this is the primary tool that you would be using in this package.
 
-The interface contains the following parts:
+It is used for either applying modifications in the form of patches to apps OR running some extensions utilizing information from the apps.
 
-## Header
+On Windows, the tool is available as **WARP.exe** inside the **win32** folder.
 
-- **Loaded Date**<br>
-  Shows the build date for the currently loaded application. If nothing is loaded then ***None*** is displayed
+On Linux (Debian-based), the tool is available as **WARP** inside the **deb32** OR **deb64** folder (depending on which OS & branch you have).
 
-- **Selected Patches**<br>
-  Shows the count of currently selected patches.
+The timestamp on the title reflects the latest update (i.e. last commit time).
+>***If you remove or mess up the .git folder the timestamp might not appear***
+
+
+## Table of Contents
+
+- [Input/Output](#inputoutput)
+- [Patch list](#patch-list)
+	- [Quick Actions](#quick-actions)
+- [Header](#header)
+	- [Action drawer](#action-drawer)
+	- [Extension drawer](#extension-drawer)
+- [Footer](#footer)
+	- [Settings dialog]
+	- [About dialog]
+- [Script Window]
+
+<br>
 
 ## Input/Output
 
-- **Source**<br>
+This section of the interface is used for entering the exe files.
+
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/Main/Interface.png">
+
+- **Source**
+
   Enter the application which needs to be loaded & queried. You can use the folder button to browse and select an existing file.
 
-- **Target**<br>
-  Enter the file name to use for the revamped source. WARP tries to use the source name suffixed with **_patched** by default. You can use the same path as the source if you want, **but at your own risk**. You can use the folder button to browse and select a new file name.
+- **Target**
 
-## Filter/Sort
+  Enter the file name to use for the revamped source. WARP tries to use the source name suffixed with **_patched** by default.
 
-- **Filter Expression**<br>
-  You can put a Regular expression here for filtering the list of patches below to a smaller set. The expression is Case Insensitive.
+  You can use the same path as the source if you want, **but at your own risk**. You can use the folder button to browse and select a new file name.
 
-- **Sort by**<br>
-  You can sort the list of patches in ascending/descending order by the specified category.
+<br>
 
-## Patch List
+## Patch list
 
-Once the application is loaded, this list gets populated with all defined patches that are valid for the loaded app.<br>
-Patches are defined in **'Patches.yml'** file . See [Patch & Extension Guide] for more details.
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/Main/PatchList.gif"><br>
 
-## Quick Actions
+Once the **Source** exe has been loaded, the patch list gets filled with all defined patches valid for the loaded app.
 
-- **``Load Source``**<br>
-  Loads the application specified as Source & populates the Patch List. Also loads the scripts if not done already.
+Patches are defined in **'Patches.yml'** file . See [Patch Guide](Writing-Patches) for more details.
 
-- **``Select Recommended``**<br>
-  Select Patches marked as **'Recommended'**.
+Apart from the **Selection actions** mentioned below, you can also use the [Filter & Sort field](Find-Filter-Sort) to help with the patch selection process.
 
-- **``Select Previous``**<br>
-  Select Patches used in a previous session (available in **'LastSession.yml'**).
+<br>
 
-- **``Apply Patches``**<br>
-  Apply all selected patches on the loaded app and save the output to 'Target' path.
+### <u>Quick Actions</u>
 
-- **``Load Scripts``**<br>
+Associated with the Patch List are a bunch of **'Quick Action'** buttons.
+
+- **`Load Source`**
+
+  Loads the application specified as **Source** into the [Exe](Exe-Object) & populates the **Patch List**. Also loads the scripts (if not done already) prior to loading the **Source**.
+
+  Once the app is loaded, all the scripts from **'Init'** folder gets executed again. This is done before the **Patch List** is populated.
+
+- **`Select Recommended`**
+
+  Select Patches marked as **'Recommended'**. Other patches are unaffected.
+
+- **`Select Previous`**
+
+  Select Patches used in a previous session (available in **'LastSession.yml'**). All others gets deselected.
+
+- **`Apply Patches`**
+
+  Apply all selected patches on the loaded app and save the output to **Target** path.
+
+- **`Load Scripts`**
+
   Load all changed/modified QJS scripts (since last time they were loaded) provided under **'Scripts'** folder hierarchy (except for **'Init'**).
+
+<br>
+
+## Header
+
+While the above 2 sections is the most used parts of the tool the header and footer are equally important.
+
+The header consists of 2 buttons for the 2 drawers respectively on left and right edges as well as the value displays mentioned below:
+
+<br>
+
+- **Loaded Date & Version**
+
+  Displays the build date and linker version of the loaded exe. This is also available in [Script-Window's header](Script-Window#header) as well.
+  
+  By default the version is not visible. 
+  To make it visible, you need to turn ON the [Show loaded version setting](#settings-dialog).
+  
+  <img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/Main/Version_Display.png"><br>  
+
+- **Selected Patches**
+
+  Displays the number of patches currently selected.
+
+<br>
+
+### <u>Action drawer</u>
+
+The **Action drawer** is housed on the left side of the tool. 
+To open it you can either:
+
+- Click the ![actns](https://raw.githubusercontent.com/Neo-Mind/WARP/base/Images/actns_a.png) button OR
+
+- Swipe rightwards from the left edge.
+
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/Main/Actn_Drawer.gif"><br>
+
+The available actions are 
+
+- **Scripts**
+
+	- **`Load from 'Patches'`**
+	
+	  Load all QJS files provided in the **'Scripts/Patches'** folder.
+
+	- **`Load from 'Extensions'`**
+	
+	  Load all QJS files provided in the **'Scripts/Extensions'** folder.
+
+	- **`Load from 'Support'`**
+	
+	  Load all QJS files provided in the **'Scripts/Support'** folder.
+
+	- **`Load All Scripts`**
+
+	  Load all QJS files provided in the aforementioned 3 folders.
+
+	- **`Show Script Window`**
+	
+	  Display the window which allows you to run QJS code interactively. See more at [Script Window].
+
+- **Refresh**
+
+	- **`Refresh Languages`**
+
+	  Refresh the list of languages provided via YAML files in the **'Languages'** folder.
+
+	- **`Refresh Styles`**
+
+	  Refresh the list of styles provided via YAML files in the **'Styles'** folder.
+
+	- **`Load Extensions`**
+
+	  Refresh the list of extensions defined in **'Extensions.yml'** file . See [Extension Guide](Writing-Extns) for more details.  
+	 
+- **Session**
+
+	- **`Load Session file`**
+
+	  Load a previously saved session YAML file. See [Session File] for more details.
+
+	- **`Save Session file`**
+
+	  Save the current session to a YAML file. See [Session File] for more details.
+
+<br>
+
+### <u>Extension drawer</u>
+
+The **Extension drawer** is housed on the right side of the tool. 
+To open it you can either:
+
+- Click the ![extns](https://raw.githubusercontent.com/Neo-Mind/WARP/base/Images/extns_a.png) button OR
+
+- Swipe leftwards from the right edge.
+
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/Main/Extn_Drawer.gif"><br>
+
+In addition to **`Load Extensions`** (which is the same as in [Action Drawer](#action-drawer)), there are 2 inbuilt extensions available in the drawer.
+
+- **`Convert Profile to Session`**
+
+  This is used for converting a NEMO profile (.log & .db) into an equivalent [Session File] for use with **WARP**.
+
+- **`Generate Security file`**
+
+  This is used for generating a **`.secure.txt`** file (containing all the MD5, SHA & CRC checksums) corresponding to the file you provide.
+  There is no restriction on the input file for this extension.
+  
+When you click **`Load Extensions`** all the new extensions get added under the **`From Scripts`** category
+
+
+<br>
 
 ## Footer
 
-- **``Style``**<br>
-  Set the style i.e. Colors & Fonts (specified via YAML file) for the tools. A Default style is provided in-built as well as the style file for Dark Mode.<br>
-  See [Writing Style Files](Style-File) for more details. Any changes are common to both GUIs and gets saved in **'Settings.yml'**.
+The footer is composed of 2 selectors and 5 buttons as explained below:
+Going from left to right, we have.
 
-- **``Discord button``**<br>
-  Opens the invite link for the WARP discord server.
+- **`Style selector`**
 
-- **``Github button``**<br>
+  Sets the style i.e. Colors & Font (specified via YAML file) for the tool.
+
+  An inbuilt light style is available as default and a style file for Dark Mode has been provided as well.
+
+  See [Style file](Style-File) for more details. Any changes are common to both GUIs and gets saved in **'Settings.yml'**.
+
+- **`Ko-fi button`**
+
+  In case you are interested in supporting the project click this and it will open my Ko-fi page :)
+  
+- **`Discord button`**
+
+  Opens the invite link for WARP's discord server.
+
+- **`Github button`**
+
   Opens the Github page for WARP.
 
-- **``Info button``**<br>
-  Opens an about dialog with some info about the tool.
+- **`Settings button`**
 
-- **``Language``**<br>
-  Set the language (specified via YAML file) for the tools. English is provided in-built as a Default.<br>
-  See [Language File](Language-File) for more details. Any changes are common to both GUIs and gets saved in **'Settings.yml'**.
+  Opens the [Settings dialog] for the tool.
+  
+- **`Info button`**
 
-## Drawers
+  Opens an [About dialog] with some info about the tool.
 
-In addition to the above, there are two side drawers provided which you can open either by swiping or using the buttons at the top.
+- **`Language selector`**
 
-On the left, you have the Actions ![actns](../raw/base/Images/actns_a.png) Drawer.
+  Sets the language (specified via YAML file) for the tool. English is provided in-built as a default.<br>
 
-<img src = "../raw/base/Images/Wiki/Actn_Drawer.png">
+  See [Language file](Language-File) for more details. Any changes are common to both GUIs and gets saved in **'Settings.yml'**.
 
-- Scripts
+<br>
 
-	- **``Load from 'Patches'``**<br>
-	  Load all QJS files provided in the **'Scripts/Patches'** folder.
+### Settings dialog
 
-	- **``Load from 'Extensions'``**<br>
-	  Load all QJS files provided in the **'Scripts/Extensions'** folder.
+There are 5 options and 1 action available in the settings dialog as explained below.
 
-	- **``Load from 'Support'``**<br>
-	  Load all QJS files provided in the **'Scripts/Support'** folder.
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/Main/Settings.png"><br>
 
-	- **``Load All Scripts``**<br>
-	  Load all QJS files provided in the aforementioned 3 folders.
+- Options
 
-	- **``Show Script Window``**<br>
-	  Display the window which allows you to run QJS code interactively. See more at [Script Window].
+	- **`Show loaded version`**
 
-- Refresh
+	  If ON, makes the build/linker version of the loaded application also visible.
+	  
+	- **`Enable EPI`**
 
-	- **``Refresh Languages``**<br>
-	  Refresh the list of languages provided via YAML files in the **'Languages'** folder.
+	  EPI are extra files that help the tool with keeping track of patches in an exe, allowing removal or modification of existing patches and even restoring the patched app to original state.
 
-	- **``Refresh Styles``**<br>
-	  Refresh the list of styles provided via YAML files in the **'Styles'** folder.
+	  EPI files will be loaded with the **Source** as well as generated along with the **Target** only if this option has been turned ON.
+	  
+	- **`Generate <target>.secure.txt`**
+	
+	  If ON, then the tool will generate a **`.secure.txt`** file for the **Target** app which has all the checksums.
+	  
+	- **`Generate target's session`**
 
-	- **``Load Extensions``**<br>
-	  Load/reload the list of Extensions from **'Extensions.yml'** file. All of them will get added to the right-side drawer.
+	  If ON, then the tool will generate a [Session File] containing the set of patches applied and the user inputs used.
 
-- Session
+	  You will be able to use this session in future to reapply the same patches to the same or perhaps a different exe.
+	  
+	- **`Keep session inputs`**
 
-	- **``Load Session file``**<br>
-	  Load a previously saved session YAML file. See [Session File] for more details.
+	  If ON, then the user inputs specified in a [Session File] will be kept as-is without asking the user whether they want to change the values.
 
-	- **``Save Session file``**<br>
-	  Save the current session to a YAML file. See [Session File] for more details.
+- Actions
 
-On the right, you have the Extensions ![extns](../raw/base/Images/extns_a.png) Drawer.
+	- **`Save Resolutions`**
+	  Saves the current resolution of both **Main GUI** and [Script Window] as default respectively.
 
-<img src = "../raw/base/Images/Wiki/Extn_Drawer.png">
+### <u>About dialog</u>
 
-- Extensions
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/Main/About.png"><br>
 
-	- **``Load Extensions``**<br>
-	  Identical to the one in the Actions drawer.
+<br>
 
-	- **``\<any extensions added\>``**<br>
-	  See [Patch & Extension Guide] for more details.
+[**Return to top**](#table-of-contents)
 
-The timestamp on the title reflects the latest update (i.e. last commit time). If you remove or mess up the .git folder the timestamp might not appear.
+<br>
 
-[Patch & Extension Guide]: Patch-Extn-Guide
+## Further reading
+
+- [Script Window]
+- [Test Bench](Test-Bench)
+- [Console](Console)
+
 [Session File]: Session-File
+[Settings dialog]: #settings-dialog
+[About dialog]: #about-dialog
 [Script Window]: Script-Window

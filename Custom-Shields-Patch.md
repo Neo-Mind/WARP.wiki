@@ -1,6 +1,10 @@
+## Initial Preparation
+
 ### Diffing
 
-The **Custom Shields Patch** allows the client to handle up to 127 new Shield appearances, and also, can assign Shield appearances to any ItemID, not limited to ID ranges as it is by default.
+The **Custom Shields Patch** allows the client to handle up to 127 Shield appearances instead of the default value of 5. 
+
+This can be done without worrying about any item id range limitations.
 
 When applying the patch, it will prompt you to select the new maximum ViewID for the table:
 
@@ -8,21 +12,29 @@ When applying the patch, it will prompt you to select the new maximum ViewID for
 
 ### Support Files
 
-Upon selecting the new desired limit, and applying all other Diffs in your Client, a couple of LUA, available in the input folder of the WARP software, will be required.
+The patch works with the help of 2 supporting lua files (available in the `Inputs` folder of the tool).
 
-* ShieldTable.lub
-* ShieldTable_F.lub
+- `ShieldTable.lub`
+- `ShieldTable_F.lub`
 
-Those files should be added to **Luafiles514\Lua Files\Datainfo**.
+While selecting the patch, the tool also offers to copy this file to your **Target** area's data folder.
 
-It is also necessary to edit ShieldTable_F.lub to set the new ViewID (appearances) limit on line 19 of the file. 
-It should be set as the same value of the input from the diffing process:
+This will only be done if the patch is **applied**.
 
-    Max_Shield = 127
+Anyways, in case you opt not to do this, then you need to copy the files on your own. Please take note of these 2 points, while copying :
 
-Shields Sprites must be added in the correct folders, under **sprite\¹æÆÐ\**
+- The files need to be added in your `data/Luafiles514\Lua Files\Datainfo` folder (case doesn't matter).
 
-Having all files in place, it's time to edit the other LUA: ShieldTable.lub
+- Once you copy the files, you need to go inside the `ShieldTable_F.lub` file and change the `Max_Shield = 10` to the value you have set.
+
+  For e.g.`Max_Shield = 99` in case you chose `99` in the patch.
+
+### Sprites
+The shield sprites should be added inside `data\sprite\¹æÆÐ` folder.
+
+## Customizations
+Having all files in place, it's time to edit `ShieldTable.lub`.
+
 In this file, there are 4 tables to be edited if you're adding a new Shield.
 
 For this guide, MYSHIELD will be used as an example.
@@ -55,10 +67,14 @@ In this demonstration, the Shield Type (ST) MYSHIELD is set to look for SPR/ACTs
 
 Lastly, it's time to assign a Shield Type (ST) to the Shield Item (SI) to be added.
 
-    [Shield_IDs.SI_MYSHIELD]	=	Shield_IDs.ST_MYSHIELD,
+    [Shield_IDs.SI_MYSHIELD] = Shield_IDs.ST_MYSHIELD,
 
 So, when the Client asks for the appearance assigned to the SI 51001, it will render the ST 7.
 
 ### ItemInfo and ItemDB
 
-To finish the implementation of the Shield appearance, the Shield Type ID needs to be added in the **Class** field in your ItemInfo and to the **View** field in your item_db, in this example, ST is 7.
+To finish the implementation of the Shield appearance, the Shield Type ID (in this example, it is 7) needs to be added in 2 places :
+
+- The **`Class`** field in your **ItemInfo** (mostly for completeness).
+
+- The **`View`** field in your **item_db**.

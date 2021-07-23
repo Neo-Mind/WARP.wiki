@@ -1,142 +1,246 @@
 # TextFile
 
-**TextFile** class is used for accessing & modifying an existing text file or creating a new one in the file system from QJS scripts.
+**TextFile** class is used for accessing & modifying an existing text file OR creating a new one in the file system from **QJS** scripts.
 
 ## Table of Contents
 
 - [Constructor](#constructor)
 - [Properties](#properties)
 - [Functions](#functions)
-	- [Open & Close](#open--close)
-	- [Position related](#position-related)
-	- [Readers](#readers)
-	- [Writers](#writers)
-	- [Codec settings](#codec-settings)
+	- [Open](#open)
+	- [OpenAs](#openas)
+	- [Close](#close)
+	- [AtEnd](#atend)
+	- [Seek](#seek)
+	- [Read](#read)
+	- [ReadLine](#readline)
+	- [Write](#write)
+	- [WriteLine](#writeline)
+	- [SetEncoding](#setencoding)
 
+<br>
+	
 ## Constructor
 
-Its constructor takes 3 forms.
+A **TextFile** instance can be constructed using 1 of 3 syntaxes as shown below.
 
-- **new TextFile([enc])**  
-  *Creates the object with specified [Encoding].*
+*Syntax:*
+```javascript
+new TextFile([enc])
+new TextFile(path, [mode])
+new TextFile(path, enc, [mode])
+```
 
-  | Argument   | Description |
-  | --------   | ----------- |
-  | **`enc`**  | [Encoding] to use for the file. The default is **`UTF-8`** |
-
-  <br>
-
-- **new TextFile(path, [mode])**  
-  *Creates the object and opens a file with specified mode*
-
-  | Argument   | Description |
-  | --------   | ----------- |
-  | **`path`** | The file to be opened. Any relative paths will be relative to the **WARP** folder. |
-  | **`mode`** | The mode in which file should be opened. Valid values are:<br> `r` = read only<br> `w` = write only<br> `rw` = read/write<br> `a` = append |
-
-  <br>
-
-- **new TextFile(path, enc, [mode])**  
-  *Combination of the above 2 forms.*  
-  <br>
+| Argument   | Description |
+| --------   | ----------- |
+| **`path`** | The file to be opened.<br> Any relative paths will be relative to the **WARP** folder. |
+| **`enc`**  | The [Encoding] to use for the file.<br> If not provided **`UTF-8`** is used. |
+| **`mode`** | Optional mode in which the file should be opened.<br> Valid values are:<br>    `r` = read only<br>    `w` = write only<br>    `rw` = read/write<br>    `a` = append<br><br> `r` is the default mode. |
 
 Once the object is created, the following properties & functions become available.
 
+<br>
+
 ## Properties
 
-| Property name | Description                                             |
-| :------------ | :------------------------------------------------------ |
-| **Path**      | The opened file's path                                  |
-| **Size**      | Size of currently open file                             |
-| **Pos**       | Current file position offset                            |
-| **Valid**     | Boolean indicating there is a valid file currently open |
+| Property name     | Description                                             |
+| :---------------- | :------------------------------------------------------ |
+| **`<obj>.Path`**  | The opened file's path                                  |
+| **`<obj>.Size`**  | Size of currently open file                             |
+| **`<obj>.Pos`**   | Current file position offset                            |
+| **`<obj>.Valid`** | Boolean indicating there is a valid file currently open |
+
+<br>
 
 ## Functions
 
-### Open & Close
+### <u>Open</u>
 
-- **\<obj\>.Open(path, enc, mode)**  
-  *Opens a file with specified [Encoding] & mode. If any file is already open using this object, it is automatically closed first.*
+Used for opening a file with an existing **TextFile** instance .
 
-  | Argument   | Description |
-  | --------   | ----------- |
-  | **`path`** | The file to be opened. Any relative paths will be relative to the **WARP** folder. |
-  | **`enc`**  | [Encoding] to use for the file. The default is **`UTF-8`** |  
-  | **`mode`** | The mode in which file should be opened. Valid values are:<br> `r` = read only<br> `w` = write only<br> `rw` = read/write<br> `a` = append |
+If the instance already has a file opened, it will be closed automatically.
 
-  ***Returns:** `true` if successfully opened.*  
-  <br>
+*Syntax:*
+```javascript
+<obj>.Open(path, mode)
+```
 
-- **\<obj\>.Open(path, mode)**  
-  *Same as above, but [Encoding] will be always **`UTF-8`**.*  
-  <br>
+| Argument   | Description |
+| --------   | ----------- |
+| **`path`** | The file to be opened.<br> Any relative paths will be relative to the **WARP** folder. |
+| **`mode`** | Optional mode in which the file should be opened.<br> Valid values are:<br>    `r` = read only<br>    `w` = write only<br>    `rw` = read/write<br>    `a` = append<br><br> `r` is the default mode. |
 
-- **\<obj\>.Close()**  
-  *Closes currently open file if any.*
+<br>
 
-### Position related
+>***Returns:** `true` if successfully opened else `false`*
 
-- **\<obj\>.AtEnd()**  
-  *Check whether End of File has reached.*
+<br>
 
-  ***Returns:** `true` if **\<obj\>.Pos** is at the end.*  
-  <br>
+### <u>OpenAs</u>
 
-- **\<obj\>.Seek(pos)**  
-  *Change the file position to specified value.*
+Same as [Open](#open) but with the option to specify the [Encoding].
 
-  | Argument   | Description |
-  | --------   | ----------- |
-  | **`pos`**  | The new position requested. Only works if the value is within the file limits. |
+*Syntax:*
+```javascript
+<obj>.OpenAs(path, enc, mode)
+```
+| Argument   | Description |
+| --------   | ----------- |
+| **`path`** | The file to be opened.<br> Any relative paths will be relative to the **WARP** folder. |
+| **`enc`**  | The [Encoding] to use for the file. If not provided **`UTF-8`** is used. |
+| **`mode`** | Optional mode in which the file should be opened.<br> Valid values are:<br>    `r` = read only<br>    `w` = write only<br>    `rw` = read/write<br>    `a` = append<br><br> `r` is the default mode. |
 
-  ***Returns:** `true` if successful.*
+<br>
 
-### Readers
+>***Returns:** `true` if successfully opened else `false`*
 
-- **\<obj\>.Read([size], [from])**  
-  *Reads a specific number of characters from the file*
+<br>
 
-  | Argument   | Description |
-  | --------   | ----------- |
-  | **`size`** | No of characters to be read. The default value is -1.<br> If **`size`** is negative all the remaining characters are read until **NULL termination** |
-  | **`from`** | Address from where the characters need to be read. The default value is -1.<br> If the **`from`** address is negative, then the characters are read from **\<obj\>.Pos**, which is then incremented. |
+### <u>Close</u>
 
-  ***Returns:** the retrieved text string if successful otherwise an empty string.*  
-  <br>
+Closes the currently open file (if any)
 
-- **\<obj\>.ReadLine([from])**  
-  *Reads a line of text from the file*
+*Syntax:*
+```javascript
+<obj>.Close()
+```
+<br>
 
-  | Argument   | Description |
-  | --------   | ----------- |
-  | **`from`** | Address from where the line needs to be read. The default value is -1.<br> If the **`from`** address is negative, then the line is read from **\<obj\>.Pos**, which is then incremented. |
+### <u>AtEnd</u>
 
-  ***Returns:** the retrieved text string if successful otherwise an empty string.*  
+Checks whether the internal position has reached the End Of File.
 
-### Writers
+*Syntax:*
+```javascript
+<obj>.AtEnd()
+```
+>***Returns:** `true` if it is at EOF else `false`*
 
-- **\<obj\>.Write(text, [to])**  
-  *Writes a text string to the file*
+<br>
 
-  | Argument    | Description |
-  | --------    | ----------- |
-  | **`text`**  | The text string to be written. |
-  | **`to`**    | The address at which the string should be written. The default value is -1.<br> If the **`to`** address is negative, then the data is written at **\<obj\>.Pos**, which is then incremented. |
+### <u>Seek</u>
 
-  ***Returns:** `true` if successful else `false`.*  
-  <br>
+Changes the internal position to specified value (only if it is valid one).
 
-- **\<obj\>.WriteLine(text, [to])**  
-  *Same as above but adds a new line character after the **`text`***
+*Syntax:*
+```javascript
+<obj>.Seek(pos)
+```
 
-### Codec settings
+| Argument   | Description |
+| --------   | ----------- |
+| **`pos`**  | The new position requested.<br> Only works if the value is within the file limits. |
 
-- **\<obj\>.SetEncoding(enc)**  
-  *Unless explicitly changed, all files are treated as **`UTF-8`** encoded by default.  
-  If you need to switch the [Encoding] before or after opening a file, then you can use this function.*
+<br>
 
-  | Argument    | Description |
-  | --------    | ----------- |
-  | **`enc`**   | The new [Encoding] to use |
+>***Returns:** `true` if position set successfully else `false`*
 
+<br>
+
+### <u>Read</u>
+
+Reads a specific number of characters from the file.
+
+*Syntax:*
+```javascript
+<obj>.Read([size], [from])
+```
+
+| Argument   | Description |
+| --------   | ----------- |
+| **`size`** | No of characters to be read.<br> If omitted or negative, all the remaining characters are read until **NULL termination** |
+| **`from`** | Address from where the characters need to be read.<br> If omitted or negative, then the characters are read from [\<obj\>.Pos](#properties), which is then incremented. |
+
+<br>
+
+>***Returns:** the retrieved text string if successful otherwise an empty string.*
+
+<br>
+
+### <u>ReadLine</u>
+
+Reads a line of text from the file.
+
+*Syntax:*
+```javascript
+<obj>.ReadLine([from])
+```
+
+| Argument   | Description |
+| --------   | ----------- |
+| **`from`** | Address from where the characters need to be read.<br> If omitted or negative, then the characters are read from [\<obj\>.Pos], which is then incremented. |
+
+<br>
+
+>***Returns:** the retrieved text string if successful otherwise an empty string.*
+
+<br>
+
+### <u>Write</u>
+
+Writes a text string to the file.
+
+*Syntax:*
+```javascript
+<obj>.Write(text, [to])
+```
+
+| Argument    | Description |
+| --------    | ----------- |
+| **`text`**  | The text string to be written. |
+| **`to`**    | The address at which the string should be written.<br> If omitted or negative, then the data is written at [\<obj\>.Pos], which is then incremented. |
+
+<br>
+
+>***Returns:** `true` if successful else `false`.*  
+
+<br>
+
+### <u>WriteLine</u>
+
+Writes a text string as a new line to the file (i.e. a new line character is added at the end).
+
+*Syntax:*
+```javascript
+<obj>.WriteLine(text, [to])
+```
+
+| Argument    | Description |
+| --------    | ----------- |
+| **`text`**  | The text string to be written. |
+| **`to`**    | The address at which the string should be written.<br> If omitted or negative, then the data is written at [\<obj\>.Pos], which is then incremented. |
+
+>***Returns:** `true` if successful else `false`.*  
+
+<br>
+
+### <u>SetEncoding</u>
+
+Unless explicitly changed, all files are treated as **`UTF-8`** encoded by default.
+
+If you need to switch the [Encoding] before or after opening a file, then you can use this function.
+
+*Syntax:*
+```javascript
+<obj>.SetEncoding(enc)
+```
+
+| Argument    | Description |
+| --------    | ----------- |
+| **`enc`**   | The new [Encoding] to use |
+
+<br>
+
+[**Return to top**](#table-of-contents)
+
+<br>
+
+## Further reading
+
+- [BinFile](BinFile)
+- [Inbuilt API](Inbuilt-API)
+- [Scripted API](Scripted-API)
+- [Writing scripts](Script-Writing)
+
+[\<obj\>.Pos]: #properties
 [Encoding]: Inbuilt-API#encoding

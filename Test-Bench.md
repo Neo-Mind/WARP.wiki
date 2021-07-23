@@ -1,174 +1,378 @@
 # Test Bench
 
-The Test Bench serves as a helpful tool for batch testing of patches & extensions across several tester apps.<br>
-For Windows, it is available as **WARP_bench.exe** under the **'win32'** folder.<br>
-Since there is a lot of information needed, the interface is logically divided into 4 tabs.
-The first 3 are more or less similar and serve to select the inputs for running tests.
+The Test Bench serves as a helpful tool for batch testing of patches & extensions across several tester apps.
 
-## **Patches**
+If your intention is to use the tool to actually patch an application OR run an extension for extracting/generating something using an application, then please use [Main GUI] instead.
 
-This tab is mostly identical to [Main GUI](Main-GUI) apart from the additions in the **Quick Actions** list.<br>
+On Windows, the tool is available as **WARP_bench.exe** inside the **win32** folder.
 
-<img src = "../raw/base/Images/Wiki/TestBench_Patches.png">
+On Linux (Debian-based), the tool is available as **WARP_bench** inside the **deb32** OR **deb64** folder (depending on which OS & branch you have).
 
-- **``Run Test``**<br>
-  Runs the test using the selected Patches/Extensions and selected Tester apps. If no tester is selected the tab automatically switches to **'Testers'** tab.
+The timestamp on the title reflects the latest update (i.e. last commit time). 
+>***If you remove or mess up the .git folder the timestamp might not appear***
 
-- **``Get Patches``**<br>
-  Populates the list of patches defined in **'Patches.yml'**.
+## Table of Contents
 
-- **``Clear Selected``**<br>
+- [Tabs](#tabs)
+	- [Patches](#patches)
+	- [Extensions](#extensions)
+	- [Testers](#testers)
+	- [Results](#results)
+- [Header](#header)
+	- [Action drawer]
+- [Footer](#footer)
+	- [Settings dialog]
+	- [About dialog]
+- [Run Test]
+
+<br>
+
+## Tabs
+Unlike the [Main GUI], here we have upto 3 lists of items to cherry pick test inputs from and also a seperate section is needed for sending the test results.
+
+Therefore the interface has been logically divided into 4 tabs as shown.
+
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/TestBench/Tabs.gif">
+
+As you can see, there are 3 ways to switch between these tabs:
+
+1. Click on the respective tab title.
+
+2. Swipe left or right (works for adjacent tabs)
+
+3. Press `Ctrl+Tab` to move to next tab and `Ctrl+Shift+Tab` to go backwards.
+
+Just like [Main GUI], all the first 3 tabs contains a list from which we need to select items, and they all have a [Filter & Sort field](Find-Filter-Sort) to help with the selection process.
+
+Each tab contains a bunch of **'Quick Actions'** which are the most frequent tasks to be done in each tab.
+
+<br>
+
+### <u>Patches</u>
+
+As the name suggests this tab is concerned with loading and selection of patches to be tested.
+
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/TestBench/Patches.gif"><br>
+
+
+Quick Actions available:
+
+- **[Run Test]**
+
+- **`Get Patches`**
+
+  Populates the list of patches from the definitions in **'Patches.yml'**.
+
+- **`Clear Selected`**
+
   Clears current selection of patches.
 
-- **``Select Visible``**<br>
-  Select all visible patches (after filtering).
+- **`Select Visible`**
 
-- **``Select Recommended``**<br>
-  Select Patches marked as **'Recommended'**.
+  Select all visible patches. Use the filter input to hide unnecessary patches.
 
-- **``Load Scripts``**<br>
+- **`Select Recommended`**
+
+  Selects all patches marked as ***'Recommended'***.
+
+- **`Load Scripts`**
+
   Load all changed/modified QJS scripts (since last time they were loaded) provided under **'Scripts'** folder hierarchy (except for **'Init'**).
 
-Along with these **Quick Actions**, you can also see Filtering & Sorting options to help select specific Patches easily.
-These are present in **Extensions** & **Testers** tabs as well.<br>
-The **Filter Expression** is treated as a case insensitive regular expression.
+<br>
 
-## **Extensions**
+### <u>Extensions</u>
 
-<img src = "../raw/base/Images/Wiki/TestBench_Extensions.png">
+This tab is concerned with loading & selection of extensions to be tested.
 
-- **``Run Test``**<br>
-  Same as the one in **Patches** tab.
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/TestBench/Extensions.gif"><br>
 
-- **``Get Extensions``**<br>
-  Populates the list of extensions defined in **'Patches.yml'**.
+Quick Actions available:
 
-- **``Clear Selected``**<br>
+- **[Run Test]**
+
+- **`Get Extensions`**
+
+  Populates the list of extensions from the definitions in **'Extensions.yml'** file . See [Extension Guide](Writing-Extns) for more details. 
+
+- **`Clear Selected`**
+
   Clears current selection of extensions.
 
-- **``Select Visible``**<br>
-  Select all visible extensions (after filtering).
+- **`Select Visible`**
 
-- **``Load Scripts``**<br>
-  Same as the one in **Patches** tab.
+  Select all visible extensions. Use the filter input to hide unnecessary extensions.
 
-## **Testers**
+- **`Load Scripts`**
 
-<img src = "../raw/base/Images/Wiki/TestBench_Testers.png">
+  Load all changed/modified QJS scripts (since last time they were loaded) provided under **'Scripts'** folder hierarchy (except for **'Init'**).
 
-- **Test Dir**<br>
-  Specify the folder to pick the tester apps from.
+<br>
 
-- **``Run Test``**<br>
-  Same as the one in **Patches** tab.
+### <u>Testers</u>
 
-- **``Get Exes``**<br>
-  Populates the list with exe names from the **Test Dir**.
+This tabs contains the list of apps on which we will test the Patches/Extensions.
 
-- **``Clear Selected``**<br>
+As you can see we need to specify the **Test Dir** containing the apps to be tested first.
+
+If you have already **Run a Test** before, then the **Test Dir** would be saved and setup again automatically.
+
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/TestBench/Testers.gif"><br>
+
+Quick Actions available:
+
+- **[Run Test]**
+
+- **`Get Exes`**
+
+  Populates the list with exe (app) names from the **Test Dir**.
+
+- **`Clear Selected`**
+
   Clears current selection of apps.
 
-- **``Select Visible``**<br>
-  Select all visible app names (after filtering).
+- **`Select Visible`**
 
-- **``Load Scripts``**<br>
-  Same as the one in **Patches** tab.
+  Select all visible app names. Use the filter input to hide unnecessary filenames.
 
-## **Results**
+- **`Load Scripts`**
 
-This tab contains 2 vertically resizable sections divided by a splitter similar to [Script Window]. Each section contains **Quick Actions** relevant to that section.<br>
-<img src = "../raw/base/Images/Wiki/TestBench_Results.png">
+  Loads all changed/modified **QJS** scripts (since last time they were loaded) provided under **'Scripts'** folder hierarchy (except for **'Init'**).
 
-- **Output**<br>
-	- All the test run results get reported here. 
-	- Similarly the results of Script Editor's **Evaluate** as well as any **console.\*** function outputs also get reported here.
-	- The results are reported with proper coloring to distinguish between regular messages, Infos, Errors & Warnings (all of the colors are configurable in the **Style**).
-	- To quickly access a line you can make use of the **'Find'** bar below.
+<br>
 
-- **Script Editor**<br>
-	- Identical to the Editor in [Script Window]. Useful to interactively **Evaluate** QJS code.
-	- You may need to use **Warp.LoadExe** function to load the appropriate tester first. See [Warp Object](Warp-Object) for details.
-	- You also have the option of changing the font size of the editor.
+### <u>Results</u>
 
-Apart from these, We have the following elements which are more or less similar to their counterparts in [Main GUI](Main-GUI).
+This tab contains the results of a test as well as a section for executing commands manually.
 
-## Header
+The 2 sections are vertically resizable (essentially same setup as the [Script Window](#script-window)).
 
-- **Selected Patches**<br>
-  Shows the count of currently selected patches for testing.
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/TestBench/Results.gif"><br>
 
-- **Selected Extensions**<br>
-  Shows the count of currently selected extensions for testing.
+1. **Output**
 
-- **Selected Exes**<br>
-  Shows the count of currently selected tester exes.
+	- The output frame will contain all the outputs, whether it is the results of the [Run Test] or the result of the **Evaluate** button below.
+	
+	- For test results, the reports are displayed with proper coloring (setup by the active [Style](Style-File)) to distinguish between General Info, Warnings, Errors & any Debug messages.
+	
+	- To quickly access a specific line, please make use of the [Find](Find-Filter-Sort) bar below the frame.
+	
+	- It has 3 Quick Actions available:
 
-## Footer
+		- **[Run Test]**
+		
+		- **`Clear`**
 
-- **``Style``**<br>
-  Set the style i.e. Colors & Fonts (specified via YAML file) for the tool. A Default style is provided in-built as well as the style file for Dark Mode.<br>
-  See [Style File](Style-File) for more details. Any changes are common to both GUIs and gets saved in **'Settings.yml'**.
+		  Cleans up the output frame.
+		  
+		- **`Load Scripts`**
 
-- **``Discord button``**<br>
-  Opens the invite link for the WARP discord server.
+		  Loads all changed/modified QJS Scripts.
 
-- **``Github button``**<br>
-  Opens the Github page for WARP.
+2. **Script Editor**
 
-- **``Info button``**<br>
-  Opens an about dialog with some info about the tool.
+	- It works exactly the same way as the [editor in Script Window](Script-Window#editor) and features the same options.
+	
+	- Used to interactively **Evaluate** QJS code manually.
+	
+	- One key difference here is that you get an additional function called [Warp.LoadExe](Warp-Object#loadexe) to load the appropriate tester app first.
+	
+	- It has 2 Quick Actions available:
+	
+		- **`Evaluate`**
 
-- **``Language``**<br>
-  Set the language (specified via YAML file) for the tool. English is provided in-built as a Default.<br>
-  See [Language File](Language-File) for more details. Any changes are common to both GUIs and gets saved in **'Settings.yml'**.
+		  Click to evaluate the code present in the editor. Alternatively you can press `Ctrl+R` as well.
+		
+		- **`Clear`**
 
-## Actions Drawer (Left-side)
+		  Cleans up the editor.
 
-Can be opened by either clicking the ![actns](../raw/base/Images/actns_a.png) button or swiping right from the left edge.
+<br>
 
-<img src = "../raw/base/Images/Wiki/TestBench_Actn_Drawer.png">
+## Header 
 
-- Scripts
+Apart from the tabs there are 2 other parts of the UI to be discussed i.e. the **Header** & the **Footer**.
 
-	- **``Load from 'Patches'``**<br>
+The header contains the button for the [Action drawer](#action-drawer) and the selection count displays:
+
+- **`Selected Patches`**
+
+  Shows the number of patches currently selected for testing.
+
+- **`Selected Extensions`**
+
+  Shows the number of extensions currently selected for testing.
+
+- **`Selected Exes`**
+
+  Shows the number of tester exe currently selected to be tested on.
+  
+### <u>Action Drawer</u>
+
+Similar to the [Main GUI], the **Test Bench** also has an [Action drawer] with mostly the same set of actions.
+
+To open it you can either
+
+- Click the ![actns](https://raw.githubusercontent.com/Neo-Mind/WARP/base/Images/actns_a.png) button OR
+
+- Swipe rightwards from the left edge.
+
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/TestBench/Actn_Drawer.gif"><br>
+
+The available actions are 
+
+- **Scripts**
+
+	- **`Load from 'Patches'`**
+
 	  Load all QJS files provided in the **'Scripts/Patches'** folder.
 
-	- **``Load from 'Extensions'``**<br>
+	- **`Load from 'Extensions'`**
+
 	  Load all QJS files provided in the **'Scripts/Extensions'** folder.
 
-	- **``Load from 'Support'``**<br>
+	- **`Load from 'Support'`**
+
 	  Load all QJS files provided in the **'Scripts/Support'** folder.
 
-	- **``Load All Scripts``**<br>
+	- **`Load All Scripts`**
+
 	  Load all QJS files provided in the aforementioned 3 folders.
 
-	- **``Show Script Window``**<br>
+	- **`Show Script Window`**
+
 	  Display the window which allows you to run QJS code interactively. See more at [Script Window].
 
-- Refresh
+- **Refresh**
 
-	- **``Refresh Languages``**<br>
+	- **`Refresh Languages`**
+
 	  Refresh the list of languages provided via YAML files in the **'Languages'** folder.
 
-	- **``Refresh Styles``**<br>
+	- **`Refresh Styles`**
+
 	  Refresh the list of styles provided via YAML files in the **'Styles'** folder.
 
-- Session
+- **Session**
 
-	- **``Load Session file``**<br>
-	  Load a previously saved session YAML file. See [Session File] for more details.
+	- **`Load Session file`**
+	
+	  Load a previously saved session YAML file. See [Session file] for more details.
 
-	- **``Save Session file``**<br>
-	  Save the current session to a YAML file. See [Session File] for more details.
+	- **`Save Session file`**
 
-- Patches
+	  Save the current session to a YAML file. See [Session file] for more details.
 
-	- **``Select Previous``**<br>
+- **Patches**
+
+	- **`Select Previous`**
+
 	  Select Patches used in a previous session (available in **'LastSession.yml'**).
 
-	- **``Select Recommended``**<br>
-	  Select Patches marked as **'Recommended'**.
+	- **`Select Recommended`**
 
-The timestamp on the title reflects the latest update (i.e. last commit time). If you remove or mess up the .git folder the timestamp might not appear.
+	  Select Patches marked as ***'Recommended'***.
 
+## Footer
+The footer is essentially the same as in [Main GUI]. The only difference is in how the [Settings dialog] & [About dialog] look.
+
+It has the following fields (going from left to right).
+
+- **`Style selector`**
+
+  Sets the style i.e. Colors & Font (specified via YAML file) for the tool.
+
+  An inbuilt light style is available as default and a style file for Dark Mode has been provided as well.
+
+  See [Style file](Style-File) for more details. Any changes are common to both GUIs and gets saved in **'Settings.yml'**.
+
+- **`Ko-fi button`**
+
+  In case you are interested in supporting the project click this and it will open my Ko-fi page :)
+  
+- **`Discord button`**
+
+  Opens the invite link for WARP's discord server.
+
+- **`Github button`**
+
+  Opens the Github page for WARP.
+
+- **`Settings button`**
+
+  Opens the [Settings dialog] for the tool.
+  
+- **`Info button`**
+
+  Opens an [About dialog] with some info about the tool.
+
+- **`Language selector`**
+
+  Sets the language (specified via YAML file) for the tool. English is provided in-built as a default.
+  
+  See [Language file](Language-File) for more details. Any changes are common to both GUIs and gets saved in **'Settings.yml'**.
+
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/Common/Style_Langs.gif">
+
+<br>
+
+### <u>Settings dialog</u>
+
+There are 2 options and 1 action available in the settings dialog as explained below.
+
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/TestBench/Settings.png"><br>
+
+- **Options**
+
+	- **`Keep test inputs`**
+
+	  If ON, then the tool will keep the previously saved inputs for each succeeding [test run].
+	  	  
+	- **`Stop at Error`**
+
+	  If ON then the tool will stop the [test run] at the first sight of an error.
+
+- **Actions**
+	
+	- **`Save Resolution`**
+
+	  Saves the current resolution of the tool as default.
+
+<br>
+
+### <u>About dialog</u>
+
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/TestBench/About.png">
+
+## Running test
+This is the common action across all the tabs (along with **Load Scripts** ofcourse).
+
+It is used to run the test using the selected Patches and/or Extensions on the selected Tester apps.
+
+If no tester is selected the tab automatically switches to **'Testers'** tab.
+
+<img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/TestBench/Run_Test.gif"><br>
+
+You can also press `Ctrl+T` to start a test.  
+Similarly if you wish to interrupt an ongoing run press `Ctrl+Q`.
+
+<br>
+
+[**Return to top**](#table-of-contents)
+
+<br>
+
+## Further reading
+
+- [Main GUI]
+- [Script Window]
+- [Console](Console)
+
+[Run Test]: #running-test
+[test run]: #running-test
+[Action drawer]: #action-drawer
+[Settings dialog]: #settings-dialog
+[About dialog]: #about-dialog
+[Main GUI]: Main-GUI
 [Script Window]: Script-Window
+[Session file]: Session-File
