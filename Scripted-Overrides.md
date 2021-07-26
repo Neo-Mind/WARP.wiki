@@ -13,6 +13,7 @@ The type to which each function belongs is shown within **`< >`**
 	- [toInt](#toint)
 	- [toAscii](#toascii)
 	- [le2be](#le2be)
+	- [findAs](#findas)
 - [Transformers](#transformers)
 	- [remove](#remove)
 	- [replaceAt](#replaceat)
@@ -143,6 +144,32 @@ Converts the provided **Little Endian** hex string to it's equivalent **Big Endi
 ```
 
 >***Returns:** the equivalent big endian hex string*
+
+<br>
+
+### findAs
+
+Extended version of `find` function of an `Array` to return a custom value related to the matched element (instead of the element itself).
+
+*Syntax:*
+```javascript
+<array>.findAs( (element, [index], [arr]) =>
+{
+});
+```
+
+>***Returns:** The 'truthy' value returned by the argument function OR `undefined`*
+
+For Example:
+
+```javascript
+[42, 15, 36, 40].findAs( val => 
+{
+	if (val % 5 === 0)
+		return val + 10;
+})
+```
+this will return `15 + 10` i.e. `25`.
 
 <br>
 
