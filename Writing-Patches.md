@@ -49,9 +49,9 @@ The tool reads the patch & group definitions from a specific YAML file called **
             recommend : yes/no #Whether to mark it as recommended or not
             author : <Name of the author(s)>
             desc : <Proper description of the patch. Can be as long as you need.>
-			needs: 
-				- PatchName21
-				- PatchName31
+            needs: 
+                - PatchName21
+                - PatchName31
 
         - PatchName12:
             title: <Brief title>
