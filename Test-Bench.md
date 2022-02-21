@@ -117,7 +117,13 @@ As you can see we need to specify the **Test Dir** containing the apps to be tes
 
 If you have already **Run a Test** before, then the **Test Dir** would be saved and setup again automatically.
 
+You can also drag & drop the test directory on the **Test Dir** box to copy it's path.
+
+One more alternative to specify both **Test Dir** and selecting the **Exes** in one go is to load them from a session file.
+
+
 <img src = "https://raw.githubusercontent.com/Neo-Mind/Wikages/base/WARP/TestBench/Testers.gif"><br>
+
 
 Quick Actions available:
 
@@ -239,10 +245,6 @@ The available actions are
 
 	  Load all QJS files provided in the aforementioned 3 folders.
 
-	- **`Show Script Window`**
-
-	  Display the window which allows you to run QJS code interactively. See more at [Script Window].
-
 - **Refresh**
 
 	- **`Refresh Languages`**
@@ -258,6 +260,8 @@ The available actions are
 	- **`Load Session file`**
 	
 	  Load a previously saved session YAML file. See [Session file] for more details.
+
+	  You can also drag & drop the session file on top of the tool to load it directly.
 
 	- **`Save Session file`**
 
@@ -327,10 +331,26 @@ There are 2 options and 1 action available in the settings dialog as explained b
 	- **`Keep test inputs`**
 
 	  If ON, then the tool will keep the previously saved inputs for each succeeding [test run].
+	
+	- **`Report Patch Modifications`**
+
+	  If ON, then the changes made by each patch will get reported whenever you do a [test run].
+	  
+	  The information will be added to both the **Output frame** as well as the log file if logging has started.
+
+	  Keeping it ON can become sluggish after some amount of iterations, so use sparingly.
+
+	- **`Show only errors & warnings`**
+
+	  If ON, skips reporting successful patches/extensions and only the errors & warnings that comes up gets reported.
 	  	  
-	- **`Stop at Error`**
+	- **`Stop at first error`**
 
 	  If ON then the tool will stop the [test run] at the first sight of an error.
+
+	- **`Show lines with error`**
+
+	  If ON, then whenever the tool encounters an error the line where it occurred will also get reported (unless it is encrypted or messages are blocked)
 
 - **Actions**
 	

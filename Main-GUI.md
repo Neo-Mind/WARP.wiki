@@ -37,11 +37,15 @@ This section of the interface is used for entering the exe files.
 
   Enter the application which needs to be loaded & queried. You can use the folder button to browse and select an existing file.
 
+  Alternatively, you can drag & drop the file in the box to copy it's path. If you drop the file anywhere else, the tool will ask if you want to load it directly.
+
 - **Target**
 
   Enter the file name to use for the revamped source. WARP tries to use the source name suffixed with **_patched** by default.
 
   You can use the same path as the source if you want, **but at your own risk**. You can use the folder button to browse and select a new file name.
+
+  Similar to **Source**, you can drag & drop a file in the box to copy it's path.
 
 <br>
 
@@ -162,6 +166,8 @@ The available actions are
 	- **`Load Session file`**
 
 	  Load a previously saved session YAML file. See [Session File] for more details.
+	  
+	  Similar to the **`Source`** exe, you can also drag & drop the session file on top of the tool to load it directly.
 
 	- **`Save Session file`**
 
@@ -268,6 +274,12 @@ There are 5 options and 1 action available in the settings dialog as explained b
 	- **`Keep session inputs`**
 
 	  If ON, then the user inputs specified in a [Session File] will be kept as-is without asking the user whether they want to change the values.
+
+	- **`Report Patch Modifications`**
+
+	  If ON, then the changes made by each patch will get reported when you **`Apply Patches`**.
+	  
+	  The information will be added to both the [Script Window] as well as the log file if logging has started. **Make sure to keep it off to avoid sluggishness, unless you are debugging something**.
 
 - Actions
 

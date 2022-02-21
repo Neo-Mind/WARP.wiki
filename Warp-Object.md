@@ -5,9 +5,15 @@
 ## Table of Contents
 
 - [Properties](#properties)
+- [Encryption functions]
+	- [Encrypt](#encrypt)
+	- [Execute](#execute)
+	- [Define](#define)
+	- [EncryptFile](#encryptfile)
 - [File loaders](#file-loaders)
 	- [LoadYaml](#loadyaml)
 	- [LoadQJS](#loadqjs)
+	- [LoadEJS](#loadejs)
 	- [LoadExe](#loadexe)
 - [Display functions](#display-functions)
 	- [Show](#show)
@@ -15,13 +21,12 @@
 - [Patch state functions]
 	- [GetPatchState](#getpatchstate)
 	- [SetPatchState](#setpatchstate)
-- [Encryption functions]
-	- [Encrypt](#encrypt)
-	- [Execute](#execute)
-	- [Define](#define)
 - [Messaging functions]
 	- [InformUser](#informuser)
 	- [WarnUser](#warnuser)
+- [Message Control functions](#message-control-functions)
+	- [BlockMsgs](#blockmsgs)
+	- [AllowMsgs](#allowmsgs)
 
 <br>
 
@@ -35,9 +40,101 @@
 | **`Warp.SrcExe`**      | Path to the source exe. **`DO NOT MODIFY THIS IN SCRIPTS`**  |
 | **`Warp.TgtExe`**      | Path to the target exe. **`DO NOT MODIFY THIS IN SCRIPTS`**  |
 | **`Warp.SelCount`**    | No of selected patches.                              |
-| **`Warp.TestDir**      | Only in [Test Bench]. Current Test Directory from which the exe files have been listed. |
-| **`Warp.ExtnSelCount** | Only in [Test Bench]. No of selected extensions.     |
-| **`Warp.ExeSelCount**  | Only in [Test Bench]. No of selected test exe files. |
+| **`Warp.TestDir`**      | Only in [Test Bench]. Current Test Directory from which the exe files have been listed. |
+| **`Warp.ExtnSelCount`** | Only in [Test Bench]. No of selected extensions.     |
+| **`Warp.ExeSelCount`**  | Only in [Test Bench]. No of selected test exe files. |
+
+<br>
+
+## Encryption functions
+
+These functions allow you to use encrypted QJS code in your patches & extensions.
+
+### <u>Encrypt</u>
+
+Encrypts the specified QJS code statements using the password & return the hex string result.
+>**Please note that the code will not be validated with the engine at this point, so ensure you are using proper QJS code**
+
+*Syntax:*
+```javascript
+Warp.Encrypt(code, pass)
+```
+
+| Argument    | Description |
+| ----------- | ----------- |
+| **`code`**  | The QJS statements (provided as a string) to be encrypted. |
+| **`pass`**  | The password to use for encryption. |
+
+<br>
+
+>***Returns:** The encryption result as a hex string.
+
+<br>
+
+### <u>Execute</u>
+
+Executes a block of encrypted code (provided as a hex string) and returns the result
+
+*Syntax:*
+```javascript
+Warp.Execute(hexstring, pass)
+```
+
+| Argument        | Description |
+| --------------- | ----------- |
+| **`hexstring`** | The encrypted code which needs to be executed in the QJS engine.<br> This can be either 1 string or an array of hex strings which will get auto-concatenated. |
+| **`pass`**      | The password which was used for encryption |
+
+<br>
+
+>***Returns:** The result of the execution (could very well be undefined as well).*
+
+<br>
+
+### <u>Define</u>
+
+Executes a block of encrypted code (provided as a hex string) and assigns the result to the specified global variable.
+
+The variable name itself can serve as the password. This would be useful for encrypting entire functions.
+
+*Syntax:*
+```javascript
+Warp.Define(varName, hexstring, [pass])
+```
+
+| Argument        | Description |
+| --------------- | ----------- |
+| **`varName`**   | The global variable name to assign the result to. |
+| **`hexstring`** | The encrypted code which needs to be executed in the QJS engine.<br> This can be either 1 string or an array of hex strings which will get auto-concatenated. |
+| **`pass`**      | Optional password which was used for encryption.<br> If not provided, **`varName`** is assumed to be the password. |
+
+<br>
+
+>***Returns:** `true` if successfully assigned a value else `false`. If the result of the execution is `undefined`, it will not be assigned.*
+
+<br>
+
+### <u>EncryptFile</u>
+
+Encrypts the specified QJS file into a **`.ejs`** file using the specified password.
+>**Please note that the code will not be validated with the engine at this point, so ensure you are using proper QJS code**
+
+ **WARP** loads **`EJS`** files the same way as it loads **`QJS`** files (except that it is encrypted), so you can just drop them in any of the folders where you would place **`QJS`** files.
+
+*Syntax:*
+```javascript
+Warp.EncryptFile(qjsFile, pass, [dstFile])
+```
+
+| Argument       | Description |
+| -------------- | ----------- |
+| **`qjsFile`**  | The source QJS file to be encrypted. Please use either **`.qjs`** or **`.qsrc`** suffix for clarity. |
+| **`pass`**     | The password to use for encryption. |
+| **`dstFile`**  | Optional file path for the encrypted EJS output. If not provided, **`qjsFile`** itself is used with the suffix changed from **`.qjs/.qsrc`** to **`.ejs`** |
+
+<br>
+
+>***Returns:** `true` if successfully encrypted else `false`.*
 
 <br>
 
@@ -68,6 +165,25 @@ Loads the specified **QJS** file and returns its result.
 *Syntax:*
 ```javascript
 Warp.LoadQJS(path)
+```
+
+| Argument   | Description |
+| --------   | ----------- |
+| **`path`** | The file to be loaded. Any relative paths will be relative to the **WARP** folder. |
+
+<br>
+
+>***Returns:** the result of the last evaluated expression from the file.*
+
+<br>
+
+### <u>LoadEJS</u>
+
+Loads the specified [encrypted](#encryptfile) **EJS** file and returns its result.
+
+*Syntax:*
+```javascript
+Warp.LoadEJS(path)
 ```
 
 | Argument   | Description |
@@ -153,7 +269,7 @@ Warp.GetPatchState(name)
 
 <br>
 
->***Returns:** `true` if selected else `false`.
+>***Returns:** `true` if selected else `false`.*
 
 <br>
 
@@ -174,75 +290,7 @@ Warp.SetPatchState(name, state)
 
 <br>
 
->***Returns:** `true` if successfully set the state else `false`.
-
-<br>
-
-## Encryption functions
-
-These functions allow you to use encrypted QJS code in your patches & extensions.
-
-### <u>Encrypt</u>
-
-Encrypts the specified QJS code statements using the password & return the hex string result.
->**Please note that the code will not be validated with the engine at this point, so ensure you are using proper QJS code**
-
-*Syntax:*
-```javascript
-Warp.Encrypt(code, pass)
-```
-
-| Argument    | Description |
-| ----------- | ----------- |
-| **`code`**  | The QJS statements (provided as a string) to be encrypted. |
-| **`pass`**  | The password to use for encryption. |
-
-<br>
-
->***Returns:** The encryption result as a hex string.
-
-<br>
-
-### <u>Execute</u>
-
-Executes a block of encrypted code (provided as a hex string) and returns the result
-
-*Syntax:*
-```javascript
-Warp.Execute(hexstring, pass)
-```
-
-| Argument        | Description |
-| --------------- | ----------- |
-| **`hexstring`** | The encrypted code which needs to be executed in the QJS engine |
-| **`pass`**      | The password which was used for encryption |
-
-<br>
-
->***Returns:** The result of the execution (could very well be undefined as well).*
-
-<br>
-
-### <u>Define</u>
-
-Executes a block of encrypted code (provided as a hex string) and assigns the result to the specified global variable.
-
-The variable name itself can serve as the password. This would be useful for encrypting entire functions.
-
-*Syntax:*
-```javascript
-Warp.Define(varName, hexstring, [pass])
-```
-
-| Argument        | Description |
-| --------------- | ----------- |
-| **`varName`**   | The global variable name to assign the result to. |
-| **`hexstring`** | The encrypted code which needs to be executed in the QJS engine. |
-| **`pass`**      | Optional password which was used for encryption.<br> If not provided, **`varName`** is assumed to be the password. |
-
-<br>
-
->***Returns:** `true` if successfully assigned a value else `false`. If the result of the execution is `undefined`, it will not be assigned.*
+>***Returns:** `true` if successfully set the state else `false`.*
 
 <br>
 
@@ -277,6 +325,49 @@ Warp.WarnUser(title, msg)
 | ----------- | ----------- |
 | **`title`** | The title to use for the Message Box. |
 | **`msg`**   | The message to be displayed. |
+
+<br>
+
+## Message Control functions
+Controls the visibility of messages coming from scripts inside [Script Window](Script-Window) and Log file.
+
+### <u>BlockMsgs</u>
+Blocks any messages from going to **Script Window or Log file** using a password to lock access. This includes reports about changes staged.
+
+As a fail-safe, once the patch function completes, all messages are automatically re-allowed.
+
+*Syntax:*
+```javascript
+Warp.BlockMsgs(pass, [inform])
+```
+
+| Argument    | Description |
+| ----------- | ----------- |
+| **`pass`**  | The password to use for locking access to messages. |
+| **`inform`** | Optional boolean to indicate whether the user should be informed that the block has happened. Default is *`false`*. |
+
+<br>
+
+>***Returns:** `true` if successfully blocked else `false`.*
+
+<br>
+
+### <u>AllowMsgs</u>
+Undoes a blockage made by **BlockMsgs** function. The password need to match with the one used while calling **BlockMsgs**.
+
+*Syntax:*
+```javascript
+Warp.AllowMsgs(pass, [inform])
+```
+
+| Argument    | Description |
+| ----------- | ----------- |
+| **`pass`**  | The password which was used for locking access to messages. |
+| **`inform`** | Optional boolean to indicate whether the user should be informed that the block has been removed. Default is *`false`*. |
+
+<br>
+
+>***Returns:** `true` if successfully unblocked else `false`.*
 
 <br>
 

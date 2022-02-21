@@ -35,6 +35,10 @@ A typical workflow with the Main GUI is as follows:
 
 1. Load the **`Source`** app.
 
+   You can either type in the full path OR use the browse button to select the exe and click **`Load Source`**
+   
+   Alternatively you can also drag & drop the exe on the tool for it to get loaded. If you drop the file in the **`Source`** box, only the path is set.
+
 2. Select the Patches you want.
 
 3. Some of the Patches ask for specific [inputs from you](Input-Dialog), so provide them as well.

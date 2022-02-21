@@ -14,6 +14,8 @@ It provides a bunch of properties and a generous set of functions for accessing 
 - [Patch setup functions](#patch-setup-functions)
 	- [SetActivePatch](#setactivepatch)
 	- [ClearPatch](#clearpatch)
+	- [ActivateGlobal](#activateglobal)
+	- [ClearGlobal](#clearglobal)
 - [Section retrieval functions](#section-retrieval-functions)
 	- [GetSectBegin](#getsectbegin)
 	- [GetSectEnd](#getsectend)
@@ -29,6 +31,7 @@ It provides a bunch of properties and a generous set of functions for accessing 
 - [Content Extractors](#content-extractors)
 	- [GetInt*](#getint)
 	- [GetUint*](#getuint)
+	- [GetFloat](#getfloat)
 	- [GetBytes](#getbytes)
 	- [GetHex](#gethex)
 	- [GetText](#gettext)
@@ -43,10 +46,14 @@ It provides a bunch of properties and a generous set of functions for accessing 
 	- [FindLastText](#findlasttext)
 	- [FindLastTextN](#findlasttextn)
 	- [FindFunc](#findfunc)
-	- [FindSpace](#findspace)
+- [Allocation functions](#allocation-functions)
+	- [Allocate](#allocate)
+	- [FreeUp](#freeup)
 - [Content setters](#content-setters)
 	- [SetInt*](#setint)
 	- [SetUint*](#setuint)
+	- [SetFloat](#setfloat)
+	- [SetBytes](#setbytes)
 	- [SetHex](#sethex)
 	- [SetText](#settext)
 	- [SetFromVar](#setfromvar)
@@ -56,10 +63,23 @@ It provides a bunch of properties and a generous set of functions for accessing 
 	- [SetTgtAddr](#settgtaddr)
 	- [SetDirAddr](#setdiraddr)
 	- [SetDirSize](#setdirsize)
-- [Content insertion functions](#content-insertion-functions)
+- [Direct insertion functions](#direct-insertion-functions)
+	- [AddInt*](#addint)
+	- [AddUint*](#adduint)
+	- [AddFloat](#addfloat)
+	- [AddBytes](#addbytes)
 	- [AddHex](#addhex)
 	- [AddText](#addtext)
 	- [AddFromVar](#addfromvar)
+- [Change related functions](#change-related-functions)
+	- [UndoChanges](#undochanges)
+	- [RevealChanges](#revealchanges)
+	- [ConcealChanges](#concealchanges)
+- [Tagging functions](#tagging-functions)
+	- [BeginTag](#begintag)
+	- [EndTag](#endtag)
+	- [DelTag](#deltag)
+	- [HasTag](#hastag)
 
 <br>
 
@@ -117,23 +137,26 @@ The ***`constraints`** if specified, need to be in the form:*
 
 | Name | Applicable<br>[DataType]s | Default Value | Description |
 | ---- | ------------------------- | ------------- | ----------- |
-| `minWidth`<br> `minHeight` | All of them | Auto fit to contents | Override the minimum width & height of the dialog<br> Useful when the prompt & input field(s) make the dialog too small. |
+| `minWidth`<br> `minHeight` | All of them | Auto fit to contents | Override the minimum width & height of the dialog.<br> Useful when the prompt & input field(s) make the dialog too small. |
+| `maxWidth`<br> `maxHeight` | All of them | Window size | Override the maximum width & height of the dialog.<br> Useful if you want to restrict the dialog to a certain size. |
 | `acceptText`   | All of them | `Yes` for **`D_Bool`**<br> `OK` for the other [DataType]s | Label to use for the accept button. |
 | `rejectText`   | All of them | `No` for **`D_Bool`** <br> `Cancel` for the other [DataType]s | Label to use for the reject button. |
 | `saveDefault`  | All of them | `true` for **`D_InFile`, `D_OutFile` & `D_Folder`**<br> `false` for other [DataType]s | Indicates whether the tool should save default values or not when the user chooses them.<br> If the default value need not be saved then the function returns `false` when the user picks the default value. |
 | `saveAsBytes`  | All of them | `false` for **`D_Vec*`, `D_MultiChoice` & `D_Bool`**<br> `true` for other [DataType]s | Indicates whether the tool should save the internal byte array representation as well. |
-| `min` , `max`  | **`D_Int*`<br> `D_Uint*`<br> `D_FontSize`<br> `D_Float`** | `-128, 127` for **`D_Int8`**<br> `-32768, 32767` for **`D_Int16`**<br> `-2147483647, 2147483647` for **`D_Int32`**<br> `0, 255` for **`D_Uint8`**<br> `0, 65535` for **`D_Uint16`**<br> `0, 2147483647` for **`D_Uint32`**<br> `1, 255` for **`D_FontSize`**<br> `0.0, 100.0` for **`D_Float`** | Lower & Upper limits for numeric [DataType]s. |
-| `minLen`<br> `maxLen` | **`D_Text`<br> `D_Hex`<br> `D_FontName`<br> `D_InFile`<br> `D_OutFile`<br> `D_Folder`** | `1 - 16384 bytes` for **`D_Hex`**<br> `1 - 32768 characters` for the others | Length limits for string [DataType]s.<br> If the user enters a string less than minimum length then a padding is added <br>using `0` for **`D_Hex`** and `blankspace` for the others. |
-| `align` | **`D_Text`<br> `D_Hex`<br> `D_FontName`<br> `D_InFile`<br> `D_OutFile`<br> `D_Folder`** | `right` | Alignment for the string (in case padding needs to be done).<br> Possible values are `right` or `left` . |
+| `min` , `max`  | **`D_Int*`<br> `D_Uint*`<br> `D_FontSize`<br> `D_Float`**<br> **`D_VecI* `<br>`D_VecU*`<br> `D_VecF`** | `-128, 127` for **`D_Int8` & `D_VecI8`**<br> `-32768, 32767` for **`D_Int16` & `D_VecI16`**<br> `-2147483647, 2147483647` for **`D_Int32` & `D_VecI32`**<br> `0, 255` for **`D_Uint8` & `D_VecU8`**<br> `0, 65535` for **`D_Uint16` & `D_VecU16`**<br> `0, 2147483647` for **`D_Uint32` & `D_VecU32`**<br> `1, 255` for **`D_FontSize`**<br> `0.0, 100.0` for **`D_Float` & `D_VecF`** | Lower & Upper limits for numeric [DataType]s.<br> For vector types, the limit will apply for all individual members. |
+| `stepSize`     | **`D_Int*`<br> `D_Uint*`<br> `D_Float`<br> `D_VecI* `<br>`D_VecU*`<br> `D_VecF`** | `0.1` for **`D_Float` & `D_VecF`**<br> `1` for the others | Increments to be used for numeric inputs i.e. value to be added/subtracted when the `+`/`-` is clicked respectively.<br> For vector types, the limit will apply for all individual members. |
+| `precision` | **`D_Float`<br> `D_VecF`** | `1.0` | Precision value to use for floating point inputs i.e. no of decimal digits needed. |
+| `minLen`<br> `maxLen` | **`D_Text`<br> `D_FontName`<br> `D_InFile`<br> `D_OutFile`<br> `D_Folder`** | `1 - 32768 characters` for the others | Length limits for string [DataType]s.<br> If the user enters a string less than minimum length then a blank space is added. |
+| `align` | **`D_Text`<br> `D_FontName`<br> `D_InFile`<br> `D_OutFile`<br> `D_Folder`** | `right` | Alignment for the string (in case padding needs to be done).<br> Possible values are `right` or `left` . |
 | `encoding` | **`D_Text`<br> `D_FontName`<br> `D_InFile`<br> `D_OutFile`<br> `D_Folder`** | **`ASCII`** | Specifies the [Encoding](Inbuilt-API#encoding) to use while saving the string internally. |
-| `reversed` | **`D_Hex`** | `false` | Specifies whether the final value needs the byte order reversed (for little endian). |
+| `byteCount` | **`D_Hex`** | `1` | Length limit for Hex [DataType]. <br> If the user enters lesser characters, `0` is padded to the left. |
+| `endian` | **`D_Hex`** | `big` | Specifies the endianness of the displayed value.<br> Can be either `big` or `little`. |
 | `min0` , `max0`<br> `min1` , `max1`<br> `min2` , `max2`<br> `min3` , `max3` | **`D_VecI*`<br> `D_VecU*`<br> `D_VecF`** | Same as `min` & `max` specified above | Lower & Upper limits for each individual member of the vector<br> (upto 4 members are allowed, hence the 4 set of constraints). |
 | `name0`<br> `name1`<br> `name2`<br> `name3`<br> | **`D_VecI* `<br>`D_VecU*`<br> `D_VecF`** | `Index0`<br> `Index1`<br> `Index2`<br> `Index3`<br> | Names to be used for indicating the purpose of each individual member of the vector<br> For e.g. coordinates can have `name0: "X", name1: "Y"` . |
-| `stepSize`     | **`D_Int*`<br> `D_Uint*`<br> `D_Float`<br> `D_VecI* `<br>`D_VecU*`<br> `D_VecF`** | `0.1` for **`D_Float` & `D_VecF`**<br> `1` for the others | Increments to be used for numeric inputs i.e. value to be added/subtracted when the `+`/`-` is clicked respectively. |
+| `stepSize0`<br> `stepSize1`<br> `stepSize2`<br> `stepSize3`<br> | **`D_VecI* `<br>`D_VecU*`<br> `D_VecF`** | Same as `stepSize` specified above | Increment to be used for individual members of the vector |
 | `choices`      | **`D_Choice`<br> `D_MultiChoice`** | None | Mandatory argument for specifying the list of choices to select from.<br> There is no type restriction on the individual elements. |
-| `defaultAlpha` | **`D_Color`** | `false` | Indicates that the `Alpha` component of the default value need to be preserved,<br> i.e. Even if the user selects a different alpha component it will be ignored. |
-| `ignoreAlpha`  | **`D_Color`** | `false` | Indicates that the tool should ignore the alpha component while displaying the values in the [Input dialog].<br> Makes more sense when used in tandem with `defaultAlpha` constraint. |
-| `order`        | **`D_Color`** | `ARGB` | Specifies the order in which the component bytes need to be saved.<br> Need to be a combination of **`R`, `G`, `B` & `A`**. |
+| `format` | **`D_Color`** | `ARGB` | Specifies the order in which the Red, Green, Blue & Alpha components need to be kept.<br><br>Can be any combination of letters `A, R, G, B` and any component that is not specified will not be altered.<br><br> You can use the keys below to set the skipped components' value for displaying in dialog. |
+| `R`, `G`, `B`, `A`  | **`D_Color`** | `255` | Specifies the fixed value to use for the component color not included in the `format`. |
 | `dataSize`     | **`D_Bool`** | 1 | Specifies the number of bytes to be used for saving the boolean result internally. |
 
 <br>
@@ -181,7 +204,7 @@ Exe.ClearSavedInput(varName)
 
 ### <u>SetActivePatch</u>
 
-Sets a patch as the active one. All other **Set\*** and **Add\*** functions setup changes into the active patch.
+Sets a patch as the active one. All other **Set\*** and **Add\*** functions setup changes into the active patch. This is equivalent to setting **`Exe.ActivePatch`** to the patch name directly.
 
 *Syntax:*
 ```javascript
@@ -196,7 +219,7 @@ Exe.SetActivePatch(name)
 
 ### <u>ClearPatch</u>
 
-Clears any modifications/changes staged and address reservations (in DIFF section) for the specified patch.
+Clears any modifications/changes staged and address allocations (in **`DIFF`** section) for the specified patch.
 
 *Syntax:*
 ```javascript
@@ -206,6 +229,27 @@ Exe.ClearPatch(name)
 | Argument   | Description |
 | --------   | ----------- |
 | **`name`** | The name of the Patch. |
+
+<br>
+
+### <u>ActivateGlobal</u>
+
+The Exe has an inbuilt **`Global`** patch that can be used for staging changes and address allocations common to multiple patches. This function sets up the **`Global`** patch as active one.
+
+*Syntax:*
+```javascript
+Exe.ActivateGlobal()
+```
+
+<br>
+
+### <u>ClearGlobal</u>
+Clears all modifications/changes staged and address allocations made with **`Global`** patch.
+
+*Syntax:*
+```javascript
+Exe.ClearGlobal()
+```
 
 <br>
 
@@ -445,6 +489,26 @@ Exe.GetUint32(from, [reflect])
 
 <br>
 
+### <u>GetFloat</u>
+
+Extracts `32` bits (`4` bytes) of data as a floating point number from specified address.
+
+*Syntax:*
+```javascript
+Exe.GetFloat(from, [reflect])
+```
+
+| Argument   | Description |
+| --------   | ----------- |
+| **`from`** | The address in the **Exe** from where we need to extract the number. |
+| **`reflect`** | Optional boolean to indicate whether existing changes done by patches should be 'reflect'ed.<br> Default is `false`. |
+
+<br>
+
+>***Returns:** the extracted floating point number or 0 in case of failure.*
+
+<br>
+
 ### <u>GetBytes</u>
 
 Extracts the specified number of bytes as a list (with all members as 8 bit unsigned integers).
@@ -568,12 +632,14 @@ Same as [FindHex](#findhex) but looks for multiple matches.
 *Syntax:*
 ```javascript
 Exe.FindHexN(pattern, [from], [to])
-Exe.FindHexN(count, pattern, [from], [to])
+Exe.FindHexN(maxCount, pattern, [from], [to])
+Exe.FindHexN(minCount, maxCount, pattern, [from], [to])
 ```
 
 | Argument      | Description |
 | --------      | ----------- |
-| **`count`**   | Optional maximum no of matches to pick up.<br> If omitted, all the matching addresses are retrieved. |
+| **`minCount`** | Optional minimum no. of matches to pick up.<br> If there isn't enough matches then an empty list is returned. |
+| **`maxCount`** | Optional maximum no. of matches to pick up.<br> If omitted, all the matching addresses are retrieved (> `minCount` if specified). |
 | **`pattern`** | The hex pattern to look for.<br> It can contain wildcard characters such as `?`, `[`, `.` and `]`.<br> See [Writing scripts](Script-Writing) for more details. |
 | **`from`**    | Optional address where the search should start.<br> If omitted or negative, then the search starts from the beginning of the **`CODE`** section. |
 | **`to`**      | Optional address where the search should end. <br> If omitted or negative, then the search proceeds till the end of the **`CODE`** section. |
@@ -612,12 +678,14 @@ Same as [FindLastHex](#findlasthex) but looks for multiple matches. The last mat
 *Syntax:*
 ```javascript
 Exe.FindLastHexN(pattern, [from], [to])
-Exe.FindLastHexN(count, pattern, [from], [to])
+Exe.FindLastHexN(maxCount, pattern, [from], [to])
+Exe.FindLastHexN(minCount, maxCount, pattern, [from], [to])
 ```
 
 | Argument      | Description |
 | --------      | ----------- |
-| **`count`**   | Optional maximum no of matches to pick up.<br> If omitted, all the matching addresses are retrieved. |
+| **`minCount`** | Optional minimum no. of matches to pick up.<br> If there isn't enough matches then an empty list is returned. |
+| **`maxCount`** | Optional maximum no. of matches to pick up.<br> If omitted, all the matching addresses are retrieved (> `minCount` if specified). |
 | **`pattern`** | The hex pattern to look for. It can contain wildcard characters such as `?`, `[`, `.` and `]`.<br> See [Writing scripts](Script-Writing) for more details. |
 | **`from`**    | Optional address where the search should start.<br> If omitted or negative, then the search starts from the end of the **`CODE`** section. |
 | **`to`**      | Optional address where the search should end.<br> If omitted or negative, then the search proceeds till the beginning of the **`CODE`** section. |
@@ -856,6 +924,8 @@ Exe.FindLastTextN(count, text, enc, atype, prefixNull, suffixNull, [from], [to])
 
 Searches the **Exe** for the **`VIRTUAL`** address of an imported function.
 
+Any function that was found for a loaded client, gets cached, to avoid repetitive searching.
+
 *Syntax:*
 ```javascript
 Exe.FindFunc(name, [dllName])
@@ -875,17 +945,23 @@ Exe.FindFunc(name, ordinal, [dllName])
 
 <br>
 
-### <u>FindSpace</u>
+## Allocation Functions
 
-Searches the **Exe**'s `DIFF` section for the specified number of unused bytes, sets up the allocation and returns the [PHYSICAL, VIRTUAL] address pair of the starting location.
+To safely use the **`Set`** functions for staging changes in **`DIFF`** section, you need to allocate the required number of unused bytes first.
+
+The **`DIFF`** section is intended to be a dynamically growing section and these functions end up enabling it's growth.
+
+### <u>Allocate</u>
+
+Searches the **Exe**'s **`DIFF`** section for the specified number of unused bytes, sets up the allocation and returns the list `[ PHYSICAL address, VIRTUAL address, Size allocated ]` when successful
 
 The size required can be specified either directly or as a [User Input](#user-input-functions) (using it's variable name).
 In case of failure, a `Space Allocation Failed` error is flagged/reported.
 
 *Syntax:*
 ```javascript
-Exe.FindSpace(size, [snap])
-Exe.FindSpace(varName)
+Exe.Allocate(size, [snap])
+Exe.Allocate(varName)
 ```
 
 | Argument      | Description |
@@ -896,13 +972,30 @@ Exe.FindSpace(varName)
 
 <br>
 
->***Returns:** the address pair of the allocated space or empty list in case of failure.*
+>***Returns:** [Phy Addr, Vir Addr, Size allocated] or empty list in case of failure.*
+
+<br>
+
+### <u>FreeUp</u>
+
+Used for freeing up previously allocated spaces in **`DIFF`** section done with [Allocate](#allocate) function
+
+
+*Syntax:*
+```javascript
+Exe.FreeUp(addr, size)
+```
+
+| Argument      | Description |
+| ------------- | ----------- |
+| **`addr`**    | The starting address from where we need to free up the space |
+| **`size`**    | The no of bytes to de-allocate/free |
 
 <br>
 
 ## Content setters
 
-All the functions listed below stage changes for overwriting some existing data. They can only be run from [Patch Functions].
+All the functions listed below stage changes for overwriting some existing data OR [pre-allocated](#allocation-functions) addresses in the **`DIFF`** section. They can only be run from [Patch Functions].
 
 ### <u>SetInt*</u>
 
@@ -945,6 +1038,46 @@ Exe.SetUint32(addr, value)
 <br>
 
 >***Returns:** `true` if successful else `false`.*
+
+<br>
+
+### <u>SetFloat</u>
+
+Adds an entry to overwrite `32` bits (`4` bytes) of data with a floating point number.
+
+*Syntax:*
+```javascript
+Exe.SetFloat(addr, value)
+```
+
+| Argument    | Description |
+| --------    | ----------- |
+| **`addr`**  | The address where the data needs to be changed. |
+| **`value`** | The replacement floating point value. |
+
+<br>
+
+>***Returns:** `true` if successful else `false`.*
+
+<br>
+
+### <u>SetBytes</u>
+
+Adds an entry to overwrite data with the provided list of bytes.
+
+*Syntax:*
+```javascript
+Exe.SetBytes(addr, bytelist)
+```
+
+| Argument        | Description |
+| --------        | ----------- |
+| **`addr`**      | The address where the data needs to be changed. |
+| **`bytelist`**  | The replacement data expressed as a list of bytes. |
+
+<br>
+
+>***Returns:** the number of bytes affected or 0 in case of failure.*
 
 <br>
 
@@ -1141,17 +1274,93 @@ Exe.SetDirSize(dtype, size)
 
 <br>
 
-## Content insertion functions
+## Direct insertion functions
 
-All the functions listed below stage changes for adding new data to the **`DIFF`** section (similar to the [Setters](#content-setters) above).
+All the functions listed below stage changes for adding new data to the **`DIFF`** section without needing to pre-allocate the addresses seperately.
 
-**To do so, we need to first [allocate the required space](#findspace). Trying to insert data into random addresses in the `DIFF` section can have adverse effects, so please refrain from that.**
+Essentially they are combinations of [Allocate](#allocate) function with the [Setters](#content-setters) listed above.
 
 Just like the **'setters'**, these functions can only be run from [Patch Functions] as well.
 
-All addresses affected by these functions will be marked as 'reserved' for the active patch. so that future calls to [Exe.FindSpace](#findspace) avoids them.
+<br>
 
-The **`DIFF`** section is intended to be a dynamically growing section and these functions end up enabling it's growth.
+### <u>AddInt*</u>
+
+Adds an entry to insert a signed integer occupying `8` / `16` / `32` bits (`1` / `2` / `4` bytes) of space.
+
+*Syntax:*
+```javascript
+Exe.AddInt8(value)
+Exe.AddInt16(value)
+Exe.AddInt32(value)
+```
+
+| Argument    | Description |
+| --------    | ----------- |
+| **`value`** | The new signed integer value to be inserted. |
+
+<br>
+
+>***Returns:** [PHYSICAL address, VIRTUAL address, Size allocated] or empty list in case of failure*
+
+<br>
+
+### <u>AddUint*</u>
+
+Adds an entry to insert an unsigned integer occupying `8` / `16` / `32` bits (`1` / `2` / `4` bytes) of space.
+
+*Syntax:*
+```javascript
+Exe.AddUint8(value)
+Exe.AddUint16(value)
+Exe.AddUint32(value)
+```
+
+| Argument    | Description |
+| --------    | ----------- |
+| **`value`** | The new unsigned integer value to be inserted. |
+
+<br>
+
+>***Returns:** [PHYSICAL address, VIRTUAL address, Size allocated] or empty list in case of failure*
+
+<br>
+
+### <u>AddFloat</u>
+
+Adds an entry to insert a floating point number occupying `32` bits (`4` bytes) of space.
+
+*Syntax:*
+```javascript
+Exe.AddFloat(value)
+```
+
+| Argument    | Description |
+| --------    | ----------- |
+| **`value`** | The new floating point value to be inserted. |
+
+<br>
+
+>***Returns:** [PHYSICAL address, VIRTUAL address, Size allocated] or empty list in case of failure*
+
+<br>
+
+### <u>AddBytes</u>
+
+Adds an entry to insert a list of bytes.
+
+*Syntax:*
+```javascript
+Exe.AddBytes(bytelist)
+```
+
+| Argument        | Description |
+| --------        | ----------- |
+| **`bytelist`**  | The data to be inserted expressed as a list of bytes. |
+
+<br>
+
+>***Returns:** [PHYSICAL address, VIRTUAL address, Size allocated] or empty list in case of failure*
 
 <br>
 
@@ -1161,17 +1370,16 @@ Adds an entry to insert a hex string.
 
 *Syntax:*
 ```javascript
-Exe.AddHex(addr, hexstring)
+Exe.AddHex(hexstring)
 ```
 
 | Argument        | Description |
 | --------        | ----------- |
-| **`addr`**      | The address where the data needs to be inserted.<br> If **`addr`** is not in the **`DIFF`** section, then this works identical to [Exe.SetHex](#sethex) |
 | **`hexstring`** | The data to be inserted expressed as a hex string. |
 
 <br>
 
->***Returns:** the range/size of addresses reserved.*
+>***Returns:** [PHYSICAL address, VIRTUAL address, Size allocated] or empty list in case of failure*
 
 <br>
 
@@ -1181,18 +1389,17 @@ Adds an entry to insert a text string.
 
 *Syntax:*
 ```javascript
-Exe.AddText(addr, text, [enc])
+Exe.AddText(text, [enc])
 ```
 
 | Argument   | Description |
 | --------   | ----------- |
-| **`addr`** | The address where the data needs to be inserted.<br> If **`addr`** is not in the **`DIFF`** section, then this works identical to [Exe.SetText](#settext) |
 | **`text`** | The data to be inserted expressed as a text string. |
 | **`enc`**  | Optional [Encoding] of the text string.<br> If omitted, the text will be considered to be **`ASCII`** encoded. |
 
 <br>
 
->***Returns:** the range/size of addresses reserved.*
+>***Returns:** [PHYSICAL address, VIRTUAL address, Size allocated] or empty list in case of failure*
 
 <br>
 
@@ -1207,12 +1414,107 @@ Exe.AddFromVar(addr, varName)
 
 | Argument      | Description |
 | --------      | ----------- |
-| **`addr`**    | The address where the data needs to be inserted.<br> If **`addr`** is not in the **`DIFF`** section, then this works identical to **`Exe.SetFromVar`**. |
 | **`varName`** | Variable name of the user input.<br> Only works if the value was saved internally as a byte array |
 
 <br>
 
->***Returns:** the range/size of addresses reserved.*
+>***Returns:** [PHYSICAL address, VIRTUAL address, Size allocated] or empty list in case of failure*
+
+<br>
+
+## Change related functions
+
+###	<u>UndoChanges</u>
+Both the [Setters](#content-setters) & [Inserters](#content-setters) can be used to stage changes. 
+
+While deselecting a patch automatically removes it's associated modifications, sometimes you need to revert a particular set of changes explicitly. For this purpose you can use this function.
+
+*Syntax:*
+```javascript
+Exe.UndoChanges(addr, size)
+```
+
+| Argument   | Description |
+| --------   | ----------- |
+| **`addr`** | Starting address from where we need to remove the changes |
+| **`size`** | The no. of bytes that need to be reverted back to original state |
+
+<br>
+
+### <u>RevealChanges</u>
+Enables reporting of changes that are going to be made while applying patches. 
+
+**Exe** object makes use of a script function called **`PatchReporter`** to report the changes. Currently it adds the info to the [Script Window](Script-Window) and to the log file if Logging has started.
+
+
+*Syntax:*
+```javascript
+Exe.RevealChanges()
+```
+
+<br>
+
+### <u>ConcealChanges</u>
+Direct opposite of the above. Useful for hiding changes from prying eyes. 
+
+*Syntax:*
+```javascript
+Exe.ConcealChanges()
+```
+
+<br>
+
+## Tagging functions
+The **Exe** now supports 'tagging' a set of staged changes and allocations with a name irrespective of which patch has them. This enables checking for presence of these changes as well as clearing them easily if not needed.
+
+### <u>BeginTag</u>
+Used for enabling the **Exe** to save all changes and allocations that follow under this tag. When the patch is over, the recordng is automatically stopped.
+
+Similarly if you use **BeginTag** again with the same name, previous staged changes (and optionally allocations) are removed.
+
+*Syntax:*
+```javascript
+Exe.BeginTag(name, [freePrev])
+```
+
+| Argument    | Description |
+| --------    | ----------- |
+| **`name`**  | The name of the tag to enable. |
+| **`freePrev`**  | Optional boolean to indicate whether any allocations previously made under this tag need to be freed too. |
+
+<br>
+
+### <u>EndTag</u>
+
+Counterpart to **BeginTag** for stopping the save to tag procedure.
+
+```javascript
+Exe.EndTag()
+```
+
+<br>
+
+### <u>DelTag</u>
+
+Removes an existing tag and all changes & allocations attached to it.
+
+```javascript
+Exe.DelTag()
+```
+
+<br>
+
+### <u>HasTag</u>
+
+Checks for the presence of an existing tag previously defined with **Exe.BeginTag** function.
+
+```javascript
+Exe.HasTag()
+```
+
+<br>
+
+>***Returns:** `true` if present else `false`.*
 
 <br>
 

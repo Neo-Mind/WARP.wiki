@@ -11,6 +11,7 @@ To enable skinning or themes to a certain extent, WARP uses these files. A templ
 ## Table of Contents
 
 - [Overview](#overview)
+- [Imports](#imports)
 - [Global keys](#global-keys)
 - [Font Settings](#font-settings)
 - [Paths](#paths)
@@ -26,6 +27,21 @@ All the keys & sections being mentioned below are optional.
 For any missing keys in the file, the tool will pick up the corresponding value from the inbuilt database.
 
 <br>
+
+## Imports
+You can make use of the **`include`** key to import additional entries from other files into the current style file as shown below. 
+
+```yaml
+include:
+    - <YAML file1>
+    - <YAML file2>
+    ...
+```
+
+This process is recursive, so you can keep a good hierarchy rather than 1 single bloated file for styles.
+
+<br>
+
 
 ## Global keys
 

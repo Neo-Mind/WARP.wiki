@@ -54,7 +54,7 @@ In addition to these, occasionally one may need to deal with Relative Virtual ad
 RVA is simply a **`VIRTUAL`** address - [Exe.ImageBase](Exe-Object#properties).
 Due to this straightforward conversion, we do not have a seperate type for it.
 
-### <u>DataType<\u>
+### <u>DataType</u>
 
 The [Exe.GetUserInput](Exe-Object#getuserinput) function makes use of this enum for specifying the type of value expected from user.
 
@@ -86,7 +86,7 @@ The [Exe.GetUserInput](Exe-Object#getuserinput) function makes use of this enum 
 | **`D_Folder`**   | Name of a folder in the system (usually used for output). <br>(The input dialog will have a text field and browse button) |
 | **`D_Color`**    | Color (The input dialog will have Hue, Saturation & Value controls). Special constraints have been provided to manage the alpha component and byte order (like RGBA or ARGB etc.) while saving. |
 
-### <u>DirType<\u>
+### <u>DirType</u>
 
 Indicates the type of IMAGE DATA DIRECTORIES available in the [Exe]
 

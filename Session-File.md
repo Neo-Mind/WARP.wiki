@@ -4,7 +4,7 @@ Sessions are comprised of patch selections & corresponding user inputs with opti
 
 ## General syntax
 
-Sessions are saved as **YAML** files having the following syntax.
+Sessions are saved as **YAML** files having the following general syntax.
 
 ```yaml
 from: <path to the source file>
@@ -19,12 +19,21 @@ inputs:
     varname1:
         data: <hex sequence>
         display: <its representative value which varies based on 'DataType'>
+        type: <internal number indicating the type of value>
 
     varname2:
         data: <hex sequence>
         display: <rep value>
+        type: <type number>
 
 #   etc.
+
+testDir: <directory containing tester exes>
+testers:
+    - <exe 1>
+    - <exe 2>
+#     etc.
+
 ```
 
 <br>
@@ -35,7 +44,11 @@ inputs:
 
 - Names specified in **patches** need to match up with the name (not the title) defined in **'Patches.yml'**. 
 
-See [Patch Guide](Writing-Patches) for details.
+  See [Patch Guide](Writing-Patches) for details.
+
+- **testers** are the selected exes to be picked up from **testDir** for running tests in the [Test Bench](Test-Bench).
+
+  See the link for more details.
 
 ## Further reading
 

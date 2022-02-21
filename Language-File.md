@@ -11,6 +11,7 @@ To enable multi-language support, WARP makes use of these files. A template for 
 ## Table of contents
 
 - [Overview](#overview)
+- [Imports](#imports)
 - [Global keys](#global-keys)
 - [Tab names](#tab-names)
 - [Dialog titles](#dialog-titles)
@@ -28,6 +29,21 @@ All the keys & sections being mentioned below are optional.
 For any missing keys in the file, the tool will pick up the corresponding value from the inbuilt database.
 
 Currently, a language file has 7 sections in total as explained below
+
+<br>
+
+## Imports
+
+You can make use of the **`include`** key to import additional entries from other files into the current language file as shown below. 
+
+```yaml
+include:
+    - <YAML file1>
+    - <YAML file2>
+    ...
+```
+
+This process is recursive, so you can keep a good hierarchy rather than 1 single bloated file for specifying the various sections.
 
 <br>
 

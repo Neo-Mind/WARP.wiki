@@ -38,42 +38,48 @@ For both patches & their groups, the **`name`** is the only mandatory informatio
 The tool reads the patch & group definitions from a specific YAML file called **'Patches.yml'**. It has the following format:
 
 ```yaml
-- GroupName1:
-    title : <Brief title for the group which gets displayed along with the patch title. All Caps are suggested.>
-    mutex : true/false #Indicates whether patches in this group are mutually exclusive or not
-    color : <Color to use for the title expressed as a keyword or #hexcode or [r,g,b,a]>
+GroupName1:
+  title : <Brief title for the group which gets displayed along with the patch title. All Caps are suggested.>
+  mutex : true/false #Indicates whether patches in this group are mutually exclusive or not
+  color : <Color to use for the title expressed as a keyword or #hexcode or [r,g,b,a]>
 
-    patches:
-        - PatchName11:
-            title : <Brief title for the patch>
-            recommend : yes/no #Whether to mark it as recommended or not
-            author : <Name of the author(s)>
-            desc : <Proper description of the patch. Can be as long as you need.>
-			needs: 
-				- PatchName21
-				- PatchName31
+  patches:
+    - PatchName11:
+        title : <Brief title for the patch>
+        recommend : yes/no #Whether to mark it as recommended or not
+        author : <Name of the author(s)>
+        desc : <Proper description of the patch. Can be as long as you need.>
+        needs: 
+          - PatchName21
+          - PatchName31
 
-        - PatchName12:
-            title: <Brief title>
-            recommend : yes/no
-            author : <Author name(s)>
-            desc : <Proper description of the patch>
+  - PatchName12:
+      title: <Brief title>
+      recommend : yes/no
+      author : <Author name(s)>
+      desc : <Proper description of the patch>
+      allowSkip: true
 
-#       etc.
+  #       etc.
 
-- GroupName2:
-    title : <Brief title>
-    mutex : true/false
-    color : <Valid color>
+GroupName2:
+  title : <Brief title>
+  mutex : true/false
+  color : <Valid color>
+  allowSkip: true
 
-    patches:
-        - PatchName21:
-            title: <Brief title>
-            recommend : yes/no
-            author : <Author name(s)>
-            desc : <Proper description of the patch>
+  patches:
+    - PatchName21:
+        title: <Brief title>
+        recommend : yes/no
+        author : <Author name(s)>
+        desc : <Proper description of the patch>
 
 #etc.
+
+include:
+  - <yaml path1>
+  - <yaml path2>
 ```
 
 Couple of points to consider:
@@ -84,39 +90,58 @@ Couple of points to consider:
 
 3. The **`recommend`** key also serves to identify the patch as a ***'recommended'*** one or not which subsequently ties into the **Select Recommended** action.
 
-4. The **`needs`** key can be used to define a dependency chain.
+4. The **`allowSkip`** key can be used to allow skipping a patch, if it's function is not defined. This means that no warning would be given for these patches.
+
+   You can also specify the key on patch groups to allow skipping the entire group.
+
+5. The **`needs`** key can be used to define a dependency chain.
 
    It should be either an existing patch **`name`** or a list of such names which needs to be enabled first before the current patch.
 
    Conversely if the dependent patch gets de-selected the current one will deselect as well.
    
-5. The group name and patch name have no inter-dependency, however neither one can be empty.
+6. The group name and patch name have no inter-dependency, however neither one can be empty.
 
-6. Personally, I use the group name to either   
+7. Personally, I use the group name to either   
    - name the **QJS** file containing the **Patch functions** OR
    - name a common function used in implementation of the constituent patches if any.
  
-7. The **`title` & `color`** of a group are utilized while displaying it's constituent patches in the [Patch list].
+8. The **`title` & `color`** of a group are utilized while displaying it's constituent patches in the [Patch list].
 
-8. The **`mutex`** part is used internally to deselect other patches in the same group when one gets selected.
+9. The **`mutex`** part is used internally to deselect other patches in the same group when one gets selected.
 
-9. As mentioned earlier, aside from the **`name`** all other members of a patch as well as a group are optional.
+10. As mentioned earlier, aside from the **`name`** all other members of a patch as well as a group are optional.
 
    If not specified, they pick up the following default values:
-   
-    | Group Member | Default value     |
+
+	| Group Member | Default value     |
 	| :----------- | :---------------- |
 	| **`title`**    | group name itself |
-	| **`mutex`**    | true              |
+	| **`mutex`**    | `true`            |
 	| **`color`**    | transparent       |
+	| **`allowSkip`** | `false` |
+
 
 	| Patch Member  | Default value     |
 	| :-----------  | :------------     |
 	| **`title`**     | patch name itself |
-	| **`author`**    | 'Unknown'         |
+	| **`author`**    | `Unknown`         |
 	| **`recommend`** | no                |
 	| **`desc`**      | will be empty     |
 	| **`needs`**     | will be empty     |
+	| **`allowSkip`** | `false` |
+
+11. Now, you can also add hyperlinks in the description of patches and extensions if you want using the `<a> </a>` tag just like in html.
+
+12. Similarly if you wish to copy the details of a patch, simply **`right click`** instead of **`left click`** on the selector to copy to clipboard.
+
+    You will get a notification saying that the details has been copied.
+
+    The same also works for Extension details and Exe names in [Test Bench](Test-Bench)
+
+14. You can make use of the **`include`** key to import additional Patch definitions from other files.
+  
+    This process is recursive and helps to keep a proper hierarchy without making 1 single bloated file. Nevertheless, the root is still `Patches.yml`.
 
 <br>
 
@@ -127,95 +152,128 @@ As stated before, every patch has an associated **QJS** function and it shares t
 For a patch to become available in the [Patch list], this function should have already been defined.
 
 For this reason, the tool auto-loads scripts first if not done atleast once. 
-The function can be implemented as either a regular function or an arrow function.
+The function can be implemented as either a regular function or an arrow function. **Always ensure that it returns true to indicate success**.
 
-In addition it can also have some member functions as well for specific purposes.
-A general syntax is shown below:
+The general syntax is shown below (both the arguments are optional):
 
 ```javascript
-PatchName = function(name)
+PatchName = function(name, title)
 {
 	<bunch of code>
 	return true;
 };
+```
+And here is the arrow function form
 
-/// All the members below are optional
-PatchName.validate = function(name)
-{
-	<prep code>
-	return <validation expression>
-};
-
-PatchName.cleanup = function(name)
+```javascript
+PatchName = (name, title) =>
 {
 	<bunch of code>
-};
-
-PatchName.onSelected = function(name)
-{
-	<bunch of code>
-};
-
-PatchName.onDeselected = function(name)
-{
-	<bunch of code>
-};
-
-PatchName.onApplied = function(name)
-{
-	<bunch of code>
+	return true;
 };
 ```
 
-The member functions are :
+In addition the Patch function can also have some member functions and variables for specific purposes as listed below:
+
+<br>
+
+### <u>Member Functions :</u>
 
 - **`validate`**
 
-  This function if defined, will check whether this patch can be used with the loaded [Exe] and return `true/false` accordingly.
+  This function (if defined), will check whether this patch can be used with the loaded [Exe] and return `true/false` accordingly.
 
   The patch is added to the [Patch list] only if this function returns `true` or if the function is not defined.
 
-- **`cleanup`**
+  General Syntax:
 
-  When the user tries to deselect a patch, the following events occur in sequence:
-  
-  - The tool will clear the changes staged by it.
+  ```javascript
+  PatchName.validate = function(name, title)
+  {
+    <prep code>
+    return <validation expression>
+  };
+  ```
 
-  - This function if defined, gets called to perform any additional cleanup aside what was already done.
+- **`init`**
 
-  - Selection status is updated.
+  Once a patch has been validated and enabled, this function (if defined) will get executed.
   
-  - **`onDeselected`** function gets called (if defined).
-  
-  A typical use case is to transfer some shared data between related patches if the other one is still selected.
-  
+  While mostly redundant with **`validate`** function, this function's purpose is to enable initialization of client specific values required by the patch, whenever a client gets loaded.
+
+  General Syntax:
+
+  ```javascript
+  PatchName.init = function(name)
+  {
+    <init code>
+  };
+  ```
+
 - **`onSelected`**
 
   Once the 'selection' status is set to `true` for a patch, this function (if defined) gets called.
 
   One use case would be for some post-processing work like logging the status.
   
-- **`onDeselected`**
+  General Syntax:
 
-  Once the 'selection' status is set to `false` for a patch, this function (if defined) gets called.
+  ```javascript
+  PatchName.onSelected = function(name, title)
+  {
+	  <bunch of code>
+  };
+  ```
 
-  It is more or less redundant with **`cleanup`** function aside from when it is invoked.
+- **`cleanup` & `onDeselected`**
 
-  It can be useful for post-processing just like **`onSelected`**.
+  When the user tries to deselect a patch, the following events occur in sequence:
   
+  - The tool will clear the changes staged by it.
+
+  - **`cleanup`** function (if defined), gets called to perform any additional cleanup aside what was already done.
+
+  - Selection status is set to `false`.
+  
+  - **`onDeselected`** function (if defined), gets called .
+  
+  A typical use case for **`cleanup`** is to transfer some shared data between related patches if the other one is still selected.
+  
+  On the other hand, **`onDeselected`** can be used for some post-processing work similar to **`onSelected`**.
+  
+  General syntax for both:
+
+  ```javascript
+  PatchName.cleanup = function(name, title)
+  {
+	  <bunch of code>
+  };
+  
+  PatchName.onDeselected = function(name, title)
+  {
+	  <bunch of code>
+  };
+
 - **`onApplied`**
 
   This function if defined, gets invoked when a patch gets applied to the [Exe]. 
 
   It can be used to perform any additional steps like copying necessary supporting files.
 
+  General syntax:
+
+  ```javascript
+  PatchName.onApplied = function(name)
+  {
+	  <bunch of code>
+  };
+  ```
+
 <br>
 
-### <u>Arguments</u>
+As shown above, the tool supplies the **Patch Name** as an argument (and also the **Patch Title** in some cases) to the member functions as well.
 
-The tool supplies the **Patch Name** as an argument to all the patch function as well as it's member functions.
-
-However, it is upto you whether you want to accept it or ignore it.
+However, they are optional and it is upto you whether you want to accept it or ignore it.
 
 For e.g.
 ```javascript
@@ -226,11 +284,42 @@ JustAPatch = () =>
 };
 ```
 
-This is a valid patch function and it is not expecting any arguments.
-
-Future plan: (**Patch title** might be sent as the 2nd argument)
+is completely valid and you can use similar format for member functions as well.
 
 <br>
+
+### <u>Member variables</u>
+
+- **`initvars`**
+
+  This property if set should be an array of variable names and corresponding values that they need to be initialized to whenever a client gets loaded.
+
+  For e.g.
+  ```javascript
+  MyPatch.initvars = ["V1", 100, "V2", ECX];
+  ```
+
+  This will set `MyPatch.V1` to `100` and `MyPatch.V2` to `ECX` **Register** when the client loads.
+  
+  If the patch function is not an arrow function, You can use `this.V1` and `this.V2` inside the function to refer to these values.
+
+- **`clearvars`**
+
+  Similarly, this property if set should be an array of variable names that need to be wiped whenever a client gets loaded.
+
+  For e.g.
+  ```javascript
+  MyPatch.clearvrs = ["LCache"];
+  ```
+
+  This will delete `MyPatch.LCache` when the client loads.
+
+Both of these activities are performed before the **`init`** function
+
+> **`clearvars` takes precedence over `initvars`.**
+
+> **This means that if you use the same variable name in both arrays, then it gets wiped rather than set to the value. So avoid mixing them.**
+
 
 ### <u>Return value</u>
 
@@ -254,7 +343,7 @@ There are 3 scenarios in which a Patch function stops further execution and retu
 
    To indicate this scenario to the tool, the function simply needs to `return` or `throw` either a **`false`** OR a non-boolean value.
    
-   - no message 
+   - no message (using `false`)
 
    ```javascript
    return false;

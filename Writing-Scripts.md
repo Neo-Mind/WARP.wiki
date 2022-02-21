@@ -14,6 +14,7 @@
 - [Using placeholder functions](#using-placeholder-functions)
    - [Creation](#creation)
    - [Substitution](#substitution)
+- [Module Scripts](#module-scripts)
 - [Tips & Tricks]
 
 ## Overview
@@ -474,6 +475,34 @@ newFunc = SetFillTarget(newFunc, {2: funcAddr}); //for the CALL
 Exe.AddHex(free, newFunc + ALLZRO); 
 ```
 <br>
+
+## Module scripts
+Modules in WARP helps to organize variables, constants and functions under one roof and provides a Singleton object as the root for all of them.
+
+Some key points to note:
+
+1. To define modules you need to make use of the suffix **`.mjs`** for script files.
+
+2. The **`.mjs`** file needs to define the name of the module using a comment of the form
+
+```javascript
+// MODULE_NAME => <name>
+```
+
+This is the Singleton Object that gets created after the file is loaded.
+
+3. MJS files are automatically loaded by WARP before any of the **QJS & EJS** files. This helps to access the singleton and it's members anywhere freely in the **QJS** scripts.
+
+4. **MJS files get loaded exactly once by the tool irrespective of whether the client or the file itself got changed**
+
+5. Any value defined as a **`const`** in a module remains a constant throughout the tool's execution time. 
+
+6. All functions, variables, constants etc that need to be accessed outside of the Module, need to be **`export`** ed, just like in regular JS.
+
+   Everything else is considered local to the module.
+
+7. All of the **`export`** ed members can be accessed only through the defined Singleton. There is no way to import them.
+
 
 ## Tips & Tricks
 
