@@ -11,6 +11,7 @@ Objects of this class is usually retrieved as part of an [Instr](Instr) object.
 - [Properties](#properties)
 - [Functions](#functions)
 	- [update](#update)
+	- [getReg](#getreg)
 	- [toString](#toString)
 
 <br>
@@ -54,10 +55,30 @@ Use `null` for keeping any member intact.
 ```
 
 | Argument     | Description |
-| --------     | ----------- |
+| :-------     | :---------- |
 | **`mode`**   | The new **`Mode`** value. If `null`, the existing **`Mode`** is kept intact. |
 | **`regop`**  | The new **`RegO`** register/value. If `null`, the existing **`RegO`** is kept intact. |
 | **`regmem`** | The new **`RegM`** register/value. If `null`, the existing **`RegM`** is kept intact. |
+
+<br>
+
+### <u>getReg</u>
+
+Retrieves the `RegMem` and `RegOp` members as [Register] objects. Works best when the **ModRM** object is part of an extracted [Instr](Instr).
+
+*Syntax:*
+```javascript
+<obj>.getReg(section, [bitsize])
+```
+
+| Argument     | Description |
+| :-------     | :---------- |
+| **`section`** | Should be either `M` for `RegMem` or `O` for `RegOp` |
+| **`bitsize`** | Optional bit size of the register. Default is `32` |
+
+<br>
+
+>***Returns:** Either the estimated/extracted register or `null` in case something went wrong*
 
 <br>
 

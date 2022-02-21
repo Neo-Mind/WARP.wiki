@@ -17,6 +17,8 @@ This page explains the various objects, functions and values that get added into
 	- [ModRM]
 	- [SIBase]
 	- [Instr]
+- [Special functions](#special-functions)
+	- [PatchReporter](#patchreporter)
 - [Testers](#testers)
 	- [IsNum](#isnum)
 	- [IsStr](#isstr)
@@ -39,6 +41,10 @@ This page explains the various objects, functions and values that get added into
 	- [CaseAddr](#caseaddr)
 	- [FindInstr](#findinstr)
 	- [GetInstr](#getinstr)
+	- [GetImpRefs](#getimprefs)
+- [Combination Wrappers](#combination-wrappers)
+	- [AutoHook](#autohook)
+	- [MultiAlloc](#multialloc)
 - [Logging](#logging)
 	- [Log object](#log-object)
 		- [start](#start)
@@ -66,6 +72,8 @@ This page explains the various objects, functions and values that get added into
 	- [ParseData](#parsedata)
 	- [Cancel](#cancel)
 	- [UserChoice](#userchoice)
+	- [MakeMap](#makemap)
+	- [ReloadPatch](#reloadpatch)
 
 <br>
 
@@ -80,7 +88,6 @@ However, you should avoid doing that, as other scripts would be relying on these
 | Name            | Description  |
 | :-------------- | :----------- |
 | **`YMLFILTER`** | Filter string for YAML files. Used with user inputs of [D_InFile](Inbuilt-API#datatype) type. |
-| **`TAB`**       | 4 blank spaces used in **console** object methods|
 
 ### <u>Error objects</u>
 
@@ -178,6 +185,13 @@ The following classes are available from the support scripts.
 Refer the respective links for more details on each class.
 
 <br>
+
+## Special Functions
+
+### PatchReporter
+Called directly from the tool when it needs to report changes made by a patch.
+
+**`This is just an FYI. Do not call this function directly.`**
 
 ## Testers
 
@@ -521,6 +535,98 @@ GetInstr(current, n)
 
 <br>
 
+### <u>GetImpRefs</u>
+
+Retrieves the references of an imported function.
+
+*Syntax:*
+```javascript
+GetImpRefs(funcName)
+GetImpRefs(funcName, dllName)
+GetImpRefs(funcName, dllName, ordinal)
+```
+
+| Argument      | Description |
+| :-------      | :---------- |
+| **`funcName`** | The imported function's name. If this is blank then the **`ordinal`** number should be specified. |
+| **`dllName`**  | Optional name of the dll from which the function is getting imported. |
+| **`ordinal`**  | Optional ordinal number. If **`funcName`** is empty, this need to be specified.. |
+
+<br>
+
+>***Returns:** Map containing **`funcAddr`** and **`refAddrs`***
+
+<br>
+
+## Combination Wrappers
+These are functions wrapping a common combination of the aforementioned functions for ease of use.
+
+### <u>AutoHook</u>
+
+Higher level wrapper used for inserting the provided code(s) and creating a JMP/CALL to it from a specific location in the Exe.
+
+Extra arguments can be provided for processing the provided code before insertion
+
+*Syntax:*
+```javascript
+AutoHook(fromAddr, codes, argMap)
+```
+
+| Argument      | Description |
+| :-------      | :---------- |
+| **`fromAddr`** | The PHYSICAL address from where the JMP/CALL need to be made. |
+| **`codes`**    | The template code(s) that need to be inserted |
+| **`argMap`**   | A map of arguments that are used to process the codes provided to get the final code to be inserted. |
+
+<br>
+
+The **`argMap`** supports the following keys, all of which are optional
+
+| Key             | Description |
+| :-------------- | :---------- |
+| **`allocSize`** | No. of bytes to be allocated for the code.<br> If not specified, `bytecount` of the codes provided is calculated and used.|
+| **`snap`**      | Snap value to use with [Exe.Allocate](Exe-Object#allocate) function.<br> Defaults to `0x10`. |
+| **`localVals`** | Set of value(s), relative to the **Allocated** address for use in [SwapFillers](#swapfillers) function. |
+| **`localTgts`** | Set of address(es), relative to the **Allocated** address for use in [SetFillTargets](#setfilltargets) function.|
+| **`values`**    | Set of final value(s) to be used in [SwapFillers](#swapfillers) function. |
+| **`targets`**   | Set of target address(es) to be used in [SetFillTargets](#setfilltargets) function. |
+| **`postProc`**  | Function pointer for any further post processing of the code after **`localVals`, `localTgts`, `values` & `targets`** have been applied.<br> <br> It will get the following arguments.<br> - The processed code<br> - VIRTUAL allocated address<br> - **`procArgs`**<br> - This argument map<br> |
+| **`procThis`**  | Object to be used as the `this` pointer for the **`postProc`** function call |
+| **`procArgs`**  | Arguments that would be provided as the third argument to **`postProc`** function call |
+| **`isCall`**    | Boolean to indicate whether we should `CALL` this code or `JMP` to the finalized code |
+| **`isPtr`**     | Boolean to indicate whether the `JMP/CALL` should be an indirect one (`true`) or direct (`false`). |
+| **`nops`**      | No. of NOPs to be placed after the `JMP/CALL` |
+| **`srcOffset`** | Offset to be added to the **`fromAddr`** to place the **`JMP/CALL`** at. |
+| **`jcOffset`**  | Offset to be added to the allocated address to get the target for the **`JMP/CALL`**. |
+
+<br>
+
+>***Returns:** The result of the `Exe.Allocate` call i.e. [ `PHYSICAL` address, `VIRTUAL` address, Size allocated ]*
+
+<br>
+
+### <u>MultiAlloc</u>
+
+Higher level wrapper for allocating contiguous position in `DIFF` instead of seperate allocations for multiple variables.
+
+
+*Syntax:*
+```javascript
+MultiAlloc(size1, size2, ...)
+```
+
+| Argument      | Description |
+| :-------      | :---------- |
+| **`size1`**   | Size needed for variable no. 1 |
+| **`size2`**   | Size needed for variable no. 2 |
+| ....          |              |
+
+<br>
+
+>***Returns:** The list of VIRTUAL addresses allocated in the same order as the sizes provided.*
+
+<br>
+
 ## Logging
 
 A set of functions have been provided (utilizing `$` & `_` signs) for logging messages into a seperate **logfile**.
@@ -531,9 +637,7 @@ Colloquially we are calling them [Dollar functions].
 
 ### <u>Log object</u>
 
-To manage the messages sent to the [Dollar functions] a special **Log** object works in the background.
-
-It has 2 data members:
+To manage the messages sent to the [Dollar functions] a special **Log** object works in the background. It has 4 data members:
 
 - **`Tee`**
 
@@ -542,6 +646,16 @@ It has 2 data members:
 - **`Handle`**
 
   This is either `undefined` (no logging) or has a [TextFile] object pointing to the **logfile** in write mode.
+
+- **`Depth`**
+
+  Indicates the active depth (call stack level) for logging.
+
+- **`UserDepth`**
+
+  Indicates the user specified depth. Message will only be sent if this value >= **`Depth`**.
+
+<br>
 
 Rather than modifying these members directly, the following functions have been provided.
 
@@ -575,7 +689,7 @@ Log.stop()
 
 <br>
 
->***Returns:** `true` always (just to avoid an `undefined` return)*
+>***Returns:** `Log` object itself*
 
 <br>
 
@@ -590,7 +704,7 @@ Log.show()
 
 <br>
 
->***Returns:** `true` if there was a logfile open else `false`*
+>***Returns:** `Log` object itself* if there was a logfile open else `false`*
 
 <br>
 
@@ -609,7 +723,85 @@ Log.cc([state])
 
 <br>
 
->***Returns:** `true` always (just to avoid an `undefined` return)*
+>***Returns:** `Log` object itself*
+
+<br>
+
+#### write
+
+Writes a message to the log file, if logging has `started`.
+
+*Syntax:*
+```javascript
+Log.write(msg)
+```
+
+| Argument  | Description |
+| :-------- | :---------- |
+| **`msg`** | Message line to be written to file |
+
+<br>
+
+>***Returns:** `Log` object itself*
+
+<br>
+
+#### dive
+
+Increases the **`Depth`** by 1. 
+
+It also passes through any arguments it receives as a string after concatenation using `' :: '`. 
+
+*Syntax:*
+```javascript
+Log.dive(arg0, arg1, ...)
+```
+
+<br>
+
+>***Returns:** If arguments are provided then the concatenated result, otherwise `Log` object itself*
+
+#### rise
+Counterpart to **`dive`**. Decreases the **`Depth`** by 1.
+
+It also passes through the arguments it receives (as a list if multiple arguments are provided).
+
+*Syntax:*
+```javascript
+Log.rise(arg0, arg1, ...)
+```
+
+<br>
+
+>***Returns:** Either the arguments which were provided or the `Log` object itself*
+
+#### setDepth
+Used for setting the **`UserDepth`** value.
+
+*Syntax:*
+```javascript
+Log.setDepth(d)
+```
+
+<br>
+
+>***Returns:** The `Log` object itself*
+
+<br>
+
+#### valid
+Compares **`UserDepth`** against active **`Depth`** and returns `true` if the former is higher or equal.
+
+This is used by all the [Dollar functions](#dollar-functions) below while sending messages to the **Output frame** as well as the log file .
+
+*Syntax:*
+```javascript
+Log.valid()
+```
+
+<br>
+
+>***Returns:** `true` if `UserDepth` >= `Depth`*
 
 <br>
 
@@ -950,6 +1142,36 @@ Primarily used in extensions.
 ```javascript
 UserChoice(title, prompt)
 ```
+<br>
+
+### <u>MakeMap</u>
+Quick wrapper to create a `Map` object from it's arguments
+
+*Syntax:*
+```javascript
+MakeMap(key1, val1, key2, val2, ...)
+```
+<br>
+
+>***Returns:** the generated `Map`object*
+
+<br>
+
+### <u>ReloadPatch</u>
+Wrapper script to reload an already selected patch. Mostly used in **`cleanup`** functions.
+
+*Syntax:*
+```javascript
+ReloadPatch(name, [funcName], [sendName])
+```
+
+| Argument       | Description |
+| :------------- | :---------- |
+| **`name`**     | Name of the patch (not it's title). |
+| **`funcName`** | Optional name of the function to be called.<br> If not provided `name` itself is considered. |
+| **`sendName`** | Optional boolean value to indicate whether the `name` itself needs to be send as argument to the patch function. |
+
+<br>
 
 ## [Overrides]
 

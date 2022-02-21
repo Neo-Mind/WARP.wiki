@@ -157,7 +157,7 @@ The ***`constraints`** if specified, need to be in the form:*
 | `choices`      | **`D_Choice`<br> `D_MultiChoice`** | None | Mandatory argument for specifying the list of choices to select from.<br> There is no type restriction on the individual elements. |
 | `format` | **`D_Color`** | `ARGB` | Specifies the order in which the Red, Green, Blue & Alpha components need to be kept.<br><br>Can be any combination of letters `A, R, G, B` and any component that is not specified will not be altered.<br><br> You can use the keys below to set the skipped components' value for displaying in dialog. |
 | `R`, `G`, `B`, `A`  | **`D_Color`** | `255` | Specifies the fixed value to use for the component color not included in the `format`. |
-| `dataSize`     | **`D_Bool`** | 1 | Specifies the number of bytes to be used for saving the boolean result internally. |
+| `dataSize`     | **`D_Bool`** | `1` | Specifies the number of bytes to be used for saving the boolean result internally. |
 
 <br>
 
