@@ -53,12 +53,12 @@ GroupName1:
           - PatchName21
           - PatchName31
 
-  - PatchName12:
-      title: <Brief title>
-      recommend : yes/no
-      author : <Author name(s)>
-      desc : <Proper description of the patch>
-      allowSkip: true
+    - PatchName12:
+        title: <Brief title>
+        recommend : yes/no
+        author : <Author name(s)>
+        desc : <Proper description of the patch>
+        allowSkip: true
 
   #       etc.
 
